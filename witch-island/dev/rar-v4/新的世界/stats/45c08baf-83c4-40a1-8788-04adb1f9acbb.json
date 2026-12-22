@@ -1,0 +1,73 @@
+{
+  "stats": {
+    "minecraft:killed": {
+      "minecraft:pig": 1,
+      "minecraft:skeleton_horse": 4
+    },
+    "minecraft:used": {
+      "minecraft:hoglin_spawn_egg": 15,
+      "minecraft:observer": 3,
+      "minecraft:mossy_cobblestone": 45,
+      "minecraft:skeleton_horse_spawn_egg": 2,
+      "minecraft:mud": 37,
+      "minecraft:tnt": 1,
+      "minecraft:trapped_chest": 1,
+      "minecraft:water_bucket": 2,
+      "minecraft:bone_meal": 4,
+      "minecraft:polished_blackstone_button": 2,
+      "minecraft:crossbow": 8,
+      "minecraft:command_block": 6,
+      "minecraft:granite": 10,
+      "minecraft:mossy_stone_bricks": 24,
+      "minecraft:tadpole_bucket": 1,
+      "minecraft:lava_bucket": 1,
+      "minecraft:jungle_sapling": 1,
+      "minecraft:cracked_deepslate_bricks": 1,
+      "minecraft:weathered_copper_trapdoor": 7,
+      "minecraft:crafter": 1,
+      "minecraft:copper_block": 1,
+      "minecraft:mace": 5,
+      "minecraft:stone": 18,
+      "minecraft:hopper": 1,
+      "minecraft:bucket": 1,
+      "minecraft:spyglass": 37,
+      "minecraft:carved_pumpkin": 1,
+      "minecraft:cauldron": 2,
+      "minecraft:moss_block": 3,
+      "minecraft:porkchop": 2,
+      "minecraft:oak_sapling": 1
+    },
+    "minecraft:custom": {
+      "minecraft:trigger_trapped_chest": 1,
+      "minecraft:time_since_rest": 69244,
+      "minecraft:walk_one_cm": 159663,
+      "minecraft:leave_game": 2,
+      "minecraft:walk_under_water_one_cm": 19105,
+      "minecraft:mob_kills": 5,
+      "minecraft:play_time": 69244,
+      "minecraft:damage_dealt": 640,
+      "minecraft:jump": 510,
+      "minecraft:time_since_death": 69244,
+      "minecraft:use_cauldron": 1,
+      "minecraft:open_barrel": 2,
+      "minecraft:interact_with_furnace": 2,
+      "minecraft:sprint_one_cm": 70987,
+      "minecraft:open_chest": 6,
+      "minecraft:fill_cauldron": 3,
+      "minecraft:total_world_time": 69244,
+      "minecraft:fly_one_cm": 309252,
+      "minecraft:walk_on_water_one_cm": 2807,
+      "minecraft:crouch_one_cm": 236,
+      "minecraft:sneak_time": 870,
+      "minecraft:climb_one_cm": 65
+    },
+    "minecraft:picked_up": {
+      "minecraft:porkchop": 2,
+      "minecraft:potion": 1,
+      "minecraft:command_block": 1,
+      "minecraft:spyglass": 1,
+      "minecraft:bone": 2
+    }
+  },
+  "DataVersion": 4671
+}

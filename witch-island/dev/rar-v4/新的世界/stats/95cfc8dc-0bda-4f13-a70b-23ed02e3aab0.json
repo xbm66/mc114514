@@ -1,0 +1,18 @@
+{
+  "stats": {
+    "minecraft:used": {
+      "minecraft:dark_oak_planks": 1
+    },
+    "minecraft:custom": {
+      "minecraft:time_since_rest": 56412,
+      "minecraft:total_world_time": 56412,
+      "minecraft:leave_game": 1,
+      "minecraft:fly_one_cm": 164081,
+      "minecraft:sneak_time": 428,
+      "minecraft:play_time": 56412,
+      "minecraft:jump": 1,
+      "minecraft:time_since_death": 56412
+    }
+  },
+  "DataVersion": 4671
+}

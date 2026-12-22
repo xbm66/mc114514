@@ -1,0 +1,33 @@
+# Python caches
+__pycache__/
+*.pyc
+
+# Local Minecraft / remap / test caches (not needed to read or rebuild data packs)
+witch-island/dev/libraries/
+witch-island/dev/versions/
+witch-island/dev/classes/
+witch-island/dev/generated/
+witch-island/dev/trialgen/
+witch-island/dev/test-*/
+witch-island/dev/logs/
+witch-island/dev/backup*/
+witch-island/dev/before-*/
+witch-island/dev/server.jar
+witch-island/dev/cnamed.jar
+witch-island/dev/named.jar
+witch-island/dev/inter.jar
+witch-island/dev/raw.jar
+witch-island/dev/obf.jar
+witch-island/dev/mod.jar
+witch-island/dev/testonly.jar
+witch-island/dev/*.log
+witch-island/dev/*.err
+witch-island/dev/*.out
+witch-island/dev/*_mappings.txt
+witch-island/dev/*.tiny
+witch-island/dev/*.png
+# Release archives of older versions (latest 0.8.1 stays tracked)
+witch-island/dist/WitchIsland-v0.[0-7]-*.zip
+witch-island/dist/WitchIsland-v0.[0-7].*-*.zip
+witch-island/dist/WitchIsland-v0.8-*.zip
+witch-island/dist/WitchIsland-source.zip

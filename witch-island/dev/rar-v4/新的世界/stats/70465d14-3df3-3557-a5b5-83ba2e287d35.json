@@ -1,0 +1,63 @@
+{
+  "stats": {
+    "minecraft:custom": {
+      "minecraft:time_since_rest": 101008,
+      "minecraft:walk_one_cm": 304589,
+      "minecraft:leave_game": 1,
+      "minecraft:walk_under_water_one_cm": 1286,
+      "minecraft:damage_taken": 70,
+      "minecraft:play_time": 175086,
+      "minecraft:open_shulker_box": 37,
+      "minecraft:jump": 4734,
+      "minecraft:time_since_death": 100982,
+      "minecraft:drop": 31,
+      "minecraft:bell_ring": 3,
+      "minecraft:open_barrel": 51,
+      "minecraft:sprint_one_cm": 442909,
+      "minecraft:open_chest": 11,
+      "minecraft:fall_one_cm": 8321,
+      "minecraft:total_world_time": 175086,
+      "minecraft:fly_one_cm": 1413231,
+      "minecraft:interact_with_anvil": 7,
+      "minecraft:walk_on_water_one_cm": 2173,
+      "minecraft:crouch_one_cm": 645,
+      "minecraft:sneak_time": 361,
+      "minecraft:deaths": 1
+    },
+    "minecraft:picked_up": {
+      "minecraft:shulker_box": 4,
+      "minecraft:milk_bucket": 2,
+      "minecraft:book": 64,
+      "minecraft:gray_carpet": 1,
+      "minecraft:brewing_stand": 1,
+      "minecraft:writable_book": 4,
+      "minecraft:lever": 5,
+      "minecraft:arrow": 2,
+      "minecraft:written_book": 74
+    },
+    "minecraft:dropped": {
+      "minecraft:arrow": 4,
+      "minecraft:writable_book": 7,
+      "minecraft:paper": 64,
+      "minecraft:open_eyeblossom": 1,
+      "minecraft:book": 65,
+      "minecraft:written_book": 12,
+      "minecraft:shulker_box": 1,
+      "minecraft:lever": 2
+    },
+    "minecraft:used": {
+      "minecraft:oak_fence": 10,
+      "minecraft:gray_carpet": 22,
+      "minecraft:writable_book": 17,
+      "minecraft:lever": 5,
+      "minecraft:oak_button": 1,
+      "minecraft:anvil": 1,
+      "minecraft:stone_bricks": 1,
+      "minecraft:oak_fence_gate": 1,
+      "minecraft:shulker_box": 4,
+      "minecraft:written_book": 27,
+      "minecraft:book": 1
+    }
+  },
+  "DataVersion": 4671
+}

@@ -1,0 +1,59 @@
+{
+  "stats": {
+    "minecraft:custom": {
+      "minecraft:time_since_rest": 310167,
+      "minecraft:walk_one_cm": 400432,
+      "minecraft:leave_game": 2,
+      "minecraft:walk_under_water_one_cm": 93,
+      "minecraft:play_time": 310167,
+      "minecraft:open_shulker_box": 26,
+      "minecraft:jump": 3804,
+      "minecraft:time_since_death": 310167,
+      "minecraft:drop": 21,
+      "minecraft:open_barrel": 29,
+      "minecraft:sprint_one_cm": 739872,
+      "minecraft:open_chest": 1,
+      "minecraft:total_world_time": 310167,
+      "minecraft:fly_one_cm": 2231974,
+      "minecraft:interact_with_anvil": 9,
+      "minecraft:walk_on_water_one_cm": 177,
+      "minecraft:crouch_one_cm": 8725,
+      "minecraft:sneak_time": 8954,
+      "minecraft:interact_with_grindstone": 1
+    },
+    "minecraft:picked_up": {
+      "minecraft:shulker_box": 2,
+      "minecraft:book": 65,
+      "minecraft:gray_carpet": 2,
+      "minecraft:birch_sapling": 1,
+      "minecraft:open_eyeblossom": 1,
+      "minecraft:writable_book": 3,
+      "minecraft:arrow": 1,
+      "minecraft:paper": 64,
+      "minecraft:written_book": 6,
+      "minecraft:wooden_spear": 1
+    },
+    "minecraft:dropped": {
+      "minecraft:arrow": 1,
+      "minecraft:birch_sapling": 2,
+      "minecraft:writable_book": 4,
+      "minecraft:book": 64,
+      "minecraft:leather_helmet": 1,
+      "minecraft:written_book": 8,
+      "minecraft:potion": 1,
+      "minecraft:stick": 1,
+      "minecraft:wooden_spear": 1,
+      "minecraft:lever": 1
+    },
+    "minecraft:used": {
+      "minecraft:writable_book": 28,
+      "minecraft:anvil": 3,
+      "minecraft:command_block": 38,
+      "minecraft:shulker_box": 4,
+      "minecraft:written_book": 54,
+      "minecraft:book": 3,
+      "minecraft:oak_log": 4
+    }
+  },
+  "DataVersion": 4671
+}
