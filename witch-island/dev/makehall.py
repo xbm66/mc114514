@@ -3,7 +3,7 @@ import zipfile,json,sys,shutil,time
 sys.path.insert(0,'dev/nbtdeps')
 import nbtlib as n
 src=next(Path('dev/rar-v4').iterdir())
-dst=Path('dev/魔女岛 · 任务大厅 0.8.1')
+dst=Path('dev/魔女岛 · 任务大厅 0.9.0')
 if not dst.exists():
  dst.mkdir()
  for name in ['region','data','entities','poi','DIM-1','DIM1']:
@@ -26,7 +26,7 @@ d.save(dst/'data/scoreboard.dat')
 shutil.copy2('dist/WitchIsland-1.21.11.zip',dst/'datapacks')
 shutil.copy2('dist/WitchIsland-Art-1.21.11.zip',dst/'resources.zip')
 with zipfile.ZipFile(dst/'datapacks/WitchIsland-Hall.zip','w',8) as z:
- z.writestr('pack.mcmeta',json.dumps(dict(pack=dict(description='Witch Island / Lobby 0.8.1',min_format=[94,1],max_format=[94,1]))))
+ z.writestr('pack.mcmeta',json.dumps(dict(pack=dict(description='Witch Island / Lobby 0.9.0',min_format=[94,1],max_format=[94,1]))))
  z.writestr('data/minecraft/tags/function/tick.json',json.dumps(dict(values=['wi:hall/tick'])))
 d=n.load(dst/'level.dat')['Data']
 assert 'Player' not in d and int(d['GameType'])==2 and tuple(d['spawn']['pos'])==(40,108,-17)

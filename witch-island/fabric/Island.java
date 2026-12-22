@@ -41,7 +41,7 @@ public final class Island {
         if(!enabled) { if(old!=null)p.removeEffect(e); }
         else if(old==null || old.getDuration()<25) p.addEffect(new MobEffectInstance(e,60,0,false,false,true));
     }
-    static int score(MinecraftServer s,ServerPlayer p,String key) {
+    public static int score(MinecraftServer s,ServerPlayer p,String key) {
         var b=s.getScoreboard();
         var o=b.getObjective("wi."+key);
         var v=o==null?null:b.getPlayerScoreInfo(p,o);

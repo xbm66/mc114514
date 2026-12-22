@@ -21,7 +21,7 @@ public final class Powers {
         var data=stack.get(DataComponents.CUSTOM_DATA);
         if(data==null)return false;
         var tag=data.copyTag();
-        return tag.getBooleanOr("wi_wand",false)||tag.getBooleanOr("wi_desk",false)
+        return tag.getBooleanOr("wi_lens",false)||tag.contains("wi_proof")||tag.getBooleanOr("wi_wand",false)||tag.getBooleanOr("wi_desk",false)
             ||tag.getBooleanOr("wi_camera",false)||tag.getBooleanOr("wi_paint",false);
     }
     static int val(ServerPlayer p,String k){return Island.score(p.level().getServer(),p,k);}

@@ -5,9 +5,10 @@ sys.path.insert(0,str(Path(__file__).resolve().parent/'nbtdeps'))
 import nbtlib as n
 
 base=Path(__file__).resolve().parent
-src=base/'魔女岛 · 任务大厅 0.8.1'
-saves=Path(os.environ['WIMC'])/'versions/1.21.11-Fabric 0.20.1/saves'
-dst=saves/'魔女岛 · 单人任务测试 0.8.1'
+src=base/'魔女岛 · 任务大厅 0.9.0'
+saves=Path(sys.argv[1]).resolve() if len(sys.argv)>1 else Path(os.environ['WIMC'])/'versions/1.21.11-Fabric 0.20.1/saves'
+saves.mkdir(parents=True,exist_ok=True)
+dst=saves/'魔女岛 · 单人任务测试 0.9.0'
 if dst.exists(): raise FileExistsError(dst)
 start="""execute if score #started wi.sys matches 1 run return 0
 execute unless entity @s[tag=wi.waiting,tag=!wi.bot,tag=!wi.out,gamemode=!spectator,scores={wi.ready=1,wi.seat=1..12}] run return 0
@@ -47,6 +48,16 @@ with tempfile.TemporaryDirectory(dir=saves.parent) as tmp:
                       'execute if entity @s[tag=wi.dm,tag=!wi.out] if score @s wi matches 393 run return run function wi:solo/release\n'
                       'execute if entity @s[tag=wi.player,tag=!wi.out] if score @s wi matches 390 run return run function wi:jail\n'
                       'execute if entity @s[tag=wi.player,tag=!wi.out] if score @s wi matches 391 run return run function wi:hall/release\n'+text)
+            if key.startswith('data/wi/function/field/submit'):
+                j=int(key.split('submit')[1].split('.')[0])
+                lines=text.splitlines()
+                assert sum('unless entity @a[tag=' in line for line in lines)==1
+                assert sum(line.startswith('tellraw ') for line in lines)==2
+                text='\n'.join(line for line in lines if 'unless entity @a[tag=' not in line and not line.startswith('tellraw '))+'\n'
+                text+=f'scoreboard players operation #quest{j} wi.sys = #round wi.sys\n'
+                text+=''.join(f'execute if score @s wi.seat matches {i} run function wi:quest/prize{i}_{j}\n' for i in range(1,8))
+                text+=f'scoreboard players set @s wi.task{j} 3\ntellraw @s {{"text":"单人演练 · 证物核验通过，奖励已发放。","color":"green"}}\n'
+            text=text.replace('带上证物，到委托人身边 5 格内交付。','单人演练 · 拾取后在此交付，自动核验发奖。')
             if key=='data/wi/function/tick.mcfunction':
                 text=text+'\nexecute unless entity @a[tag=wi.solo] as @a[tag=wi.bot,tag=wi.test,tag=!wi.player,limit=1] run function wi:solo/adopt\n'
             text=text.replace('十二人在线且准备完成后，按墙上的石按钮全员开局。','单人测试 · 准备后按墙上的石按钮入岛。')

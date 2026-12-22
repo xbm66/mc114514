@@ -3,12 +3,12 @@ item='minecraft:writable_book[minecraft:custom_data={wi_card:1b},minecraft:custo
 fn('sheet/book','tag @s add wi.cardgiven',f'execute unless items entity @s inventory.* *[minecraft:custom_data~{{wi_card:1b}}] unless items entity @s hotbar.* *[minecraft:custom_data~{{wi_card:1b}}] unless items entity @s weapon.offhand *[minecraft:custom_data~{{wi_card:1b}}] run give @s {item}',
    note('身份簿 · 右键写人设，点完成保存。潜行右键选编号、属性和魔法。','aqua'))
 fn('sheet/open','execute if entity @s[tag=wi.player] run return run dialog show @s wi:inplay','function wi:card')
-dialog('inplay','身份簿  /  岛上记录',['数值已锁定，人物描述可以继续写。'],[('查看车卡',1),('魔法菜单',7),('附近调查',9),('补领手册',55),('补领手杖',8),('我的任务',300)])
+dialog('inplay','身份簿  /  岛上记录',['数值已锁定，人物描述可以继续写。'],[('查看车卡',1),('魔法菜单',7),('补领放大镜',9) if 'find0' in obj else ('附近调查',9),('补领手册',55),('补领手杖',8),('我的任务',300)])
 fn('card','execute if entity @s[tag=wi.draft] run return run tag @s add wi.op_editor',
    'execute if score @s wi.slot matches 0 run return run dialog show @s wi:join',
    say(tx('预备魔女 0','light_purple'),score('wi.slot'),tx('   六项属性 · 25 点')),
    say(*[c for k,label in stats.items() for c in (tx(' '+label+' '),score('wi.'+k))]),
    [f'execute if score @s wi.pick matches {i} run '+note(n+' · '+desc[i],'aqua') for i,n in enumerate(spells) if i],
-   say(btn('技能菜单 ',7),btn('补手杖 ',8),btn('调查 ',9),btn('补手册 ',55),btn('补身份簿',57)))
+   say(btn('技能菜单 ',7),btn('补手杖 ',8),btn('调查簿 ',300) if 'find0' in obj else btn('调查 ',9),btn('补手册 ',55),btn('补身份簿',57)))
 fn('zero',[f'scoreboard players set @s wi.{o} 0' for o in stats],'scoreboard players set @s wi.left 25')
 fn('alloc',[f'scoreboard players set @s wi.{o} 4' for o in stats],'scoreboard players set @s wi.left 1')

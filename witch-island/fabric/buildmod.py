@@ -25,7 +25,7 @@ if __name__=='__main__':
   qa.writestr('qa.mixins.json',json.dumps(dict(required=True,package='wi.qa',compatibilityLevel='JAVA_21',mixins=['Entry','QA'],injectors={'defaultRequire':1})))
  with zipfile.ZipFile(out,'a',compression=8) as z:
   def add(p,v):z.writestr(p,json.dumps(v,ensure_ascii=False).encode('utf8'))
-  add('fabric.mod.json',dict(schemaVersion=1,id='witch_island',name='Witch Island',version='0.8.1',environment='*',mixins=['wi.mixins.json'],depends=dict(minecraft='1.21.11',java='>=21',fabricloader='>=0.18.4')))
+  add('fabric.mod.json',dict(schemaVersion=1,id='witch_island',name='Witch Island',version='0.9.0',environment='*',mixins=['wi.mixins.json'],depends=dict(minecraft='1.21.11',java='>=21',fabricloader='>=0.18.4')))
   add('wi.mixins.json',dict(required=True,package='wi.mixins',compatibilityLevel='JAVA_21',mixins=['EffectsMixin','TickMixin','InventoryMixin','BoundSelectionMixin','BoundMenuMixin','RespawnMixin','SignalMixin','SpeedMixin','DamageMixin','DeathMixin','LogoutMixin','CardMixin','FormCommandMixin'],client=['SkinMixin','SheetScreenMixin'],injectors={'defaultRequire':1}))
   for lang,labels in [('zh_cn',['魔女化','魔女杀手','回蓝抑制']),('en_us',['Witch Form','Witch Slayer','Mana Suppression'])]:
    add(f'assets/wi/lang/{lang}.json',dict(zip(['effect.wi.witch','effect.wi.slayer','effect.wi.suppress'],labels)))

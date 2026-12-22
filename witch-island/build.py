@@ -28,7 +28,7 @@ def dialog(key,title,body,actions,cols=2,after=None,back='close'):
     elif back is not None:data['exit_action']=dict(label='返回上一页',width=200,
         action=dict(type='minecraft:run_command',command=f'/trigger wi set {back}'))
     put('data/wi/dialog/'+key+'.json',data)
-put('pack.mcmeta',dict(pack=dict(description='魔女岛  /  车卡与魔法   ·   0.8.1   /   Java 1.21.11',min_format=[94,1],max_format=[94,1])))
+put('pack.mcmeta',dict(pack=dict(description='魔女岛  /  车卡与魔法   ·   0.9.0   /   Java 1.21.11',min_format=[94,1],max_format=[94,1])))
 for t in ['load','tick']:put('data/minecraft/tags/function/'+t+'.json',dict(values=['wi:'+t]))
 spells='无 魔女杀手 死亡回溯 洗脑 操控液体 视线诱导 灵魂互换 模仿 幻视 点火 怪力 漂浮 千里眼 治疗'.split()
 desc=['','常驻速度 I，3 格内压低他人回蓝','死亡后尝试返回30秒前','选中近处角色，发出短令','消耗颜料标记或减速','令目标短暂看向你','同意后互换身份、背包和魔法 3 分钟','前方 4 格持续模拟声音 6 秒，或复述一句话','幸运 I，读取魔法、侵蚀或旧物记忆','火苗击退目标，燃烧 2 秒','常驻力量，举起和短抛','飞行 5 秒（限高 2 格）与缓降 10 秒，可对他人施放','常驻夜视，私密高亮 2 秒。相机右键拍照','瞄准同伴治疗并净化，靠近损坏物修复，否则自疗']
@@ -43,7 +43,7 @@ stats={'hp':'生命','fit':'体能','agi':'敏捷','sense':'感知','mag':'魔�
 mods={'max_health':('hp',2,'add_value'),'attack_speed':('fit',.04,'add_multiplied_base'),'water_movement_efficiency':('fit',.1,'add_value'),'movement_speed':('agi',.025,'add_multiplied_base'),'jump_strength':('agi',.015,'add_multiplied_base')}
 def removeMods():
     return ['attribute @s minecraft:scale modifier remove wi:duck']+[f'attribute @s minecraft:{k} modifier remove wi:{k}' for k in mods]+['attribute @s minecraft:knockback_resistance modifier remove wi:heavy','attribute @s minecraft:gravity modifier remove wi:air']
-obj='seat guide echo sys optics aura wind spin ack why sight ember igniter epoch slot pick ready mp max regen rot witch mode req wait borrow seen timer hush look lead sneak hold fly last dead age paid inc left step hit tmp prev mark dur by kills fire fall victim took prevkill killer see abyss ll'.split()+list(stats)+['cd'+str(i) for i in range(1,14)]
+obj='space find0 find1 find2 find3 find4 seat guide echo sys optics aura wind spin ack why sight ember igniter epoch slot pick ready mp max regen rot witch mode req wait borrow seen timer hush look lead sneak hold fly last dead age paid inc left step hit tmp prev mark dur by kills fire fall victim took prevkill killer see abyss ll'.split()+list(stats)+['cd'+str(i) for i in range(1,14)]
 obj += [f'o{i}' for i in range(1,8)]+['targetq','desk','grade','ruling','wanted','dmconfirm','swing']+[f'{key}{i}' for i in range(5) for key in ('task','favor')]
 custom={'wi':'trigger','wi.use':'minecraft.used:minecraft.carrot_on_a_stick','wi.death':'deathCount','wi.hurt':'minecraft.custom:minecraft.damage_taken','wi.dmg':'minecraft.custom:minecraft.damage_dealt'}
 fn('load',[f'scoreboard objectives add wi.{o} dummy' for o in obj],[f'scoreboard objectives add {o} {v}' for o,v in custom.items()],
@@ -51,7 +51,7 @@ fn('load',[f'scoreboard objectives add wi.{o} dummy' for o in obj],[f'scoreboard
 dialog('join','魔女岛  /  入岛登记',['七间牢房，七张空白车卡。','选择空闲编号。人设写在身份簿，在单页配点后确认准备。'],[(f'第 0{i} 号',10+i) for i in range(1,8)]+[('工作人员',259),('补领身份簿',57)])
 dialog('powers','固有魔法  /  十三选一',['选中可预览。签名时才锁定魔法。'],[(f'{i:02d}  {n}',100+i) for i,n in enumerate(spells) if i]+[('返回车卡',1)])
 # Ownership survives logout. An admin reset advances the epoch to invalidate offline cards.
-fn('init','execute if entity @s[tag=wi.staff] run function wi:staff/clear','execute if entity @s[tag=wi.exchange] run function wi:swap/end','tag @s add wi.op_reset','tag @s remove wi.painted','function wi:buff/clear','attribute @s minecraft:max_health modifier remove wi:cap',removeMods(),'tag @s remove wi.hot','tag @s remove wi.mask','tag @s remove wi.vision','tag @s remove wi.zero',[f'tag @s remove wi.n{i}' for i in range(1,8)],'tag @s remove wi.player','tag @s remove wi.actor','tag @s remove wi.held','tag @s remove wi.weak','tag @s remove wi.blocked','tag @s remove wi.pending','tag @s remove wi.perma','tag @s remove wi.out','tag @s remove wi.draft','tag @s remove wi.witch','tag @s remove wi.exchange',
+fn('init','clear @s carrot_on_a_stick[custom_data~{wi_lens:1b}]',[f'clear @s amethyst_shard[custom_data~{{wi_proof:{j}}}]' for j in range(1,6)],'execute if entity @s[tag=wi.staff] run function wi:staff/clear','execute if entity @s[tag=wi.exchange] run function wi:swap/end','tag @s add wi.op_reset','tag @s remove wi.painted','function wi:buff/clear','attribute @s minecraft:max_health modifier remove wi:cap',removeMods(),'tag @s remove wi.hot','tag @s remove wi.mask','tag @s remove wi.vision','tag @s remove wi.zero',[f'tag @s remove wi.n{i}' for i in range(1,8)],'tag @s remove wi.player','tag @s remove wi.actor','tag @s remove wi.held','tag @s remove wi.weak','tag @s remove wi.blocked','tag @s remove wi.pending','tag @s remove wi.perma','tag @s remove wi.out','tag @s remove wi.draft','tag @s remove wi.witch','tag @s remove wi.exchange',
    [f'scoreboard players set @s wi.{o} 0' for o in obj if o not in ['sys','epoch']],
    [f'scoreboard players set @s {o} 0' for o in custom],
    'scoreboard players operation @s wi.epoch = #round wi.sys','function wi:zero','tag @s remove wi.waiting','scoreboard players enable @s wi')
@@ -65,6 +65,7 @@ fn('apply',removeMods(),[f'execute if score @s wi.{o} matches {i} run attribute 
    'scoreboard players operation @s wi.max = @s wi.mag','scoreboard players operation @s wi.max *= #five wi.sys','scoreboard players add @s wi.max 100','scoreboard players operation @s wi.mp = @s wi.max')
 wand='minecraft:carrot_on_a_stick[minecraft:custom_data={wi_wand:1b},minecraft:custom_name={text:"魔女岛 · 手杖",color:"light_purple",italic:false},minecraft:lore=[{text:"右键施法  /  潜行右键选择技能",color:"aqua"}],minecraft:unbreakable={}]'
 exec(compile(Path('quests.py').read_text(encoding='utf-8'),'quests.py','exec'))
+exec(compile(Path('explore.py').read_text(encoding='utf-8'),'explore.py','exec'))
 fn('sign',stop('unless entity @s[tag=wi.draft,scores={wi.slot=1..7}]','请选择预备魔女。'),
    'scoreboard players set @s wi.tmp 0',
    [stop(f'unless score @s wi.{k} matches 0..10','属性超出范围。') for k in stats],
@@ -76,7 +77,7 @@ fn('sign',stop('unless entity @s[tag=wi.draft,scores={wi.slot=1..7}]','请选择
    'scoreboard players operation @s wi.seat = @s wi.slot',
    'execute if score #hall wi.sys matches 1 run return run function wi:hall/ready',
    'function wi:activate')
-fn('activate','scoreboard players set @s wi.grade 50','scoreboard players operation @s wi.sun = #day wi.sys','tag @s add wi.player','tag @s add wi.actor',[f'execute if score @s wi.slot matches {i} run tag @s add wi.n{i}' for i in range(1,8)],'function wi:apply','function wi:wand','function wi:buff/sync',
+fn('activate','scoreboard players set @s wi.grade 50','scoreboard players operation @s wi.sun = #day wi.sys','tag @s add wi.player','tag @s add wi.actor',[f'execute if score @s wi.slot matches {i} run tag @s add wi.n{i}' for i in range(1,8)],'function wi:apply','function wi:wand','function wi:field/lens','function wi:buff/sync',
    'function wi:guide/issue','give @s minecraft:writable_book[minecraft:custom_name={text:"私人手记 · 名字、外貌和过去",italic:false,color:"gold"}]',
    'effect give @s instant_health 1 4 true','playsound minecraft:block.amethyst_block.chime player @s ~ ~ ~ 1 1',
    note('入岛成功。主手持杖右键使用，潜行右键换招。/trigger wi 打开车卡。','aqua'),'execute unless score #hall wi.sys matches 1 run function wi:menu')
@@ -85,7 +86,7 @@ fn('draft','execute if score @s wi matches 5 run return run function wi:sign',
 fn('route','execute if entity @s[tag=wi.out] run return 0',
    'execute if entity @s[tag=wi.waiting] run return run function wi:hall/wait',
    'execute if entity @s[tag=wi.staff] run return run function wi:quest/menu',
-   'execute if entity @s[tag=wi.player] if score @s wi matches 300 run return run function wi:quest/log',
+   'execute if entity @s[tag=wi.player] if score @s wi matches 300..364 run return run function wi:field/menu',
    'execute if score #started wi.sys matches 1 unless entity @s[tag=wi.player] run return run '+note('本局已开始。'),
    'execute if score @s wi matches 6 if entity @s[tag=wi.draft] run return run function wi:release',
    'execute if score @s wi matches 259 run return run function wi:staff/menu',

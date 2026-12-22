@@ -55,6 +55,33 @@ abstract class QA {
         var src=s.createCommandSourceStack().withEntity(p).withPosition(p.position());
         java.util.function.Consumer<String> run=cmd->s.getCommands().performPrefixedCommand(src,cmd);
         run.accept("function wi:init");
+        if(Boolean.getBoolean("wi.solo")){
+            var n=p;
+            java.util.function.BiConsumer<ServerPlayer,String> execute=(who,cmd)->s.getCommands().performPrefixedCommand(s.createCommandSourceStack().withEntity(who).withPosition(who.position()),cmd);
+            run.accept("scoreboard players set #hall wi.sys 1");
+            run.accept("function wi:hall/arrive");run.accept("function wi:join/1");run.accept("wi_form 1a3333301");
+            run.accept("function wi:hall/start");
+            wi$assert(n.getTags().contains("wi.player")&&!n.getTags().contains("wi.waiting"),"solo start");
+            var bag=n.getInventory();
+            for(int k=0;k<9;k++)if("wi:lens".equals(String.valueOf(bag.getItem(k).get(net.minecraft.core.component.DataComponents.ITEM_MODEL))))bag.setSelectedSlot(k);
+            int[][] spots={{-15,-36},{15,-45},{16,-25},{-26,5},{-12,-20}};
+            for(int j=0;j<5;j++){
+                n.teleportTo(spots[j][0]+.5,125,spots[j][1]+.5);
+                n.level().getChunkAt(n.blockPosition());
+                execute.accept(n,"function wi:field/pulse");
+                execute.accept(n,"scoreboard players set @s wi.use 1");
+                execute.accept(n,"function wi:tick");
+                wi$assert(bag.countItem(Items.AMETHYST_SHARD)==1,"solo pre-accept discovery "+j);
+                for(int op:new int[]{300,340+j,350+j,360+j,360+j}){
+                    execute.accept(n,"scoreboard players set @s wi "+op);
+                    execute.accept(n,"function wi:input");
+                }
+                wi$assert(Island.score(s,n,"task"+j)==3&&bag.countItem(Items.PAPER)==j+1&&bag.countItem(Items.AMETHYST_SHARD)==0,"solo single reward "+j);
+            }
+            s.getPlayerList().remove(n);channel.finishAndReleaseAll();
+            System.out.println("WI-QA DONE");
+            return;
+        }
         run.accept("scoreboard players set @s wi 260");run.accept("function wi:input");
         wi$assert(p.getTags().contains("wi.waiting")&&!p.getTags().contains("wi.actor")&&p.getInventory().countItem(Items.WRITTEN_BOOK)==0,"free staff slot without early role book");
         run.accept("scoreboard players set @s wi 270");run.accept("function wi:input");
@@ -105,10 +132,10 @@ abstract class QA {
         wi$assert(p.hasEffect(MobEffects.NIGHT_VISION),"night vision");
         run.accept("function wi:camera/shoot");
         int sticks=0;for(int i=0;i<36;i++)if(p.getInventory().getItem(i).is(Items.CARROT_ON_A_STICK))sticks++;
-        wi$assert(sticks==3,"wand camera photo");
+        wi$assert(sticks==4,"wand lens camera photo");
         int boundTools=0;
         for(int slot=0;slot<36;slot++)if(wi.Powers.bound(p.getInventory().getItem(slot)))boundTools++;
-        wi$assert(boundTools==2,"only wand and camera bound");
+        wi$assert(boundTools==3,"wand lens and camera bound");
         run.accept("function wi:test/1");Island.tick(s);
         wi$assert(p.hasEffect(Island.slayer)&&p.hasEffect(MobEffects.SPEED),"slayer buffs");
         run.accept("function wi:awaken");Island.tick(s);
@@ -310,7 +337,7 @@ abstract class QA {
             var item=q.getInventory().getItem(i);
             if(item.is(Items.CARROT_ON_A_STICK))models.add(String.valueOf(item.get(net.minecraft.core.component.DataComponents.ITEM_MODEL)));
         }
-        wi$assert(models.size()==12,"twelve role models");
+        wi$assert(models.size()==13,"twelve role models plus lens");
         for(var who:List.of(n,group.get(7),group.get(11))){
             var inv=who.getInventory();
             int slot=-1;
@@ -340,7 +367,34 @@ abstract class QA {
             if(j==4)choose.accept(staff,314);
             choose.accept(staff,323);
             wi$assert(n.getInventory().countItem(Items.PAPER)==j,"no premature prize "+j);
-            choose.accept(staff,321);choose.accept(staff,322);choose.accept(staff,323);choose.accept(staff,323);
+            if(j%2==0)choose.accept(n,350+j);else choose.accept(staff,321);
+            choose.accept(staff,322);
+            wi$assert(Island.score(s,n,"task"+j)==1,"reject missing evidence "+j);
+            int[][] clues={{-15,-36},{15,-45},{16,-25},{-26,5},{-12,-20}};
+            int x=clues[j][0],z=clues[j][1];
+            var pack=n.getInventory();
+            for(int slot=0;slot<9;slot++)if("wi:lens".equals(String.valueOf(pack.getItem(slot).get(net.minecraft.core.component.DataComponents.ITEM_MODEL))))pack.setSelectedSlot(slot);
+            wi$assert(wi.Powers.bound(pack.getSelectedItem()),"bound lens "+j);
+            n.teleportTo(x+.5,125,z+2.5);
+            n.level().getChunkAt(n.blockPosition());
+            execute.accept(n,"fill "+x+" 125 "+z+" "+x+" 127 "+(z+2)+" air");
+            execute.accept(n,"setblock "+x+" 126 "+(z+1)+" stone");
+            execute.accept(n,"function wi:click");
+            wi$assert(pack.countItem(Items.AMETHYST_SHARD)==0,"wall blocks inspection "+j);
+            execute.accept(n,"setblock "+x+" 126 "+(z+1)+" air");
+            if(j==0){
+                execute.accept(n,"give @s stone 2304");
+                execute.accept(n,"function wi:click");
+                wi$assert(Island.score(s,n,"find0")==0,"full inventory retains sparkle");
+                execute.accept(n,"clear @s stone");
+            }
+            execute.accept(n,"function wi:click");execute.accept(n,"function wi:click");
+            wi$assert(pack.countItem(Items.AMETHYST_SHARD)==1,"single discovery "+j);
+            n.teleportTo(40.5,108,-12.5);choose.accept(n,360+j);
+            wi$assert(pack.countItem(Items.AMETHYST_SHARD)==1,"remote handover denied "+j);
+            n.teleportTo(staff.getX(),125,staff.getZ());choose.accept(n,360+j);choose.accept(n,360+j);
+            wi$assert(pack.countItem(Items.AMETHYST_SHARD)==0&&Island.score(s,n,"find"+j)==2,"handover "+j);
+            choose.accept(staff,322);choose.accept(staff,323);choose.accept(staff,323);
             wi$assert(n.getInventory().countItem(Items.PAPER)==j+1,"single prize "+j);
             choose.accept(staff,324);
             wi$assert(s.getScoreboard().getPlayerScoreInfo(n,s.getScoreboard().getObjective("wi.favor"+j)).value()==1,"private favor "+j);

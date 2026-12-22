@@ -1,11 +1,18 @@
 # 魔女岛：无人毕业（Minecraft 1.21.11 / Fabric）
 
-Minecraft 剧本杀 / 孤岛逃脱整合包。当前版本 **0.8.1**，目标环境 **Minecraft Java 1.21.11 + Fabric Loader 0.20.1**。
+Minecraft 剧本杀 / 孤岛逃脱整合包。当前正式版本 **0.9.0**，目标环境 **Minecraft Java 1.21.11 + Fabric Loader 0.20.1**。
 
 项目包含两部分：
 
 - **正式包**：12 人局（7 名预备魔女 + 4 名真人工作人员 + 典狱长），含车卡、13 种固有魔法、任务台、评审/日程、结局公布与结束屋等。
 - **车卡与魔法独立试玩包**（`WitchIsland-CardMagic-v0.8.1-Fabric.zip`）：只含车卡与魔法，模组自带数据包，丢进 `mods/` 就能在任意世界/服务器使用。
+
+## 0.9.0 快速入口
+
+- [换机交接与验证记录](witch-island/新对话交接.md)
+- [单人任务测试包](witch-island/dist/WitchIsland-Solo-v0.9.0-Fabric.zip) · 选预备魔女，潜行右键放大镜打开调查簿，靠近闪光点右键检查。
+- [正式多人包](witch-island/dist/WitchIsland-v0.9.0-Fabric.zip) · 四位工作人员独立面板，五条委托需交付证物并真人核验。
+- 换机先拉取 main，再从上述包解压 mods 和 saves 到相应实例。请保留旧世界，独立车卡试玩版不得同装。
 
 ## 给接手的 AI / 新电脑
 
@@ -41,7 +48,7 @@ Minecraft 剧本杀 / 孤岛逃脱整合包。当前版本 **0.8.1**，目标环
    ├─ test.py / test_trial.py        # GameTest 数据包检查（需 dev/server.jar）
    ├─ fabric/                        # Fabric 模组源码（Java 21，Fabric Loader，1.21.11）
    ├─ dev/                           # 地图生成/打包/模组构建脚本，nbtdeps、rar-v4 原图、0.8.1 地图等
-   └─ dist/                          # 最新 0.8.1 数据包、模组、发布包、试玩包
+   └─ dist/                          # 最新 0.9.0 数据包、模组、发布包、试玩包
 ```
 
 ## 构建与测试
@@ -58,13 +65,14 @@ python dev/get.py
 python -X utf8 test.py
 python -X utf8 test_trial.py
 
-# 正式/试玩发布包（版本参数见 handoff）
-python -X utf8 dev/pack.py 0.8.1
+# 已有配套 0.9.0 正式 jar 时，生成地图和三种发布包
+python -X utf8 dev/makehall.py
+python -X utf8 dev/pack.py 0.9.0
 ```
 
 模组二进制构建（`fabric/buildmod.py`）需要本机 Minecraft 1.21.11 Fabric 实例，并将环境变量 `WIMC` 指向 `.minecraft` 根目录；`dev/` 下的改名/重映射缓存（`cnamed.jar`、`named.jar`、`libraries/`、`versions/` 等）**没有提交到本仓库**（体积大、属于本机环境），需要在目标机器上另行恢复。相关步骤见 handoff。
 
-`witch-island/dev/rar-v4` 是原地图解包副本（保留），`dev/魔女岛 · 任务大厅 0.8.1` 与 `dev/魔女岛 · 车卡与魔法练习场` 是当前地图副本；旧版本世界与旧 dist 包不在仓库中，留在原开发机。
+`witch-island/dev/rar-v4` 是原地图解包副本（保留）。0.9.0 干净地图在正式和单人发布包里，也可使用 dev/makehall.py 重新生成。
 
 ## 说明
 

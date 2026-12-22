@@ -10,7 +10,7 @@ for i in range(1,14):
         if i==12:buttons.append(('领取照相机',54))
         if i==12 and w:buttons.append(('查看匿名坐标',53))
         # Only recipients see the accept/decline buttons in the invitation.
-        buttons.extend([('查看车卡',1),('附近调查',9),('补领手册',55)])
+        buttons.extend([('查看车卡',1),('补领手册',55)])
         if i==2 and not w: line='普通死亡自动尝试 · 20 MP / 120 秒'
         elif passive:line='常驻被动'
         else:line=f'{(darkcost if w else cost)[i]} MP  /  冷却 {(darkcd if w else cd)[i]} 秒'
@@ -25,15 +25,15 @@ for i in range(1,14):
         actions.append(('复刻 · '+n,71+j))
         echo_routes.append(f'execute if score @s wi.pick matches 7 if score @s wi.witch matches 1 if score @s wi.echo matches {i} if score @s wi matches {71+j} run function wi:echo/{i}_{j}')
         fn(f'echo/{i}_{j}',f'scoreboard players set @s wi.mode {4+j}',note('已选择复刻 · '+n+'，右键施放。','aqua'))
-    actions.extend([('立即使用当前招式',50),('查看车卡',1),('附近调查',9),('补领手册',55)])
+    actions.extend([('立即使用当前招式',50),('查看车卡',1),('补领手册',55)])
     dialog(f'echo{i}','绯红  /  模仿 · '+spells[i],[dd[i],'30 MP / 冷却 45 秒 · 再次接触其他人会替换复刻栏'],actions)
-fn('play',echo_routes,'execute if score @s wi matches 55 run function wi:guide/issue','execute if score @s wi matches 54 if score @s wi.pick matches 12 run function wi:camera','execute if score @s wi matches 53 if score @s wi.pick matches 12 if score @s wi.witch matches 1 run function wi:locations','execute if score @s wi matches 7 run function wi:menu','execute if score @s wi matches 8 run function wi:wand','execute if score @s wi matches 9 run function wi:scan','execute if score @s wi matches 50 run function wi:cast','execute if score @s wi matches 51 run function wi:swap/yes','execute if score @s wi matches 52 run function wi:swap/no',
+fn('play',echo_routes,'execute if score @s wi matches 55 run function wi:guide/issue','execute if score @s wi matches 54 if score @s wi.pick matches 12 run function wi:camera','execute if score @s wi matches 53 if score @s wi.pick matches 12 if score @s wi.witch matches 1 run function wi:locations','execute if score @s wi matches 7 run function wi:menu','execute if score @s wi matches 8 run function wi:wand','execute if score @s wi matches 9 run function wi:field/lens' if 'find0' in obj else 'execute if score @s wi matches 9 run function wi:scan','execute if score @s wi matches 50 run function wi:cast','execute if score @s wi matches 51 run function wi:swap/yes','execute if score @s wi matches 52 run function wi:swap/no',
    [f'execute if score @s wi matches {61+j} if score @s wi.pick matches {i} if score @s wi.witch matches {w} run function wi:mode/{i}_{w}_{j}' for i in range(1,14) for w in (0,1) for j,_ in enumerate((dark[i] if w else []) or modes[i])])
 for i in range(1,14):
     for w in (0,1):
         for j,m in enumerate((dark[i] if w else []) or modes[i]):
             fn(f'mode/{i}_{w}_{j}',f'scoreboard players set @s wi.mode {j}',note('已选择 · '+m+'    右键施放','aqua'))
-fn('scan','tag @s add wi.focus',[f'execute if score @s wi.sense matches {k} as @e[tag=wi.clue,distance=..{4+k}] at @s run particle minecraft:end_rod ~ ~1 ~ 0.2 0.2 0.2 0 12 force @a[tag=wi.focus]' for k in range(11)],'tag @s remove wi.focus',note('感知 · 附近的线索点会闪烁。','aqua'))
+if 'find0' not in obj:fn('scan','tag @s add wi.focus',[f'execute if score @s wi.sense matches {k} as @e[tag=wi.clue,distance=..{4+k}] at @s run particle minecraft:end_rod ~ ~1 ~ 0.2 0.2 0.2 0 12 force @a[tag=wi.focus]' for k in range(11)],'tag @s remove wi.focus',note('感知 · 附近的线索点会闪烁。','aqua'))
 # Casts execute synchronously. wi.caster and wi.target are transient, cleared after all paths.
 fn('cast',stop('if score @s wi.hush matches 1..','禁魔中'),stop('if entity @s[tag=wi.blocked]','当前无法施法'),
    stop('if score @s wi.pick matches 1','常驻被动，无需发动。'),stop('if score @s wi.pick matches 2 if score @s wi.witch matches 0','死亡时自动触发。'),

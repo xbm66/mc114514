@@ -19,6 +19,7 @@ fn('tick',
    'execute as @a[tag=wi.player,tag=!wi.out,gamemode=!spectator] at @s run function wi:fast',
    'execute as @e[tag=wi.actor,scores={wi.dur=1..}] at @s run function wi:control',
    'execute as @e[tag=wi.held] at @s run function wi:carry',
+   ['execute if score #phase wi.sys matches 1..2 if score #tick wi.sys matches 0 as @a[tag=wi.player,tag=!wi.bot,tag=!wi.out,tag=!wi.exchange,tag=!wi.blocked,gamemode=!spectator] at @s run function wi:field/pulse'] if 'find0' in obj else [],
    'scoreboard players add #tick wi.sys 1',
    'execute if score #tick wi.sys matches 20.. run function wi:second')
 fn('bot/upgrade',
@@ -32,6 +33,7 @@ fn('bot/replace',f'execute at {old} run tp @s ~ ~ ~',f'kill {old}',
 fn('bot/timer','scoreboard players remove @s wi.timer 1','execute if score @s wi.timer matches ..0 run function wi:swap/end')
 fn('welcome','execute if entity @s[tag=wi.player] run function wi:clear','function wi:init',say(tx('✦  魔女岛  ','light_purple'),btn('【登记车卡】',1),tx('   随时输入 /trigger wi','gray')))
 fn('click','scoreboard players set @s wi.use 0',
+   ['execute if items entity @s weapon.mainhand carrot_on_a_stick[custom_data~{wi_lens:1b}] run return run function wi:field/use'] if 'find0' in obj else [],
    'execute if items entity @s weapon.mainhand minecraft:carrot_on_a_stick[minecraft:custom_data~{wi_camera:1b}] run return run function wi:camera/shoot',
    'execute if items entity @s weapon.mainhand minecraft:carrot_on_a_stick[minecraft:custom_data~{wi_photo:1b}] run return run tag @s add wi.op_view',
    'execute unless items entity @s weapon.mainhand minecraft:carrot_on_a_stick[minecraft:custom_data~{wi_wand:1b}] run return 0',
