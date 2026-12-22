@@ -15,7 +15,7 @@ def jump(key,name):
 CLEAR='execute if entity @s run dialog clear @s'
 def stopclose(test,msg):
     return [f'execute {test} run '+CLEAR,stop(test,msg)]
-fn('warden/start','scoreboard players set #rate wi.sys 1','scoreboard players set #pause wi.sys 0',
+fn('warden/start','function wi:final/reset','scoreboard players set #rate wi.sys 1','scoreboard players set #pause wi.sys 0',
    'scoreboard players set #phase wi.sys 1','scoreboard players set #remain wi.sys 1800',
    'scoreboard players set #notice wi.sys 0','scoreboard players set #announced wi.sys 0',
    'scoreboard players set #ending wi.sys 0','data remove storage wi:review history','time set day')
@@ -52,7 +52,7 @@ fn('warden/dawn',stop('if score #day wi.sys matches 3..','第三晚必须召开�
    'scoreboard players set #notice wi.sys 0','scoreboard players set #announced wi.sys 0',
    'scoreboard players set #remain wi.sys 1500',
    'execute if score #day wi.sys matches 3 run scoreboard players set #remain wi.sys 1200',
-   'scoreboard players set @a[tag=wi.player] wi.ruling 0','time set day',public('新的一天开始，恢复探索。','aqua'))
+   'scoreboard players set @a[tag=wi.player] wi.ruling 0','execute if score #day wi.sys matches 2 run tellraw @a[tag=wi.staff] '+js(tx('第二天起，各岗位可向尚未受托的玩家发布委托，无需小物件。','aqua')),'time set day',public('新的一天开始，恢复探索。','aqua'))
 fn('warden/endday',*stopclose('unless score #phase wi.sys matches 1','当前不是白天活动时间。'),
    CLEAR,'function wi:warden/night')
 fn('warden/announce',*stopclose('unless score #phase wi.sys matches 2','只有在夜晚才能发布评估公告。'),
@@ -66,15 +66,17 @@ fn('warden/meet',*stopclose('unless score #phase wi.sys matches 2','只能在夜
    'scoreboard players set @a[tag=wi.player] wi.ruling 0',CLEAR,'function wi:warden/gather',
    'execute if score #day wi.sys matches ..2 run '+public('评估会议开始，请依次陈述。','gold'),
    'execute if score #day wi.sys matches 3 run '+public('最终评估开始，请准备陈述与申诉。','gold'))
-fn('warden/gather',[f'execute as @a[tag=!wi.bot,scores={{wi.seat={s}}}] run tp @s {o}' for s,o in enumerate(
+fn('warden/gather',[f'execute as @a[tag=!wi.bot,tag=!wi.out,scores={{wi.seat={s}}}] run tp @s {o}' for s,o in enumerate(
    ['^-2 ^ ^2','^-1 ^ ^2','^0 ^ ^2','^1 ^ ^2','^2 ^ ^2','^-2.5 ^ ^3.5','^-1.5 ^ ^3.5','^-0.5 ^ ^3.5','^0.5 ^ ^3.5','^1.5 ^ ^3.5','^2.5 ^ ^3.5'],1)])
-# The map has an ending room far west at (-589, 144, 112). Centre it and lay seats out inside.
-end_slots=[(-595.5,111.5),(-593.5,111.5),(-591.5,111.5),(-589.5,111.5),
-           (-595.5,113.5),(-593.5,113.5),(-591.5,113.5),(-589.5,113.5),
-           (-595.5,115.5),(-593.5,115.5),(-591.5,115.5)]
-fn('warden/endgather','execute in minecraft:overworld run tp @s -592.5 144 108.5 0 0',
-   [f'execute in minecraft:overworld as @a[tag=!wi.bot,scores={{wi.seat={s}}}] run tp @s {x} 144 {z} 0 0'
-    for s,(x,z) in enumerate(end_slots,1)])
+# The map's own return button goes indoors to -591 137 176.
+end_slots=[(x,z) for z in (175.5,177.5,178.5) for x in (-594.5,-592.5,-590.5,-588.5)]
+fn('warden/endseat','execute if entity @s[gamemode=spectator] run spectate',
+   [f'execute if score @s wi.seat matches {seat} in minecraft:overworld run tp @s {x} 137 {z} 180 0'
+    for seat,(x,z) in enumerate(end_slots,1)],
+   'execute if entity @s[tag=wi.fallen] run gamemode adventure @s',
+   'execute if entity @s[tag=wi.fallen] run tag @s remove wi.watch',
+   'scoreboard players set @s wi.arrivedEnd 1')
+fn('warden/endgather','execute as @a[tag=!wi.bot,scores={wi.seat=1..12}] unless entity @s[nbt={Health:0.0f}] run function wi:warden/endseat')
 fn('warden/endmeet',*stopclose('unless score #phase wi.sys matches 3','当前没有进行中的评估会议。'),
    'execute if score #day wi.sys matches 3 run return run function wi:warden/final',
    'scoreboard players set #phase wi.sys 2','scoreboard players set #pause wi.sys 0','scoreboard players set #rate wi.sys 1',
@@ -83,10 +85,10 @@ fn('warden/endmeet',*stopclose('unless score #phase wi.sys matches 3','当前没
 fn('warden/final','execute unless score #phase wi.sys matches 3 run return 0',
    'function wi:dusk','scoreboard players set #phase wi.sys 4','scoreboard players set #pause wi.sys 1',
    'scoreboard players set #rate wi.sys 1','scoreboard players set #notice wi.sys 0','scoreboard players set #announced wi.sys 0',
-   CLEAR,'function wi:warden/endgather',public('最终评估结束。请所有人回到结束屋，等待结局公布。','gold'))
+   CLEAR,'function wi:final/freeze','function wi:warden/endgather',public('最终评估结束。请所有人回到结束屋，等待结局公布。','gold'))
 dialog('warden','典狱长 · 主持台',['评分与档案仅你可见。主持操作不授予 OP。','观战时输入 /trigger wi 返回此处。','按 Esc 关闭本窗口。'],
        [('七人档案与任务',401),('在线概览',402),('日程与评估',403),('巡场与天气',404),
-        ('广播',405),('评审记录',407),('公布结局',408),('共同进度',331),('补领评审印',330),('当前日程',406)],after='none',back=None)
+        ('广播',405),('评审记录',407),('毕业核验',600),('其他结局',408),('共同进度',331),('补领评审印',330),('当前日程',406)],after='none',back=None)
 fn('warden/home','scoreboard players set @s wi.dmconfirm 0','dialog show @s wi:warden')
 dialog('agenda','日程与评估',['探索时间依次为 30、25、20 分钟。','夜晚回牢房休息；评估只能在夜晚、公告满两分钟后开始。','公告与评估期间计时暂停，不会占用当天时间。'],
        [('查看剩余时间',406),('暂停计时',421),('恢复常速',422),('两倍计时',423),
@@ -109,7 +111,7 @@ fn('warden/nightfall','execute if score #phase wi.sys matches 1 run return run f
 fn('warden/enter_night',CLEAR,'function wi:warden/night')
 fn('warden/restore','tag @s remove wi.patrol','effect clear @s invisibility',
    'execute if entity @s[tag=wi.watch] run gamemode adventure @s','tag @s remove wi.watch')
-fn('warden/back','function wi:warden/restore','execute in minecraft:overworld run tp @s -8.5 125 -19.5 90 0',CLEAR)
+fn('warden/back',stop('if entity @s[tag=wi.fallen] unless score #phase wi.sys matches 4','观战期间仍可通过主持台管理流程。'),'function wi:warden/restore','execute in minecraft:overworld run tp @s -8.5 125 -19.5 90 0',CLEAR)
 fn('warden/watch','tag @s add wi.watch','gamemode spectator @s',note('输入 /trigger wi 打开主持台，点巡场与天气 → 返回大厅。','aqua'),CLEAR)
 fn('warden/clock',stop('unless score #phase wi.sys matches 1..2','当前阶段不能调整探索时间。'),
    'execute if score @s wi matches 424 run scoreboard players add #remain wi.sys 300',
@@ -234,9 +236,12 @@ for idx,(short,full,line,color) in enumerate(endings):
     dialog(f'endconfirm{idx}',full,[line,'确认后立即向全岛公布。'],[('确认公布',470+idx),('取消',408)],after='none',back=408)
     fn(f'ending/ask{idx}',*stopclose('unless score #phase wi.sys matches 4','请在最终评估结束后公布结局。'),f'dialog show @s wi:endconfirm{idx}')
     fn(f'ending/yes{idx}',*stopclose('unless score #phase wi.sys matches 4','请在最终评估结束后公布结局。'),
+       stop('if score #ending wi.sys matches 1..','本局结局已经公布。'),
+       (['function wi:final/audit',stop('unless score #eligible wi.sys matches 1','未通过毕业核验。')] if idx in (5,6) else []),
+       ([stop('unless score #fact5 wi.sys matches 1','请先核验同行条件。')] if idx==6 else []),
        CLEAR,'tellraw @a '+js(['',tx('【结局 · '+full+'】','gold'),' ',tx(line,'white')]),
        'title @a times 10 100 30','title @a title '+js(tx(full,color)),'title @a subtitle '+js(tx(line,'gray')),
-       'playsound minecraft:block.bell.use master @a ~ ~ ~ 1 1',f'scoreboard players set #ending wi.sys {idx+1}')
+       'playsound minecraft:block.bell.use master @a ~ ~ ~ 1 1',f'scoreboard players set #ending wi.sys {idx+1}','execute as @a[tag=wi.player,tag=!wi.bot] run function wi:final/deliver')
 fn('ending/menu',*stopclose('unless score #phase wi.sys matches 4','最终评估结束后才能公布结局。'),'dialog show @s wi:ending_home')
 fn('warden/input','execute unless entity @s[tag=wi.dm,tag=wi.staff,tag=!wi.out,scores={wi.seat=12}] run return 0',
    'execute unless score #started wi.sys matches 1 run return 0',

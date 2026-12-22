@@ -1,0 +1,46 @@
+{
+  "stats": {
+    "minecraft:custom": {
+      "minecraft:time_since_rest": 35272,
+      "minecraft:walk_one_cm": 30380,
+      "minecraft:leave_game": 1,
+      "minecraft:walk_under_water_one_cm": 2264,
+      "minecraft:damage_taken": 10,
+      "minecraft:play_time": 35272,
+      "minecraft:open_shulker_box": 2,
+      "minecraft:jump": 539,
+      "minecraft:time_since_death": 35272,
+      "minecraft:drop": 1,
+      "minecraft:open_barrel": 5,
+      "minecraft:sprint_one_cm": 50522,
+      "minecraft:open_chest": 7,
+      "minecraft:fall_one_cm": 5650,
+      "minecraft:tune_noteblock": 13,
+      "minecraft:total_world_time": 35272,
+      "minecraft:fly_one_cm": 317641,
+      "minecraft:interact_with_anvil": 2,
+      "minecraft:walk_on_water_one_cm": 391,
+      "minecraft:crouch_one_cm": 114,
+      "minecraft:sneak_time": 981,
+      "minecraft:climb_one_cm": 2944
+    },
+    "minecraft:used": {
+      "minecraft:stripped_dark_oak_wood": 1,
+      "minecraft:loom": 1,
+      "minecraft:lever": 1,
+      "minecraft:chest": 2,
+      "minecraft:carrot_on_a_stick": 15,
+      "minecraft:waxed_weathered_copper_bars": 4,
+      "minecraft:written_book": 1,
+      "minecraft:dirt": 2,
+      "minecraft:waxed_exposed_copper_bars": 1
+    },
+    "minecraft:picked_up": {
+      "minecraft:dragon_breath": 1
+    },
+    "minecraft:dropped": {
+      "minecraft:dragon_breath": 1
+    }
+  },
+  "DataVersion": 4671
+}

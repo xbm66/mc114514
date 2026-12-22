@@ -1,0 +1,3980 @@
+{
+  "regions": 34,
+  "chunks": 9625,
+  "barrels": [
+    {
+      "dim": ".",
+      "z": -62,
+      "x": -36,
+      "id": "minecraft:barrel",
+      "y": 107,
+      "Items": [
+        {
+          "Slot": 13,
+          "id": "minecraft:grass_block",
+          "count": 1,
+          "components": {
+            "minecraft:custom_name": "成就——一箱土豆"
+          }
+        }
+      ],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": -54,
+      "x": -33,
+      "id": "minecraft:barrel",
+      "y": 108,
+      "Items": [
+        {
+          "Slot": 13,
+          "id": "minecraft:milk_bucket",
+          "count": 1,
+          "components": {
+            "minecraft:custom_name": "成就——阿能的···"
+          }
+        }
+      ],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": -28,
+      "x": -2,
+      "id": "minecraft:barrel",
+      "y": 111,
+      "Items": [
+        {
+          "Slot": 13,
+          "id": "minecraft:leather_chestplate",
+          "count": 1,
+          "components": {
+            "minecraft:dyed_color": 6192150,
+            "minecraft:custom_name": "汉娜的衣服"
+          }
+        }
+      ],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": -73,
+      "x": -23,
+      "id": "minecraft:barrel",
+      "y": 116,
+      "Items": [
+        {
+          "Slot": 13,
+          "id": "minecraft:wooden_spear",
+          "count": 1,
+          "components": {
+            "minecraft:custom_name": "成就——简易长矛"
+          }
+        }
+      ],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": 91,
+      "x": -26,
+      "id": "minecraft:barrel",
+      "y": 120,
+      "Items": [
+        {
+          "Slot": 13,
+          "id": "minecraft:iron_axe",
+          "count": 1,
+          "components": {
+            "minecraft:custom_name": "你掉的是这个金斧头还是铁斧头"
+          }
+        }
+      ],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": -125,
+      "x": 25,
+      "id": "minecraft:barrel",
+      "y": 123,
+      "Items": [
+        {
+          "Slot": 13,
+          "id": "minecraft:birch_sapling",
+          "count": 1,
+          "components": {
+            "minecraft:max_stack_size": 1,
+            "minecraft:lore": [
+              {
+                "italic": 0,
+                "text": "来自中原一群伙伴，结庐东南山",
+                "color": "dark_purple"
+              }
+            ],
+            "minecraft:custom_name": {
+              "italic": 0,
+              "text": "1994年的树",
+              "color": "blue"
+            },
+            "minecraft:enchantments": {
+              "minecraft:loyalty": 255
+            },
+            "minecraft:custom_data": {
+              "id": "tree_1994"
+            }
+          }
+        }
+      ],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": 83,
+      "x": -82,
+      "id": "minecraft:barrel",
+      "y": 124,
+      "Items": [
+        {
+          "Slot": 13,
+          "id": "minecraft:oak_boat",
+          "count": 1,
+          "components": {
+            "minecraft:custom_name": "船，但是似乎只能坐两个人"
+          }
+        }
+      ],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": -71,
+      "x": -15,
+      "id": "minecraft:barrel",
+      "y": 124,
+      "Items": [
+        {
+          "Slot": 13,
+          "id": "minecraft:lightning_rod",
+          "count": 1,
+          "components": {
+            "minecraft:custom_name": "成就——云华的（）"
+          }
+        }
+      ],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": -41,
+      "x": 11,
+      "id": "minecraft:barrel",
+      "y": 124,
+      "Items": [
+        {
+          "Slot": 13,
+          "id": "minecraft:sugar",
+          "count": 2,
+          "components": {
+            "minecraft:custom_name": "任务道具——好像可以合成某些物品"
+          }
+        }
+      ],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": -1,
+      "x": -66,
+      "id": "minecraft:barrel",
+      "y": 125,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": 2,
+      "x": -66,
+      "id": "minecraft:barrel",
+      "y": 125,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": 16,
+      "x": -66,
+      "id": "minecraft:barrel",
+      "y": 125,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": 19,
+      "x": -66,
+      "id": "minecraft:barrel",
+      "y": 125,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": -1,
+      "x": -65,
+      "id": "minecraft:barrel",
+      "y": 125,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": 2,
+      "x": -65,
+      "id": "minecraft:barrel",
+      "y": 125,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": 16,
+      "x": -65,
+      "id": "minecraft:barrel",
+      "y": 125,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": 19,
+      "x": -65,
+      "id": "minecraft:barrel",
+      "y": 125,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": -1,
+      "x": -64,
+      "id": "minecraft:barrel",
+      "y": 125,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": 2,
+      "x": -64,
+      "id": "minecraft:barrel",
+      "y": 125,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": 16,
+      "x": -64,
+      "id": "minecraft:barrel",
+      "y": 125,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": 19,
+      "x": -64,
+      "id": "minecraft:barrel",
+      "y": 125,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": -1,
+      "x": -63,
+      "id": "minecraft:barrel",
+      "y": 125,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": 2,
+      "x": -63,
+      "id": "minecraft:barrel",
+      "y": 125,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": 16,
+      "x": -63,
+      "id": "minecraft:barrel",
+      "y": 125,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": 19,
+      "x": -63,
+      "id": "minecraft:barrel",
+      "y": 125,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": -1,
+      "x": -55,
+      "id": "minecraft:barrel",
+      "y": 125,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": 2,
+      "x": -55,
+      "id": "minecraft:barrel",
+      "y": 125,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": 16,
+      "x": -55,
+      "id": "minecraft:barrel",
+      "y": 125,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": 19,
+      "x": -55,
+      "id": "minecraft:barrel",
+      "y": 125,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": -1,
+      "x": -54,
+      "id": "minecraft:barrel",
+      "y": 125,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": 2,
+      "x": -54,
+      "id": "minecraft:barrel",
+      "y": 125,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": 16,
+      "x": -54,
+      "id": "minecraft:barrel",
+      "y": 125,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": 19,
+      "x": -54,
+      "id": "minecraft:barrel",
+      "y": 125,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": -1,
+      "x": -53,
+      "id": "minecraft:barrel",
+      "y": 125,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": 2,
+      "x": -53,
+      "id": "minecraft:barrel",
+      "y": 125,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": 16,
+      "x": -53,
+      "id": "minecraft:barrel",
+      "y": 125,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": 19,
+      "x": -53,
+      "id": "minecraft:barrel",
+      "y": 125,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": -1,
+      "x": -52,
+      "id": "minecraft:barrel",
+      "y": 125,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": 2,
+      "x": -52,
+      "id": "minecraft:barrel",
+      "y": 125,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": 16,
+      "x": -52,
+      "id": "minecraft:barrel",
+      "y": 125,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": 19,
+      "x": -52,
+      "id": "minecraft:barrel",
+      "y": 125,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": -105,
+      "x": -51,
+      "id": "minecraft:barrel",
+      "y": 125,
+      "Items": [
+        {
+          "Slot": 13,
+          "id": "minecraft:open_eyeblossom",
+          "count": 1,
+          "components": {
+            "minecraft:custom_name": "任务道具——ajwl的记忆之花"
+          }
+        }
+      ],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": -17,
+      "x": -21,
+      "id": "minecraft:barrel",
+      "y": 125,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": -16,
+      "x": -21,
+      "id": "minecraft:barrel",
+      "y": 125,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": -15,
+      "x": -21,
+      "id": "minecraft:barrel",
+      "y": 125,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": -14,
+      "x": -21,
+      "id": "minecraft:barrel",
+      "y": 125,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": -17,
+      "x": -20,
+      "id": "minecraft:barrel",
+      "y": 125,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": -16,
+      "x": -20,
+      "id": "minecraft:barrel",
+      "y": 125,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": -14,
+      "x": -20,
+      "id": "minecraft:barrel",
+      "y": 125,
+      "Items": [
+        {
+          "Slot": 1,
+          "id": "minecraft:cocoa_beans",
+          "count": 1,
+          "components": {
+            "minecraft:custom_name": "屎"
+          }
+        },
+        {
+          "Slot": 2,
+          "id": "minecraft:cocoa_beans",
+          "count": 1,
+          "components": {
+            "minecraft:custom_name": "屎"
+          }
+        },
+        {
+          "Slot": 3,
+          "id": "minecraft:cocoa_beans",
+          "count": 1,
+          "components": {
+            "minecraft:custom_name": "屎"
+          }
+        },
+        {
+          "Slot": 4,
+          "id": "minecraft:cocoa_beans",
+          "count": 1,
+          "components": {
+            "minecraft:custom_name": "屎"
+          }
+        },
+        {
+          "Slot": 6,
+          "id": "minecraft:cocoa_beans",
+          "count": 1,
+          "components": {
+            "minecraft:custom_name": "屎"
+          }
+        },
+        {
+          "Slot": 10,
+          "id": "minecraft:cocoa_beans",
+          "count": 1,
+          "components": {
+            "minecraft:custom_name": "屎"
+          }
+        },
+        {
+          "Slot": 11,
+          "id": "minecraft:cocoa_beans",
+          "count": 1,
+          "components": {
+            "minecraft:custom_name": "屎"
+          }
+        },
+        {
+          "Slot": 12,
+          "id": "minecraft:cocoa_beans",
+          "count": 1,
+          "components": {
+            "minecraft:custom_name": "屎"
+          }
+        },
+        {
+          "Slot": 13,
+          "id": "minecraft:cocoa_beans",
+          "count": 1,
+          "components": {
+            "minecraft:custom_name": "屎"
+          }
+        },
+        {
+          "Slot": 14,
+          "id": "minecraft:cocoa_beans",
+          "count": 1,
+          "components": {
+            "minecraft:custom_name": "屎"
+          }
+        },
+        {
+          "Slot": 15,
+          "id": "minecraft:cocoa_beans",
+          "count": 1,
+          "components": {
+            "minecraft:custom_name": "屎"
+          }
+        },
+        {
+          "Slot": 21,
+          "id": "minecraft:cocoa_beans",
+          "count": 1,
+          "components": {
+            "minecraft:custom_name": "屎"
+          }
+        },
+        {
+          "Slot": 22,
+          "id": "minecraft:cocoa_beans",
+          "count": 1,
+          "components": {
+            "minecraft:custom_name": "屎"
+          }
+        },
+        {
+          "Slot": 23,
+          "id": "minecraft:cocoa_beans",
+          "count": 1,
+          "components": {
+            "minecraft:custom_name": "屎"
+          }
+        },
+        {
+          "Slot": 24,
+          "id": "minecraft:cocoa_beans",
+          "count": 1,
+          "components": {
+            "minecraft:custom_name": "屎"
+          }
+        }
+      ],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": -13,
+      "x": -20,
+      "id": "minecraft:barrel",
+      "y": 125,
+      "Items": [
+        {
+          "Slot": 2,
+          "id": "minecraft:cocoa_beans",
+          "count": 1,
+          "components": {
+            "minecraft:custom_name": "屎"
+          }
+        },
+        {
+          "Slot": 3,
+          "id": "minecraft:cocoa_beans",
+          "count": 1,
+          "components": {
+            "minecraft:custom_name": "屎"
+          }
+        },
+        {
+          "Slot": 4,
+          "id": "minecraft:cocoa_beans",
+          "count": 1,
+          "components": {
+            "minecraft:custom_name": "屎"
+          }
+        },
+        {
+          "Slot": 5,
+          "id": "minecraft:cocoa_beans",
+          "count": 1,
+          "components": {
+            "minecraft:custom_name": "屎"
+          }
+        },
+        {
+          "Slot": 6,
+          "id": "minecraft:cocoa_beans",
+          "count": 1,
+          "components": {
+            "minecraft:custom_name": "屎"
+          }
+        },
+        {
+          "Slot": 10,
+          "id": "minecraft:cocoa_beans",
+          "count": 1,
+          "components": {
+            "minecraft:custom_name": "屎"
+          }
+        },
+        {
+          "Slot": 11,
+          "id": "minecraft:cocoa_beans",
+          "count": 1,
+          "components": {
+            "minecraft:custom_name": "屎"
+          }
+        },
+        {
+          "Slot": 12,
+          "id": "minecraft:cocoa_beans",
+          "count": 1,
+          "components": {
+            "minecraft:custom_name": "屎"
+          }
+        },
+        {
+          "Slot": 13,
+          "id": "minecraft:cocoa_beans",
+          "count": 1,
+          "components": {
+            "minecraft:custom_name": "屎"
+          }
+        },
+        {
+          "Slot": 14,
+          "id": "minecraft:cocoa_beans",
+          "count": 1,
+          "components": {
+            "minecraft:custom_name": "屎"
+          }
+        },
+        {
+          "Slot": 15,
+          "id": "minecraft:cocoa_beans",
+          "count": 1,
+          "components": {
+            "minecraft:custom_name": "屎"
+          }
+        },
+        {
+          "Slot": 16,
+          "id": "minecraft:cocoa_beans",
+          "count": 1,
+          "components": {
+            "minecraft:custom_name": "屎"
+          }
+        },
+        {
+          "Slot": 20,
+          "id": "minecraft:cocoa_beans",
+          "count": 1,
+          "components": {
+            "minecraft:custom_name": "屎"
+          }
+        },
+        {
+          "Slot": 21,
+          "id": "minecraft:cocoa_beans",
+          "count": 1,
+          "components": {
+            "minecraft:custom_name": "屎"
+          }
+        },
+        {
+          "Slot": 22,
+          "id": "minecraft:cocoa_beans",
+          "count": 1,
+          "components": {
+            "minecraft:custom_name": "屎"
+          }
+        }
+      ],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": -17,
+      "x": -19,
+      "id": "minecraft:barrel",
+      "y": 125,
+      "Items": [
+        {
+          "Slot": 2,
+          "id": "minecraft:cocoa_beans",
+          "count": 1,
+          "components": {
+            "minecraft:custom_name": "屎"
+          }
+        },
+        {
+          "Slot": 3,
+          "id": "minecraft:cocoa_beans",
+          "count": 1,
+          "components": {
+            "minecraft:custom_name": "屎"
+          }
+        },
+        {
+          "Slot": 11,
+          "id": "minecraft:cocoa_beans",
+          "count": 1,
+          "components": {
+            "minecraft:custom_name": "屎"
+          }
+        },
+        {
+          "Slot": 13,
+          "id": "minecraft:cocoa_beans",
+          "count": 1,
+          "components": {
+            "minecraft:custom_name": "屎"
+          }
+        },
+        {
+          "Slot": 14,
+          "id": "minecraft:cocoa_beans",
+          "count": 1,
+          "components": {
+            "minecraft:custom_name": "屎"
+          }
+        },
+        {
+          "Slot": 20,
+          "id": "minecraft:cocoa_beans",
+          "count": 1,
+          "components": {
+            "minecraft:custom_name": "屎"
+          }
+        },
+        {
+          "Slot": 21,
+          "id": "minecraft:cocoa_beans",
+          "count": 1,
+          "components": {
+            "minecraft:custom_name": "屎"
+          }
+        },
+        {
+          "Slot": 22,
+          "id": "minecraft:cocoa_beans",
+          "count": 1,
+          "components": {
+            "minecraft:custom_name": "屎"
+          }
+        },
+        {
+          "Slot": 23,
+          "id": "minecraft:cocoa_beans",
+          "count": 1,
+          "components": {
+            "minecraft:custom_name": "屎"
+          }
+        },
+        {
+          "Slot": 24,
+          "id": "minecraft:cocoa_beans",
+          "count": 1,
+          "components": {
+            "minecraft:custom_name": "屎"
+          }
+        }
+      ],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": -31,
+      "x": -18,
+      "id": "minecraft:barrel",
+      "y": 125,
+      "Items": [
+        {
+          "Slot": 13,
+          "id": "minecraft:stick",
+          "count": 1,
+          "components": {
+            "minecraft:lore": [
+              {
+                "italic": 0,
+                "text": "前辈遗留下的物品",
+                "color": "gray"
+              }
+            ],
+            "minecraft:max_stack_size": 1,
+            "minecraft:custom_name": {
+              "italic": 0,
+              "text": "烧火棍",
+              "color": "gold"
+            },
+            "minecraft:custom_data": {
+              "id": "burn_stick"
+            }
+          }
+        }
+      ],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": -11,
+      "x": -16,
+      "id": "minecraft:barrel",
+      "y": 125,
+      "Items": [
+        {
+          "Slot": 3,
+          "id": "minecraft:cocoa_beans",
+          "count": 1,
+          "components": {
+            "minecraft:custom_name": "屎"
+          }
+        },
+        {
+          "Slot": 4,
+          "id": "minecraft:cocoa_beans",
+          "count": 1,
+          "components": {
+            "minecraft:custom_name": "屎"
+          }
+        },
+        {
+          "Slot": 12,
+          "id": "minecraft:cocoa_beans",
+          "count": 1,
+          "components": {
+            "minecraft:custom_name": "屎"
+          }
+        },
+        {
+          "Slot": 21,
+          "id": "minecraft:cocoa_beans",
+          "count": 1,
+          "components": {
+            "minecraft:custom_name": "屎"
+          }
+        },
+        {
+          "Slot": 22,
+          "id": "minecraft:cocoa_beans",
+          "count": 1,
+          "components": {
+            "minecraft:custom_name": "屎"
+          }
+        }
+      ],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": -12,
+      "x": -15,
+      "id": "minecraft:barrel",
+      "y": 125,
+      "Items": [
+        {
+          "Slot": 11,
+          "id": "minecraft:cocoa_beans",
+          "count": 1,
+          "components": {
+            "minecraft:custom_name": "屎"
+          }
+        },
+        {
+          "Slot": 12,
+          "id": "minecraft:cocoa_beans",
+          "count": 1,
+          "components": {
+            "minecraft:custom_name": "屎"
+          }
+        },
+        {
+          "Slot": 13,
+          "id": "minecraft:cocoa_beans",
+          "count": 1,
+          "components": {
+            "minecraft:custom_name": "屎"
+          }
+        },
+        {
+          "Slot": 17,
+          "id": "minecraft:cocoa_beans",
+          "count": 1,
+          "components": {
+            "minecraft:custom_name": "屎"
+          }
+        },
+        {
+          "Slot": 21,
+          "id": "minecraft:cocoa_beans",
+          "count": 1,
+          "components": {
+            "minecraft:custom_name": "屎"
+          }
+        },
+        {
+          "Slot": 22,
+          "id": "minecraft:cocoa_beans",
+          "count": 1,
+          "components": {
+            "minecraft:custom_name": "屎"
+          }
+        },
+        {
+          "Slot": 23,
+          "id": "minecraft:cocoa_beans",
+          "count": 1,
+          "components": {
+            "minecraft:custom_name": "屎"
+          }
+        },
+        {
+          "Slot": 24,
+          "id": "minecraft:cocoa_beans",
+          "count": 1,
+          "components": {
+            "minecraft:custom_name": "屎"
+          }
+        },
+        {
+          "Slot": 25,
+          "id": "minecraft:cocoa_beans",
+          "count": 1,
+          "components": {
+            "minecraft:custom_name": "屎"
+          }
+        },
+        {
+          "Slot": 26,
+          "id": "minecraft:cocoa_beans",
+          "count": 1,
+          "components": {
+            "minecraft:custom_name": "屎"
+          }
+        }
+      ],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": -11,
+      "x": -15,
+      "id": "minecraft:barrel",
+      "y": 125,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": -1,
+      "x": -66,
+      "id": "minecraft:barrel",
+      "y": 126,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": 2,
+      "x": -66,
+      "id": "minecraft:barrel",
+      "y": 126,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": 16,
+      "x": -66,
+      "id": "minecraft:barrel",
+      "y": 126,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": 19,
+      "x": -66,
+      "id": "minecraft:barrel",
+      "y": 126,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": -1,
+      "x": -65,
+      "id": "minecraft:barrel",
+      "y": 126,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": 2,
+      "x": -65,
+      "id": "minecraft:barrel",
+      "y": 126,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": 16,
+      "x": -65,
+      "id": "minecraft:barrel",
+      "y": 126,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": 19,
+      "x": -65,
+      "id": "minecraft:barrel",
+      "y": 126,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": -1,
+      "x": -64,
+      "id": "minecraft:barrel",
+      "y": 126,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": 2,
+      "x": -64,
+      "id": "minecraft:barrel",
+      "y": 126,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": 16,
+      "x": -64,
+      "id": "minecraft:barrel",
+      "y": 126,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": 19,
+      "x": -64,
+      "id": "minecraft:barrel",
+      "y": 126,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": -1,
+      "x": -63,
+      "id": "minecraft:barrel",
+      "y": 126,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": 2,
+      "x": -63,
+      "id": "minecraft:barrel",
+      "y": 126,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": 16,
+      "x": -63,
+      "id": "minecraft:barrel",
+      "y": 126,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": 19,
+      "x": -63,
+      "id": "minecraft:barrel",
+      "y": 126,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": -1,
+      "x": -55,
+      "id": "minecraft:barrel",
+      "y": 126,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": 2,
+      "x": -55,
+      "id": "minecraft:barrel",
+      "y": 126,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": 16,
+      "x": -55,
+      "id": "minecraft:barrel",
+      "y": 126,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": 19,
+      "x": -55,
+      "id": "minecraft:barrel",
+      "y": 126,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": -1,
+      "x": -54,
+      "id": "minecraft:barrel",
+      "y": 126,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": 2,
+      "x": -54,
+      "id": "minecraft:barrel",
+      "y": 126,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": 16,
+      "x": -54,
+      "id": "minecraft:barrel",
+      "y": 126,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": 19,
+      "x": -54,
+      "id": "minecraft:barrel",
+      "y": 126,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": -1,
+      "x": -53,
+      "id": "minecraft:barrel",
+      "y": 126,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": 2,
+      "x": -53,
+      "id": "minecraft:barrel",
+      "y": 126,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": 16,
+      "x": -53,
+      "id": "minecraft:barrel",
+      "y": 126,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": 19,
+      "x": -53,
+      "id": "minecraft:barrel",
+      "y": 126,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": -1,
+      "x": -52,
+      "id": "minecraft:barrel",
+      "y": 126,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": 2,
+      "x": -52,
+      "id": "minecraft:barrel",
+      "y": 126,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": 16,
+      "x": -52,
+      "id": "minecraft:barrel",
+      "y": 126,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": 19,
+      "x": -52,
+      "id": "minecraft:barrel",
+      "y": 126,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": -17,
+      "x": -21,
+      "id": "minecraft:barrel",
+      "y": 126,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": -16,
+      "x": -21,
+      "id": "minecraft:barrel",
+      "y": 126,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": -15,
+      "x": -21,
+      "id": "minecraft:barrel",
+      "y": 126,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": -14,
+      "x": -21,
+      "id": "minecraft:barrel",
+      "y": 126,
+      "Items": [
+        {
+          "Slot": 4,
+          "id": "minecraft:cocoa_beans",
+          "count": 1,
+          "components": {
+            "minecraft:custom_name": "屎"
+          }
+        },
+        {
+          "Slot": 5,
+          "id": "minecraft:cocoa_beans",
+          "count": 1,
+          "components": {
+            "minecraft:custom_name": "屎"
+          }
+        },
+        {
+          "Slot": 6,
+          "id": "minecraft:cocoa_beans",
+          "count": 1,
+          "components": {
+            "minecraft:custom_name": "屎"
+          }
+        },
+        {
+          "Slot": 11,
+          "id": "minecraft:cocoa_beans",
+          "count": 1,
+          "components": {
+            "minecraft:custom_name": "屎"
+          }
+        },
+        {
+          "Slot": 12,
+          "id": "minecraft:cocoa_beans",
+          "count": 1,
+          "components": {
+            "minecraft:custom_name": "屎"
+          }
+        },
+        {
+          "Slot": 13,
+          "id": "minecraft:cocoa_beans",
+          "count": 1,
+          "components": {
+            "minecraft:custom_name": "屎"
+          }
+        },
+        {
+          "Slot": 15,
+          "id": "minecraft:cocoa_beans",
+          "count": 1,
+          "components": {
+            "minecraft:custom_name": "屎"
+          }
+        },
+        {
+          "Slot": 20,
+          "id": "minecraft:cocoa_beans",
+          "count": 1,
+          "components": {
+            "minecraft:custom_name": "屎"
+          }
+        },
+        {
+          "Slot": 21,
+          "id": "minecraft:cocoa_beans",
+          "count": 1,
+          "components": {
+            "minecraft:custom_name": "屎"
+          }
+        },
+        {
+          "Slot": 22,
+          "id": "minecraft:cocoa_beans",
+          "count": 1,
+          "components": {
+            "minecraft:custom_name": "屎"
+          }
+        },
+        {
+          "Slot": 23,
+          "id": "minecraft:cocoa_beans",
+          "count": 1,
+          "components": {
+            "minecraft:custom_name": "屎"
+          }
+        },
+        {
+          "Slot": 24,
+          "id": "minecraft:cocoa_beans",
+          "count": 1,
+          "components": {
+            "minecraft:custom_name": "屎"
+          }
+        }
+      ],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": -17,
+      "x": -20,
+      "id": "minecraft:barrel",
+      "y": 126,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": -16,
+      "x": -20,
+      "id": "minecraft:barrel",
+      "y": 126,
+      "Items": [
+        {
+          "Slot": 2,
+          "id": "minecraft:cocoa_beans",
+          "count": 1,
+          "components": {
+            "minecraft:custom_name": "屎"
+          }
+        },
+        {
+          "Slot": 3,
+          "id": "minecraft:cocoa_beans",
+          "count": 1,
+          "components": {
+            "minecraft:custom_name": "屎"
+          }
+        },
+        {
+          "Slot": 10,
+          "id": "minecraft:cocoa_beans",
+          "count": 1,
+          "components": {
+            "minecraft:custom_name": "屎"
+          }
+        },
+        {
+          "Slot": 11,
+          "id": "minecraft:cocoa_beans",
+          "count": 1,
+          "components": {
+            "minecraft:custom_name": "屎"
+          }
+        },
+        {
+          "Slot": 12,
+          "id": "minecraft:cocoa_beans",
+          "count": 1,
+          "components": {
+            "minecraft:custom_name": "屎"
+          }
+        },
+        {
+          "Slot": 13,
+          "id": "minecraft:cocoa_beans",
+          "count": 1,
+          "components": {
+            "minecraft:custom_name": "屎"
+          }
+        },
+        {
+          "Slot": 14,
+          "id": "minecraft:cocoa_beans",
+          "count": 1,
+          "components": {
+            "minecraft:custom_name": "屎"
+          }
+        },
+        {
+          "Slot": 23,
+          "id": "minecraft:cocoa_beans",
+          "count": 1,
+          "components": {
+            "minecraft:custom_name": "屎"
+          }
+        },
+        {
+          "Slot": 24,
+          "id": "minecraft:cocoa_beans",
+          "count": 1,
+          "components": {
+            "minecraft:custom_name": "屎"
+          }
+        }
+      ],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": -11,
+      "x": -15,
+      "id": "minecraft:barrel",
+      "y": 126,
+      "Items": [
+        {
+          "Slot": 12,
+          "id": "minecraft:cocoa_beans",
+          "count": 2,
+          "components": {
+            "minecraft:custom_name": "屎"
+          }
+        },
+        {
+          "Slot": 13,
+          "id": "minecraft:cocoa_beans",
+          "count": 1,
+          "components": {
+            "minecraft:custom_name": "屎"
+          }
+        },
+        {
+          "Slot": 14,
+          "id": "minecraft:cocoa_beans",
+          "count": 1,
+          "components": {
+            "minecraft:custom_name": "屎"
+          }
+        },
+        {
+          "Slot": 22,
+          "id": "minecraft:cocoa_beans",
+          "count": 1,
+          "components": {
+            "minecraft:custom_name": "屎"
+          }
+        },
+        {
+          "Slot": 23,
+          "id": "minecraft:cocoa_beans",
+          "count": 1,
+          "components": {
+            "minecraft:custom_name": "屎"
+          }
+        }
+      ],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": 4,
+      "x": 8,
+      "id": "minecraft:barrel",
+      "y": 126,
+      "Items": [
+        {
+          "Slot": 13,
+          "id": "minecraft:written_book",
+          "count": 1,
+          "components": {
+            "minecraft:written_book_content": {
+              "pages": [
+                {
+                  "raw": "似乎我的妹妹和溯源有一些矛盾"
+                }
+              ],
+              "author": "ajwl",
+              "title": {
+                "raw": "雪莉姐姐的日记"
+              },
+              "resolved": 1
+            }
+          }
+        }
+      ],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": -1,
+      "x": -66,
+      "id": "minecraft:barrel",
+      "y": 127,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": 2,
+      "x": -66,
+      "id": "minecraft:barrel",
+      "y": 127,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": 16,
+      "x": -66,
+      "id": "minecraft:barrel",
+      "y": 127,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": 19,
+      "x": -66,
+      "id": "minecraft:barrel",
+      "y": 127,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": -1,
+      "x": -65,
+      "id": "minecraft:barrel",
+      "y": 127,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": 2,
+      "x": -65,
+      "id": "minecraft:barrel",
+      "y": 127,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": 16,
+      "x": -65,
+      "id": "minecraft:barrel",
+      "y": 127,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": 19,
+      "x": -65,
+      "id": "minecraft:barrel",
+      "y": 127,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": -1,
+      "x": -64,
+      "id": "minecraft:barrel",
+      "y": 127,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": 2,
+      "x": -64,
+      "id": "minecraft:barrel",
+      "y": 127,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": 16,
+      "x": -64,
+      "id": "minecraft:barrel",
+      "y": 127,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": 19,
+      "x": -64,
+      "id": "minecraft:barrel",
+      "y": 127,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": -1,
+      "x": -63,
+      "id": "minecraft:barrel",
+      "y": 127,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": 2,
+      "x": -63,
+      "id": "minecraft:barrel",
+      "y": 127,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": 16,
+      "x": -63,
+      "id": "minecraft:barrel",
+      "y": 127,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": 19,
+      "x": -63,
+      "id": "minecraft:barrel",
+      "y": 127,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": -1,
+      "x": -55,
+      "id": "minecraft:barrel",
+      "y": 127,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": 2,
+      "x": -55,
+      "id": "minecraft:barrel",
+      "y": 127,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": 16,
+      "x": -55,
+      "id": "minecraft:barrel",
+      "y": 127,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": 19,
+      "x": -55,
+      "id": "minecraft:barrel",
+      "y": 127,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": -1,
+      "x": -54,
+      "id": "minecraft:barrel",
+      "y": 127,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": 2,
+      "x": -54,
+      "id": "minecraft:barrel",
+      "y": 127,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": 16,
+      "x": -54,
+      "id": "minecraft:barrel",
+      "y": 127,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": 19,
+      "x": -54,
+      "id": "minecraft:barrel",
+      "y": 127,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": -1,
+      "x": -53,
+      "id": "minecraft:barrel",
+      "y": 127,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": 2,
+      "x": -53,
+      "id": "minecraft:barrel",
+      "y": 127,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": 16,
+      "x": -53,
+      "id": "minecraft:barrel",
+      "y": 127,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": 19,
+      "x": -53,
+      "id": "minecraft:barrel",
+      "y": 127,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": -1,
+      "x": -52,
+      "id": "minecraft:barrel",
+      "y": 127,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": 2,
+      "x": -52,
+      "id": "minecraft:barrel",
+      "y": 127,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": 16,
+      "x": -52,
+      "id": "minecraft:barrel",
+      "y": 127,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": 19,
+      "x": -52,
+      "id": "minecraft:barrel",
+      "y": 127,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": -17,
+      "x": -21,
+      "id": "minecraft:barrel",
+      "y": 127,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": -16,
+      "x": -21,
+      "id": "minecraft:barrel",
+      "y": 127,
+      "Items": [
+        {
+          "Slot": 12,
+          "id": "minecraft:cocoa_beans",
+          "count": 1,
+          "components": {
+            "minecraft:custom_name": "屎"
+          }
+        },
+        {
+          "Slot": 13,
+          "id": "minecraft:cocoa_beans",
+          "count": 1,
+          "components": {
+            "minecraft:custom_name": "屎"
+          }
+        },
+        {
+          "Slot": 14,
+          "id": "minecraft:cocoa_beans",
+          "count": 1,
+          "components": {
+            "minecraft:custom_name": "屎"
+          }
+        },
+        {
+          "Slot": 15,
+          "id": "minecraft:cocoa_beans",
+          "count": 1,
+          "components": {
+            "minecraft:custom_name": "屎"
+          }
+        },
+        {
+          "Slot": 16,
+          "id": "minecraft:cocoa_beans",
+          "count": 1,
+          "components": {
+            "minecraft:custom_name": "屎"
+          }
+        },
+        {
+          "Slot": 23,
+          "id": "minecraft:cocoa_beans",
+          "count": 1,
+          "components": {
+            "minecraft:custom_name": "屎"
+          }
+        }
+      ],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": -15,
+      "x": -21,
+      "id": "minecraft:barrel",
+      "y": 127,
+      "Items": [
+        {
+          "Slot": 10,
+          "id": "minecraft:cocoa_beans",
+          "count": 1,
+          "components": {
+            "minecraft:custom_name": "屎"
+          }
+        },
+        {
+          "Slot": 13,
+          "id": "minecraft:cocoa_beans",
+          "count": 1,
+          "components": {
+            "minecraft:custom_name": "屎"
+          }
+        },
+        {
+          "Slot": 14,
+          "id": "minecraft:cocoa_beans",
+          "count": 1,
+          "components": {
+            "minecraft:custom_name": "屎"
+          }
+        },
+        {
+          "Slot": 15,
+          "id": "minecraft:cocoa_beans",
+          "count": 1,
+          "components": {
+            "minecraft:custom_name": "屎"
+          }
+        },
+        {
+          "Slot": 19,
+          "id": "minecraft:cocoa_beans",
+          "count": 1,
+          "components": {
+            "minecraft:custom_name": "屎"
+          }
+        },
+        {
+          "Slot": 20,
+          "id": "minecraft:cocoa_beans",
+          "count": 1,
+          "components": {
+            "minecraft:custom_name": "屎"
+          }
+        },
+        {
+          "Slot": 21,
+          "id": "minecraft:cocoa_beans",
+          "count": 1,
+          "components": {
+            "minecraft:custom_name": "屎"
+          }
+        },
+        {
+          "Slot": 22,
+          "id": "minecraft:cocoa_beans",
+          "count": 1,
+          "components": {
+            "minecraft:custom_name": "屎"
+          }
+        },
+        {
+          "Slot": 23,
+          "id": "minecraft:cocoa_beans",
+          "count": 1,
+          "components": {
+            "minecraft:custom_name": "屎"
+          }
+        }
+      ],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": 9,
+      "x": -19,
+      "id": "minecraft:barrel",
+      "y": 127,
+      "Items": [
+        {
+          "Slot": 13,
+          "id": "minecraft:potion",
+          "count": 1,
+          "components": {
+            "minecraft:lore": [
+              {
+                "italic": 0,
+                "text": "用来杀死魔女的药",
+                "color": "dark_purple"
+              }
+            ],
+            "minecraft:potion_contents": {
+              "potion": "minecraft:water"
+            },
+            "minecraft:custom_name": "成就——13号药剂",
+            "minecraft:enchantments": {
+              "minecraft:infinity": 255
+            }
+          }
+        }
+      ],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": -1,
+      "x": -66,
+      "id": "minecraft:barrel",
+      "y": 128,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": 2,
+      "x": -66,
+      "id": "minecraft:barrel",
+      "y": 128,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": 16,
+      "x": -66,
+      "id": "minecraft:barrel",
+      "y": 128,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": 19,
+      "x": -66,
+      "id": "minecraft:barrel",
+      "y": 128,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": -1,
+      "x": -65,
+      "id": "minecraft:barrel",
+      "y": 128,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": 2,
+      "x": -65,
+      "id": "minecraft:barrel",
+      "y": 128,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": 16,
+      "x": -65,
+      "id": "minecraft:barrel",
+      "y": 128,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": 19,
+      "x": -65,
+      "id": "minecraft:barrel",
+      "y": 128,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": -1,
+      "x": -64,
+      "id": "minecraft:barrel",
+      "y": 128,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": 2,
+      "x": -64,
+      "id": "minecraft:barrel",
+      "y": 128,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": 16,
+      "x": -64,
+      "id": "minecraft:barrel",
+      "y": 128,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": 19,
+      "x": -64,
+      "id": "minecraft:barrel",
+      "y": 128,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": -1,
+      "x": -63,
+      "id": "minecraft:barrel",
+      "y": 128,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": 2,
+      "x": -63,
+      "id": "minecraft:barrel",
+      "y": 128,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": 16,
+      "x": -63,
+      "id": "minecraft:barrel",
+      "y": 128,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": 19,
+      "x": -63,
+      "id": "minecraft:barrel",
+      "y": 128,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": -1,
+      "x": -55,
+      "id": "minecraft:barrel",
+      "y": 128,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": 2,
+      "x": -55,
+      "id": "minecraft:barrel",
+      "y": 128,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": 16,
+      "x": -55,
+      "id": "minecraft:barrel",
+      "y": 128,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": 19,
+      "x": -55,
+      "id": "minecraft:barrel",
+      "y": 128,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": -1,
+      "x": -54,
+      "id": "minecraft:barrel",
+      "y": 128,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": 2,
+      "x": -54,
+      "id": "minecraft:barrel",
+      "y": 128,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": 16,
+      "x": -54,
+      "id": "minecraft:barrel",
+      "y": 128,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": 19,
+      "x": -54,
+      "id": "minecraft:barrel",
+      "y": 128,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": -1,
+      "x": -53,
+      "id": "minecraft:barrel",
+      "y": 128,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": 2,
+      "x": -53,
+      "id": "minecraft:barrel",
+      "y": 128,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": 16,
+      "x": -53,
+      "id": "minecraft:barrel",
+      "y": 128,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": 19,
+      "x": -53,
+      "id": "minecraft:barrel",
+      "y": 128,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": -1,
+      "x": -52,
+      "id": "minecraft:barrel",
+      "y": 128,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": 2,
+      "x": -52,
+      "id": "minecraft:barrel",
+      "y": 128,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": 16,
+      "x": -52,
+      "id": "minecraft:barrel",
+      "y": 128,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": 19,
+      "x": -52,
+      "id": "minecraft:barrel",
+      "y": 128,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": -17,
+      "x": -21,
+      "id": "minecraft:barrel",
+      "y": 128,
+      "Items": [
+        {
+          "Slot": 10,
+          "id": "minecraft:cocoa_beans",
+          "count": 1,
+          "components": {
+            "minecraft:custom_name": "屎"
+          }
+        },
+        {
+          "Slot": 11,
+          "id": "minecraft:cocoa_beans",
+          "count": 1,
+          "components": {
+            "minecraft:custom_name": "屎"
+          }
+        },
+        {
+          "Slot": 12,
+          "id": "minecraft:cocoa_beans",
+          "count": 1,
+          "components": {
+            "minecraft:custom_name": "屎"
+          }
+        },
+        {
+          "Slot": 13,
+          "id": "minecraft:cocoa_beans",
+          "count": 1,
+          "components": {
+            "minecraft:custom_name": "屎"
+          }
+        },
+        {
+          "Slot": 19,
+          "id": "minecraft:cocoa_beans",
+          "count": 1,
+          "components": {
+            "minecraft:custom_name": "屎"
+          }
+        },
+        {
+          "Slot": 20,
+          "id": "minecraft:cocoa_beans",
+          "count": 1,
+          "components": {
+            "minecraft:custom_name": "屎"
+          }
+        }
+      ],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": -16,
+      "x": -21,
+      "id": "minecraft:barrel",
+      "y": 128,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": -15,
+      "x": -21,
+      "id": "minecraft:barrel",
+      "y": 128,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": 4,
+      "x": 8,
+      "id": "minecraft:barrel",
+      "y": 128,
+      "Items": [
+        {
+          "Slot": 13,
+          "id": "minecraft:written_book",
+          "count": 1,
+          "components": {
+            "minecraft:written_book_content": {
+              "pages": [
+                {
+                  "raw": " 溯源是个好孩子"
+                }
+              ],
+              "author": "ajwl",
+              "title": {
+                "raw": "雪莉姐姐的日记"
+              },
+              "resolved": 1
+            }
+          }
+        }
+      ],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": 164,
+      "x": -608,
+      "id": "minecraft:barrel",
+      "y": 137,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": 164,
+      "x": -607,
+      "id": "minecraft:barrel",
+      "y": 137,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": 164,
+      "x": -606,
+      "id": "minecraft:barrel",
+      "y": 137,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": 185,
+      "x": -606,
+      "id": "minecraft:barrel",
+      "y": 137,
+      "Items": [
+        {
+          "Slot": 0,
+          "id": "minecraft:written_book",
+          "count": 16,
+          "components": {
+            "minecraft:written_book_content": {
+              "pages": [
+                {
+                  "raw": "   各位大家好，这里是结束屋，感谢各位在新春佳节来参加我们的隔壁卡丘大群的新春特别节目，希望大家都能玩的开心愉快，祝大家在新的一年里平安喜乐，万事如意！发大财喵~\n\n                                        ——67Leo"
+                }
+              ],
+              "author": "67Leo_chat",
+              "title": {
+                "raw": "the end"
+              },
+              "resolved": 1
+            }
+          }
+        },
+        {
+          "Slot": 1,
+          "id": "minecraft:written_book",
+          "count": 16,
+          "components": {
+            "minecraft:written_book_content": {
+              "pages": [
+                {
+                  "raw": "   各位大家好，这里是结束屋，感谢各位在新春佳节来参加我们的隔壁卡丘大群的新春特别节目，希望大家都能玩的开心愉快，祝大家在新的一年里平安喜乐，万事如意！发大财喵~\n\n                                        ——67Leo"
+                }
+              ],
+              "author": "67Leo_chat",
+              "title": {
+                "raw": "the end"
+              },
+              "resolved": 1
+            }
+          }
+        },
+        {
+          "Slot": 2,
+          "id": "minecraft:written_book",
+          "count": 16,
+          "components": {
+            "minecraft:written_book_content": {
+              "pages": [
+                {
+                  "raw": "   各位大家好，这里是结束屋，感谢各位在新春佳节来参加我们的隔壁卡丘大群的新春特别节目，希望大家都能玩的开心愉快，祝大家在新的一年里平安喜乐，万事如意！发大财喵~\n\n                                        ——67Leo"
+                }
+              ],
+              "author": "67Leo_chat",
+              "title": {
+                "raw": "the end"
+              },
+              "resolved": 1
+            }
+          }
+        },
+        {
+          "Slot": 3,
+          "id": "minecraft:written_book",
+          "count": 16,
+          "components": {
+            "minecraft:written_book_content": {
+              "pages": [
+                {
+                  "raw": "   各位大家好，这里是结束屋，感谢各位在新春佳节来参加我们的隔壁卡丘大群的新春特别节目，希望大家都能玩的开心愉快，祝大家在新的一年里平安喜乐，万事如意！发大财喵~\n\n                                        ——67Leo"
+                }
+              ],
+              "author": "67Leo_chat",
+              "title": {
+                "raw": "the end"
+              },
+              "resolved": 1
+            }
+          }
+        },
+        {
+          "Slot": 4,
+          "id": "minecraft:written_book",
+          "count": 16,
+          "components": {
+            "minecraft:written_book_content": {
+              "pages": [
+                {
+                  "raw": "   各位大家好，这里是结束屋，感谢各位在新春佳节来参加我们的隔壁卡丘大群的新春特别节目，希望大家都能玩的开心愉快，祝大家在新的一年里平安喜乐，万事如意！发大财喵~\n\n                                        ——67Leo"
+                }
+              ],
+              "author": "67Leo_chat",
+              "title": {
+                "raw": "the end"
+              },
+              "resolved": 1
+            }
+          }
+        },
+        {
+          "Slot": 5,
+          "id": "minecraft:written_book",
+          "count": 16,
+          "components": {
+            "minecraft:written_book_content": {
+              "pages": [
+                {
+                  "raw": "   各位大家好，这里是结束屋，感谢各位在新春佳节来参加我们的隔壁卡丘大群的新春特别节目，希望大家都能玩的开心愉快，祝大家在新的一年里平安喜乐，万事如意！发大财喵~\n\n                                        ——67Leo"
+                }
+              ],
+              "author": "67Leo_chat",
+              "title": {
+                "raw": "the end"
+              },
+              "resolved": 1
+            }
+          }
+        },
+        {
+          "Slot": 6,
+          "id": "minecraft:written_book",
+          "count": 16,
+          "components": {
+            "minecraft:written_book_content": {
+              "pages": [
+                {
+                  "raw": "   各位大家好，这里是结束屋，感谢各位在新春佳节来参加我们的隔壁卡丘大群的新春特别节目，希望大家都能玩的开心愉快，祝大家在新的一年里平安喜乐，万事如意！发大财喵~\n\n                                        ——67Leo"
+                }
+              ],
+              "author": "67Leo_chat",
+              "title": {
+                "raw": "the end"
+              },
+              "resolved": 1
+            }
+          }
+        },
+        {
+          "Slot": 7,
+          "id": "minecraft:written_book",
+          "count": 16,
+          "components": {
+            "minecraft:written_book_content": {
+              "pages": [
+                {
+                  "raw": "   各位大家好，这里是结束屋，感谢各位在新春佳节来参加我们的隔壁卡丘大群的新春特别节目，希望大家都能玩的开心愉快，祝大家在新的一年里平安喜乐，万事如意！发大财喵~\n\n                                        ——67Leo"
+                }
+              ],
+              "author": "67Leo_chat",
+              "title": {
+                "raw": "the end"
+              },
+              "resolved": 1
+            }
+          }
+        },
+        {
+          "Slot": 8,
+          "id": "minecraft:written_book",
+          "count": 16,
+          "components": {
+            "minecraft:written_book_content": {
+              "pages": [
+                {
+                  "raw": "   各位大家好，这里是结束屋，感谢各位在新春佳节来参加我们的隔壁卡丘大群的新春特别节目，希望大家都能玩的开心愉快，祝大家在新的一年里平安喜乐，万事如意！发大财喵~\n\n                                        ——67Leo"
+                }
+              ],
+              "author": "67Leo_chat",
+              "title": {
+                "raw": "the end"
+              },
+              "resolved": 1
+            }
+          }
+        },
+        {
+          "Slot": 9,
+          "id": "minecraft:written_book",
+          "count": 16,
+          "components": {
+            "minecraft:written_book_content": {
+              "pages": [
+                {
+                  "raw": "   各位大家好，这里是结束屋，感谢各位在新春佳节来参加我们的隔壁卡丘大群的新春特别节目，希望大家都能玩的开心愉快，祝大家在新的一年里平安喜乐，万事如意！发大财喵~\n\n                                        ——67Leo"
+                }
+              ],
+              "author": "67Leo_chat",
+              "title": {
+                "raw": "the end"
+              },
+              "resolved": 1
+            }
+          }
+        },
+        {
+          "Slot": 10,
+          "id": "minecraft:written_book",
+          "count": 16,
+          "components": {
+            "minecraft:written_book_content": {
+              "pages": [
+                {
+                  "raw": "   各位大家好，这里是结束屋，感谢各位在新春佳节来参加我们的隔壁卡丘大群的新春特别节目，希望大家都能玩的开心愉快，祝大家在新的一年里平安喜乐，万事如意！发大财喵~\n\n                                        ——67Leo"
+                }
+              ],
+              "author": "67Leo_chat",
+              "title": {
+                "raw": "the end"
+              },
+              "resolved": 1
+            }
+          }
+        },
+        {
+          "Slot": 11,
+          "id": "minecraft:written_book",
+          "count": 16,
+          "components": {
+            "minecraft:written_book_content": {
+              "pages": [
+                {
+                  "raw": "   各位大家好，这里是结束屋，感谢各位在新春佳节来参加我们的隔壁卡丘大群的新春特别节目，希望大家都能玩的开心愉快，祝大家在新的一年里平安喜乐，万事如意！发大财喵~\n\n                                        ——67Leo"
+                }
+              ],
+              "author": "67Leo_chat",
+              "title": {
+                "raw": "the end"
+              },
+              "resolved": 1
+            }
+          }
+        },
+        {
+          "Slot": 12,
+          "id": "minecraft:written_book",
+          "count": 16,
+          "components": {
+            "minecraft:written_book_content": {
+              "pages": [
+                {
+                  "raw": "   各位大家好，这里是结束屋，感谢各位在新春佳节来参加我们的隔壁卡丘大群的新春特别节目，希望大家都能玩的开心愉快，祝大家在新的一年里平安喜乐，万事如意！发大财喵~\n\n                                        ——67Leo"
+                }
+              ],
+              "author": "67Leo_chat",
+              "title": {
+                "raw": "the end"
+              },
+              "resolved": 1
+            }
+          }
+        },
+        {
+          "Slot": 13,
+          "id": "minecraft:written_book",
+          "count": 16,
+          "components": {
+            "minecraft:written_book_content": {
+              "pages": [
+                {
+                  "raw": "   各位大家好，这里是结束屋，感谢各位在新春佳节来参加我们的隔壁卡丘大群的新春特别节目，希望大家都能玩的开心愉快，祝大家在新的一年里平安喜乐，万事如意！发大财喵~\n\n                                        ——67Leo"
+                }
+              ],
+              "author": "67Leo_chat",
+              "title": {
+                "raw": "the end"
+              },
+              "resolved": 1
+            }
+          }
+        },
+        {
+          "Slot": 14,
+          "id": "minecraft:written_book",
+          "count": 16,
+          "components": {
+            "minecraft:written_book_content": {
+              "pages": [
+                {
+                  "raw": "   各位大家好，这里是结束屋，感谢各位在新春佳节来参加我们的隔壁卡丘大群的新春特别节目，希望大家都能玩的开心愉快，祝大家在新的一年里平安喜乐，万事如意！发大财喵~\n\n                                        ——67Leo"
+                }
+              ],
+              "author": "67Leo_chat",
+              "title": {
+                "raw": "the end"
+              },
+              "resolved": 1
+            }
+          }
+        },
+        {
+          "Slot": 15,
+          "id": "minecraft:written_book",
+          "count": 16,
+          "components": {
+            "minecraft:written_book_content": {
+              "pages": [
+                {
+                  "raw": "   各位大家好，这里是结束屋，感谢各位在新春佳节来参加我们的隔壁卡丘大群的新春特别节目，希望大家都能玩的开心愉快，祝大家在新的一年里平安喜乐，万事如意！发大财喵~\n\n                                        ——67Leo"
+                }
+              ],
+              "author": "67Leo_chat",
+              "title": {
+                "raw": "the end"
+              },
+              "resolved": 1
+            }
+          }
+        },
+        {
+          "Slot": 16,
+          "id": "minecraft:written_book",
+          "count": 16,
+          "components": {
+            "minecraft:written_book_content": {
+              "pages": [
+                {
+                  "raw": "   各位大家好，这里是结束屋，感谢各位在新春佳节来参加我们的隔壁卡丘大群的新春特别节目，希望大家都能玩的开心愉快，祝大家在新的一年里平安喜乐，万事如意！发大财喵~\n\n                                        ——67Leo"
+                }
+              ],
+              "author": "67Leo_chat",
+              "title": {
+                "raw": "the end"
+              },
+              "resolved": 1
+            }
+          }
+        },
+        {
+          "Slot": 17,
+          "id": "minecraft:written_book",
+          "count": 16,
+          "components": {
+            "minecraft:written_book_content": {
+              "pages": [
+                {
+                  "raw": "   各位大家好，这里是结束屋，感谢各位在新春佳节来参加我们的隔壁卡丘大群的新春特别节目，希望大家都能玩的开心愉快，祝大家在新的一年里平安喜乐，万事如意！发大财喵~\n\n                                        ——67Leo"
+                }
+              ],
+              "author": "67Leo_chat",
+              "title": {
+                "raw": "the end"
+              },
+              "resolved": 1
+            }
+          }
+        },
+        {
+          "Slot": 18,
+          "id": "minecraft:written_book",
+          "count": 16,
+          "components": {
+            "minecraft:written_book_content": {
+              "pages": [
+                {
+                  "raw": "   各位大家好，这里是结束屋，感谢各位在新春佳节来参加我们的隔壁卡丘大群的新春特别节目，希望大家都能玩的开心愉快，祝大家在新的一年里平安喜乐，万事如意！发大财喵~\n\n                                        ——67Leo"
+                }
+              ],
+              "author": "67Leo_chat",
+              "title": {
+                "raw": "the end"
+              },
+              "resolved": 1
+            }
+          }
+        },
+        {
+          "Slot": 19,
+          "id": "minecraft:written_book",
+          "count": 16,
+          "components": {
+            "minecraft:written_book_content": {
+              "pages": [
+                {
+                  "raw": "   各位大家好，这里是结束屋，感谢各位在新春佳节来参加我们的隔壁卡丘大群的新春特别节目，希望大家都能玩的开心愉快，祝大家在新的一年里平安喜乐，万事如意！发大财喵~\n\n                                        ——67Leo"
+                }
+              ],
+              "author": "67Leo_chat",
+              "title": {
+                "raw": "the end"
+              },
+              "resolved": 1
+            }
+          }
+        },
+        {
+          "Slot": 20,
+          "id": "minecraft:written_book",
+          "count": 16,
+          "components": {
+            "minecraft:written_book_content": {
+              "pages": [
+                {
+                  "raw": "   各位大家好，这里是结束屋，感谢各位在新春佳节来参加我们的隔壁卡丘大群的新春特别节目，希望大家都能玩的开心愉快，祝大家在新的一年里平安喜乐，万事如意！发大财喵~\n\n                                        ——67Leo"
+                }
+              ],
+              "author": "67Leo_chat",
+              "title": {
+                "raw": "the end"
+              },
+              "resolved": 1
+            }
+          }
+        },
+        {
+          "Slot": 21,
+          "id": "minecraft:written_book",
+          "count": 16,
+          "components": {
+            "minecraft:written_book_content": {
+              "pages": [
+                {
+                  "raw": "   各位大家好，这里是结束屋，感谢各位在新春佳节来参加我们的隔壁卡丘大群的新春特别节目，希望大家都能玩的开心愉快，祝大家在新的一年里平安喜乐，万事如意！发大财喵~\n\n                                        ——67Leo"
+                }
+              ],
+              "author": "67Leo_chat",
+              "title": {
+                "raw": "the end"
+              },
+              "resolved": 1
+            }
+          }
+        },
+        {
+          "Slot": 22,
+          "id": "minecraft:written_book",
+          "count": 16,
+          "components": {
+            "minecraft:written_book_content": {
+              "pages": [
+                {
+                  "raw": "   各位大家好，这里是结束屋，感谢各位在新春佳节来参加我们的隔壁卡丘大群的新春特别节目，希望大家都能玩的开心愉快，祝大家在新的一年里平安喜乐，万事如意！发大财喵~\n\n                                        ——67Leo"
+                }
+              ],
+              "author": "67Leo_chat",
+              "title": {
+                "raw": "the end"
+              },
+              "resolved": 1
+            }
+          }
+        },
+        {
+          "Slot": 23,
+          "id": "minecraft:written_book",
+          "count": 16,
+          "components": {
+            "minecraft:written_book_content": {
+              "pages": [
+                {
+                  "raw": "   各位大家好，这里是结束屋，感谢各位在新春佳节来参加我们的隔壁卡丘大群的新春特别节目，希望大家都能玩的开心愉快，祝大家在新的一年里平安喜乐，万事如意！发大财喵~\n\n                                        ——67Leo"
+                }
+              ],
+              "author": "67Leo_chat",
+              "title": {
+                "raw": "the end"
+              },
+              "resolved": 1
+            }
+          }
+        },
+        {
+          "Slot": 24,
+          "id": "minecraft:written_book",
+          "count": 16,
+          "components": {
+            "minecraft:written_book_content": {
+              "pages": [
+                {
+                  "raw": "   各位大家好，这里是结束屋，感谢各位在新春佳节来参加我们的隔壁卡丘大群的新春特别节目，希望大家都能玩的开心愉快，祝大家在新的一年里平安喜乐，万事如意！发大财喵~\n\n                                        ——67Leo"
+                }
+              ],
+              "author": "67Leo_chat",
+              "title": {
+                "raw": "the end"
+              },
+              "resolved": 1
+            }
+          }
+        },
+        {
+          "Slot": 25,
+          "id": "minecraft:written_book",
+          "count": 16,
+          "components": {
+            "minecraft:written_book_content": {
+              "pages": [
+                {
+                  "raw": "   各位大家好，这里是结束屋，感谢各位在新春佳节来参加我们的隔壁卡丘大群的新春特别节目，希望大家都能玩的开心愉快，祝大家在新的一年里平安喜乐，万事如意！发大财喵~\n\n                                        ——67Leo"
+                }
+              ],
+              "author": "67Leo_chat",
+              "title": {
+                "raw": "the end"
+              },
+              "resolved": 1
+            }
+          }
+        },
+        {
+          "Slot": 26,
+          "id": "minecraft:written_book",
+          "count": 16,
+          "components": {
+            "minecraft:written_book_content": {
+              "pages": [
+                {
+                  "raw": "   各位大家好，这里是结束屋，感谢各位在新春佳节来参加我们的隔壁卡丘大群的新春特别节目，希望大家都能玩的开心愉快，祝大家在新的一年里平安喜乐，万事如意！发大财喵~\n\n                                        ——67Leo"
+                }
+              ],
+              "author": "67Leo_chat",
+              "title": {
+                "raw": "the end"
+              },
+              "resolved": 1
+            }
+          }
+        }
+      ],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": 164,
+      "x": -605,
+      "id": "minecraft:barrel",
+      "y": 137,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": 164,
+      "x": -604,
+      "id": "minecraft:barrel",
+      "y": 137,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": -10,
+      "x": -16,
+      "id": "minecraft:barrel",
+      "y": 137,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": -10,
+      "x": -9,
+      "id": "minecraft:barrel",
+      "y": 137,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": -33,
+      "x": 6,
+      "id": "minecraft:barrel",
+      "y": 137,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": -32,
+      "x": 6,
+      "id": "minecraft:barrel",
+      "y": 137,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": -31,
+      "x": 6,
+      "id": "minecraft:barrel",
+      "y": 137,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": -30,
+      "x": 6,
+      "id": "minecraft:barrel",
+      "y": 137,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": -29,
+      "x": 6,
+      "id": "minecraft:barrel",
+      "y": 137,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": -28,
+      "x": 6,
+      "id": "minecraft:barrel",
+      "y": 137,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": -27,
+      "x": 6,
+      "id": "minecraft:barrel",
+      "y": 137,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": -26,
+      "x": 6,
+      "id": "minecraft:barrel",
+      "y": 137,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": -25,
+      "x": 6,
+      "id": "minecraft:barrel",
+      "y": 137,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": -24,
+      "x": 6,
+      "id": "minecraft:barrel",
+      "y": 137,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": -23,
+      "x": 6,
+      "id": "minecraft:barrel",
+      "y": 137,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": -19,
+      "x": 6,
+      "id": "minecraft:barrel",
+      "y": 137,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": -18,
+      "x": 6,
+      "id": "minecraft:barrel",
+      "y": 137,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": -17,
+      "x": 6,
+      "id": "minecraft:barrel",
+      "y": 137,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": -16,
+      "x": 6,
+      "id": "minecraft:barrel",
+      "y": 137,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": -15,
+      "x": 6,
+      "id": "minecraft:barrel",
+      "y": 137,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": -14,
+      "x": 6,
+      "id": "minecraft:barrel",
+      "y": 137,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": -33,
+      "x": 7,
+      "id": "minecraft:barrel",
+      "y": 137,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": -14,
+      "x": 7,
+      "id": "minecraft:barrel",
+      "y": 137,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": -33,
+      "x": 8,
+      "id": "minecraft:barrel",
+      "y": 137,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": -14,
+      "x": 8,
+      "id": "minecraft:barrel",
+      "y": 137,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": -33,
+      "x": 9,
+      "id": "minecraft:barrel",
+      "y": 137,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": -14,
+      "x": 9,
+      "id": "minecraft:barrel",
+      "y": 137,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": -33,
+      "x": 10,
+      "id": "minecraft:barrel",
+      "y": 137,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": -14,
+      "x": 10,
+      "id": "minecraft:barrel",
+      "y": 137,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": -33,
+      "x": 11,
+      "id": "minecraft:barrel",
+      "y": 137,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": -14,
+      "x": 11,
+      "id": "minecraft:barrel",
+      "y": 137,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": -33,
+      "x": 12,
+      "id": "minecraft:barrel",
+      "y": 137,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": -14,
+      "x": 12,
+      "id": "minecraft:barrel",
+      "y": 137,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": -33,
+      "x": 13,
+      "id": "minecraft:barrel",
+      "y": 137,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": -14,
+      "x": 13,
+      "id": "minecraft:barrel",
+      "y": 137,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": -33,
+      "x": 14,
+      "id": "minecraft:barrel",
+      "y": 137,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": -14,
+      "x": 14,
+      "id": "minecraft:barrel",
+      "y": 137,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": -33,
+      "x": 15,
+      "id": "minecraft:barrel",
+      "y": 137,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": -14,
+      "x": 15,
+      "id": "minecraft:barrel",
+      "y": 137,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": -33,
+      "x": 16,
+      "id": "minecraft:barrel",
+      "y": 137,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": -14,
+      "x": 16,
+      "id": "minecraft:barrel",
+      "y": 137,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": -14,
+      "x": 17,
+      "id": "minecraft:barrel",
+      "y": 137,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": -14,
+      "x": 18,
+      "id": "minecraft:barrel",
+      "y": 137,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": -14,
+      "x": 19,
+      "id": "minecraft:barrel",
+      "y": 137,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": -33,
+      "x": 20,
+      "id": "minecraft:barrel",
+      "y": 137,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": -32,
+      "x": 20,
+      "id": "minecraft:barrel",
+      "y": 137,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": -31,
+      "x": 20,
+      "id": "minecraft:barrel",
+      "y": 137,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": -30,
+      "x": 20,
+      "id": "minecraft:barrel",
+      "y": 137,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": -29,
+      "x": 20,
+      "id": "minecraft:barrel",
+      "y": 137,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": -28,
+      "x": 20,
+      "id": "minecraft:barrel",
+      "y": 137,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": -27,
+      "x": 20,
+      "id": "minecraft:barrel",
+      "y": 137,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": -26,
+      "x": 20,
+      "id": "minecraft:barrel",
+      "y": 137,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": -25,
+      "x": 20,
+      "id": "minecraft:barrel",
+      "y": 137,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": -24,
+      "x": 20,
+      "id": "minecraft:barrel",
+      "y": 137,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": -23,
+      "x": 20,
+      "id": "minecraft:barrel",
+      "y": 137,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": -22,
+      "x": 20,
+      "id": "minecraft:barrel",
+      "y": 137,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": -21,
+      "x": 20,
+      "id": "minecraft:barrel",
+      "y": 137,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": -20,
+      "x": 20,
+      "id": "minecraft:barrel",
+      "y": 137,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": -19,
+      "x": 20,
+      "id": "minecraft:barrel",
+      "y": 137,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": -18,
+      "x": 20,
+      "id": "minecraft:barrel",
+      "y": 137,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": -17,
+      "x": 20,
+      "id": "minecraft:barrel",
+      "y": 137,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": -16,
+      "x": 20,
+      "id": "minecraft:barrel",
+      "y": 137,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": -15,
+      "x": 20,
+      "id": "minecraft:barrel",
+      "y": 137,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": -14,
+      "x": 20,
+      "id": "minecraft:barrel",
+      "y": 137,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": -10,
+      "x": -16,
+      "id": "minecraft:barrel",
+      "y": 142,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": 5,
+      "x": -16,
+      "id": "minecraft:barrel",
+      "y": 142,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": -10,
+      "x": -9,
+      "id": "minecraft:barrel",
+      "y": 142,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": -21,
+      "x": 4,
+      "id": "minecraft:barrel",
+      "y": 142,
+      "Items": [
+        {
+          "Slot": 13,
+          "id": "minecraft:open_eyeblossom",
+          "count": 1,
+          "components": {
+            "minecraft:custom_name": "任务道具——ajwl的记忆之花"
+          }
+        }
+      ],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": -10,
+      "x": 6,
+      "id": "minecraft:barrel",
+      "y": 142,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": 5,
+      "x": 6,
+      "id": "minecraft:barrel",
+      "y": 142,
+      "Items": [],
+      "keepPacked": 0,
+      "components": {}
+    },
+    {
+      "dim": ".",
+      "z": -23,
+      "x": 12,
+      "id": "minecraft:barrel",
+      "y": 155,
+      "Items": [
+        {
+          "Slot": 13,
+          "id": "minecraft:netherite_ingot",
+          "count": 1,
+          "components": {
+            "minecraft:custom_name": "你作弊了"
+          }
+        }
+      ],
+      "keepPacked": 0,
+      "components": {}
+    }
+  ]
+}

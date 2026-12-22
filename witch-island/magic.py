@@ -1,6 +1,6 @@
 # Select a skill mode with a vanilla dialog. A wand or trigger 50 casts it.
 fn('menu',[f'execute if score @s wi.pick matches 7 if score @s wi.witch matches 1 if score @s wi.echo matches {i} run return run dialog show @s wi:echo{i}' for i in range(1,14) if i!=7],*[f'execute if score @s wi.pick matches {i} if score @s wi.witch matches {w} run dialog show @s wi:m{i}_{w}' for i in range(1,14) for w in (0,1)])
-dd=['','近身禁魔、凋零与持续伤害','回溯 10 秒并向各来源返还伤害','群体短令','免颜料，可投掷腐蚀颜料','减速、注视并持续受伤 8 秒','命中其他玩家即夺舍','保留原招式，附加最近触碰者的魔法','远程范围黑暗、反胃、虚弱和凋零','范围爆破、免疫火焰、受击反灼','力量与抗性强化','飞行 15 秒（限高 4 格）或令他人升空 4 秒','常驻私密高亮，瞄准角色交换位置','常驻再生，命中造成伤害与侵蚀，也可修复物件']
+dd=['','近身禁魔、凋零与持续伤害','回溯 10 秒并向各来源返还伤害','群体短令','免颜料，可投掷腐蚀颜料','减速、注视并持续受伤 8 秒','击倒后取得对方外观，不转移背包' if 'revive' in obj else '命中其他玩家即夺舍','保留原招式，附加最近触碰者的魔法','远程范围黑暗、反胃、虚弱和凋零','范围爆破、免疫火焰、受击反灼','力量与抗性强化','飞行 15 秒（限高 4 格）或令他人升空 4 秒','常驻私密高亮，瞄准角色交换位置','常驻再生，命中造成伤害与侵蚀，也可修复物件']
 for i in range(1,14):
     for w in [0,1]:
         a=(dark[i] if w else []) or modes[i]
@@ -58,9 +58,9 @@ fn('corrupt','execute if score @s wi.pick matches 1 run return 0','execute if sc
    'scoreboard players operation @s wi.tmp = @s wi.mind','scoreboard players operation @s wi.tmp /= #two wi.sys','scoreboard players operation @s wi.inc -= @s wi.tmp','scoreboard players operation @s wi.rot += @s wi.inc',
    'execute if score @s wi.rot matches 1000.. run function wi:awaken')
 fn('awaken','execute if entity @s[tag=wi.exchange] run function wi:swap/end',
-   'scoreboard players set @s wi.witch 1','tag @s add wi.witch','scoreboard players set @s wi.rot 1000','scoreboard players set @s wi.mode 0','scoreboard players set @s wi.kills 0',
+   (['scoreboard players set @s wi.changed 1'] if 'find0' in obj else []),'scoreboard players set @s wi.witch 1','tag @s add wi.witch','scoreboard players set @s wi.rot 1000','scoreboard players set @s wi.mode 0','scoreboard players set @s wi.kills 0',
    'function wi:buff/sync','title @s title {"text":"完全魔女化","color":"dark_red"}',note('魔法已改变。今日须亲手击杀一名玩家或剧情角色。潜行右键查看能力。','red'))
-fn('day','scoreboard players operation @s wi.sun = #day wi.sys','execute if entity @s[tag=wi.blocked] run function wi:hall/release',[f'scoreboard players set @s wi.cd{i} 0' for i in range(1,14)],'tag @s remove wi.weak','scoreboard players set @s wi.kills 0','execute if entity @s[tag=wi.pending] run function wi:awaken','tag @s remove wi.pending')
+fn('day',([f'scoreboard players set @s wi.daily{j} 0' for j in range(5)]+[note('新的一天 · 日常已刷新。委托现在可由工作人员发布，找他们谈谈。','aqua')]) if 'find0' in obj else [],'scoreboard players operation @s wi.sun = #day wi.sys','execute if entity @s[tag=wi.blocked] run function wi:hall/release',[f'scoreboard players set @s wi.cd{i} 0' for i in range(1,14)],'tag @s remove wi.weak','scoreboard players set @s wi.kills 0','execute if entity @s[tag=wi.pending] run function wi:awaken','tag @s remove wi.pending')
 # Ray uses actual block checks, then a narrow volume along the player's look vector.
 put('data/wi/tags/block/transparent.json',dict(values=['minecraft:air','minecraft:cave_air','minecraft:void_air','minecraft:water','minecraft:short_grass','minecraft:tall_grass','minecraft:light','minecraft:structure_void']))
 fn('aim','scoreboard players set @s wi.tmp 16','execute if score @s wi.step matches 3 run scoreboard players set @s wi.tmp 32','execute if score @s wi.step matches 3 if score @s wi.witch matches 0 run scoreboard players set @s wi.tmp 32','execute anchored eyes positioned ^ ^ ^0.45 anchored feet run function wi:ray')

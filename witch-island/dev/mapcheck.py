@@ -2,7 +2,7 @@ import sys,io,zlib,functools,collections
 from pathlib import Path
 sys.path.insert(0,'dev/nbtdeps')
 import nbtlib as n
-r=next(Path('dev/rar-v4').iterdir())
+r=Path('dev/rar-final')
 @functools.lru_cache(300)
 def chunk(cx,cz):
  f=r/'region'/f'r.{cx//32}.{cz//32}.mca'

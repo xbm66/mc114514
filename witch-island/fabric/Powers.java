@@ -136,6 +136,18 @@ public final class Powers {
     }
     public static void death(ServerPlayer p,Entity killer){
         release(p);
+        // The new story pack owns the respawn decision. Keep older worlds on
+        // their original contract, including the standalone magic trial.
+        if(p.level().getServer().getScoreboard().getObjective("wi.revive")!=null){
+            boolean hunted=killer instanceof ServerPlayer q && q!=p && Island.active(q)
+                && (val(q,"witch")==1 || q.hasEffect(Island.witch));
+            set(p,"revive",hunted?1:0);
+            p.removeTag("wi.perma");
+            if(hunted && killer instanceof ServerPlayer q && has(q,"possessing") && has(p,"target")){
+                display(q,face(p));set(q,"hit",1);
+            }
+            return;
+        }
         if(killer instanceof ServerPlayer q && has(q,"possessing") && has(p,"target")){
             take(q,p);set(q,"hit",1);
         }

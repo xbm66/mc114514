@@ -14,7 +14,10 @@ fn('tick',
    'execute as @a[tag=wi.player,tag=!wi.exchange,tag=!wi.out,gamemode=!spectator,scores={wi.ready=1,wi.slot=1..7,wi.pick=1..13}] unless score @s wi.guide = @s wi.pick run function wi:guide/issue',
    'execute as @a[scores={wi=1..}] at @s run function wi:input',
    'execute as @a[scores={wi=..-1}] run function wi:input',
-   'execute as @a[tag=wi.player,scores={wi.death=1..}] at @s run function wi:death',
+   (['execute as @a[tag=wi.staff,tag=!wi.out,scores={wi.death=1..}] at @s run function wi:staff/respawn',
+     'execute as @a[tag=wi.player,tag=!wi.out,scores={wi.death=1..}] at @s run function wi:death',
+     'execute if score #phase wi.sys matches 4 as @a[tag=!wi.bot,scores={wi.seat=1..12,wi.arrivedEnd=0}] unless entity @s[nbt={Health:0.0f}] run function wi:warden/endseat']
+    if 'revive' in obj else ['execute as @a[tag=wi.player,scores={wi.death=1..}] at @s run function wi:death']),
    'execute as @a[tag=wi.player,tag=!wi.out,gamemode=!spectator,scores={wi.use=1..}] at @s run function wi:click',
    'execute as @a[tag=wi.player,tag=!wi.out,gamemode=!spectator] at @s run function wi:fast',
    'execute as @e[tag=wi.actor,scores={wi.dur=1..}] at @s run function wi:control',
@@ -49,7 +52,8 @@ fn('fast',[f'execute if score @s wi.{o} matches 1.. run scoreboard players remov
    'execute if entity @s[tag=wi.witch,tag=!wi.mask] unless items entity @s armor.chest minecraft:leather_chestplate[minecraft:custom_data~{wi_shawl:1b}] run particle minecraft:dust{color:[0.95,0.03,0.05],scale:0.8} ~ ~1 ~ 0.3 0.5 0.3 0 1 normal',
    'execute if score @s wi.pick matches 1 if score @s wi.witch matches 1 as @a[tag=wi.player,tag=!wi.out,gamemode=!spectator,distance=0.01..5] run scoreboard players set @s wi.hush 4',
    'execute if score @s wi.pick matches 11 if score @s wi.witch matches 1 run effect give @s slow_falling 1 0 true')
-fn('second','scoreboard players set #tick wi.sys 0','execute if score #started wi.sys matches 1 run function wi:warden/tick','scoreboard players enable @a wi',
+fn('second',(['execute if score #phase wi.sys matches 1..2 as @a[tag=wi.player,tag=!wi.bot,tag=!wi.out,tag=!wi.exchange] at @s run function wi:field/remind',
+   'execute if score #ending wi.sys matches 1.. if score #phase wi.sys matches 4 as @a[tag=wi.player,tag=!wi.bot,scores={wi.informed=0}] run function wi:final/deliver'] if 'find0' in obj else []),'scoreboard players set #tick wi.sys 0','execute if score #started wi.sys matches 1 run function wi:warden/tick','scoreboard players enable @a wi',
    'execute as @a[tag=wi.player,tag=!wi.out,gamemode=!spectator] at @s run function wi:pulse')
 fn('pulse','function wi:buff/sync','execute if score @s wi.ember matches 1.. run function wi:ember',
    'execute if entity @s[tag=wi.hot] unless entity @s[scores={wi.pick=9,wi.witch=1}] run tag @s remove wi.hot',
@@ -105,11 +109,26 @@ fn('heal','execute store result score @s wi.prev run data get storage wi:mem sna
    'effect clear @s instant_health','tag @s add wi.restorehp',
    'attribute @s minecraft:max_health modifier remove wi:cap')
 fn('rewind/cap','$attribute @s minecraft:max_health modifier add wi:cap $(amount) add_value')
+if 'revive' in obj:
+    fn('hunted','scoreboard players set @s wi.revive 0','tag @s remove wi.perma',
+       'execute if entity @s[tag=wi.blocked] run function wi:hall/release',
+       'function wi:buff/clear','tag @s remove wi.actor','tag @s add wi.fallen',
+       'execute unless entity @s[tag=wi.dm] run tag @s add wi.out',
+       'execute if entity @s[tag=wi.dm] run tag @s add wi.watch',
+       'gamemode spectator @s',note('被魔女化玩家击杀 · 本局转为观战。最终评审结束后将与大家一起前往结束屋。','light_purple'))
+    fn('staff/respawn','execute if entity @s[nbt={Health:0.0f}] run return 0',
+       'scoreboard players set @s wi.death 0',
+       'execute if score #phase wi.sys matches 4 run return run function wi:warden/endseat',
+       'execute if score @s wi.revive matches 1 run return run function wi:hunted',
+       [f'execute if score @s wi.seat matches {i} in minecraft:overworld run tp @s {x+.5} 125 {z+.5} 0 0' for i,(_,_,x,z,*rest) in enumerate(arcs,8)],
+       note('已回到工作岗位，角色和任务进度保留。','green'))
 fn('death','execute if entity @s[nbt={Health:0.0f}] run return 0',
    'scoreboard players set @s wi.death 0','scoreboard players set @s wi.fly 0','scoreboard players add @s wi.dead 1','function wi:memory/write',
    'execute if entity @s[tag=wi.exchange] run function wi:swap/end',
-   'execute if score @s wi.witch matches 1 run return run function wi:out',
-   'execute if entity @s[tag=wi.perma] run return run function wi:out',
+   (['execute if score #phase wi.sys matches 4 run return run function wi:warden/endseat',
+     'execute if score @s wi.revive matches 1 run return run function wi:hunted']
+    if 'revive' in obj else ['execute if score @s wi.witch matches 1 run return run function wi:out',
+     'execute if entity @s[tag=wi.perma] run return run function wi:out']),
    'scoreboard players set @s wi.ember 0','scoreboard players operation @s wi.age = @s wi.mp','function wi:apply','effect give @s instant_health 1 4 true','scoreboard players operation @s wi.mp = @s wi.age',
    'scoreboard players set @s wi.ack 0',
    'tag @s add wi.weak','scoreboard players set @s wi.inc 100','function wi:corrupt',
@@ -117,8 +136,8 @@ fn('death','execute if entity @s[nbt={Health:0.0f}] run return 0',
    'execute unless entity @s[tag=wi.blocked] if score @s wi.pick matches 2 if score @s wi.witch matches 0 run function wi:rewind/long',
    'execute if score @s wi.dead matches ..2 unless score @s wi.ack matches 1 run function wi:go/ward',
    'function wi:afterdeath','function wi:wand')
-fn('out','execute if entity @s[tag=wi.exchange] run function wi:swap/end','tag @s add wi.op_corpse','function wi:buff/clear','attribute @s minecraft:scale modifier remove wi:duck','tag @s remove wi.hot','tag @s add wi.out','tag @s remove wi.actor','gamemode spectator @s',note('永久死亡 · 进入观战','gray'))
-fn('jail','tag @s add wi.blocked','function wi:go/jail',note('禁闭中 · 暂停施法，次日清晨或典狱长批准后释放。','red'))
+fn('out','execute if entity @s[tag=wi.exchange] run function wi:swap/end','tag @s add wi.op_corpse','function wi:buff/clear','attribute @s minecraft:scale modifier remove wi:duck','tag @s remove wi.hot','tag @s add wi.out','tag @s remove wi.actor','gamemode spectator @s',note('日终未完成猎杀 · 进入观战' if 'revive' in obj else '永久死亡 · 进入观战','gray'))
+fn('jail',(['scoreboard players set @s wi.jailed 1'] if 'find0' in obj else []),'tag @s add wi.blocked','function wi:go/jail',note('禁闭中 · 暂停施法，次日清晨或典狱长批准后释放。','red'))
 # Examine snapshots from oldest to newest. A short recording can still save the player.
 fn('rewind/long','scoreboard players set @s wi.ack 0',
    stop('if score @s wi.mp matches ..19','回溯失败 · 需要 20 MP。'),

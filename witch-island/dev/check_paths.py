@@ -3,7 +3,7 @@ from collections import deque,Counter
 from functools import lru_cache
 from pathlib import Path
 import mapcheck
-mapcheck.r=Path('dev/魔女岛 · 任务大厅 0.9.0')
+mapcheck.r=Path('dev/魔女岛 · 任务大厅 0.10.1')
 block=lru_cache(None)(mapcheck.block)
 def clear(x,y,z):
     t=block(x,y,z)

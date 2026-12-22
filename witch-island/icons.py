@@ -167,10 +167,9 @@ def png(rows):
 def build():
     with zipfile.ZipFile(Path('dist')/'WitchIsland-Art-1.21.11.zip','w',compression=8) as z:
         def add(p,d):z.writestr(p,json.dumps(d,ensure_ascii=False).encode('utf8'))
-        for i in range(1,17):
-            k=f'role{i}'
+        for k in [f'role{i}' for i in range(8,17)]+[f'spell{i}' for i in range(1,14)]:
             add(f'assets/wi/items/{k}.json',{'model':{'type':'minecraft:model','model':'wi:item/'+k}})
-            add(f'assets/wi/models/item/{k}.json',{'parent':'minecraft:item/'+('handheld' if i<=7 else 'generated'),'textures':{'layer0':'wi:item/'+k}})
+            add(f'assets/wi/models/item/{k}.json',{'parent':'minecraft:item/'+('handheld' if k.startswith('spell') else 'generated'),'textures':{'layer0':'wi:item/'+k}})
             z.write(Path('item_art')/(k+'.png'),f'assets/wi/textures/item/{k}.png')
         add('pack.mcmeta',{'pack':{'description':'魔女岛 · 调查簿与角色道具','min_format':[75,0],'max_format':[75,0]}})
         for k,rows in sprites.items():

@@ -55,6 +55,15 @@ abstract class QA {
         var src=s.createCommandSourceStack().withEntity(p).withPosition(p.position());
         java.util.function.Consumer<String> run=cmd->s.getCommands().performPrefixedCommand(src,cmd);
         run.accept("function wi:init");
+        java.util.function.BiConsumer<ServerPlayer,Integer> openCache=(who,j)->{
+            var box=new net.minecraft.core.BlockPos(-20,j==1?125:126,j==1?-15:-17);
+            who.teleportTo(-18.5,125,box.getZ()+.5);
+            who.level().getChunkAt(box);
+            s.getCommands().performPrefixedCommand(s.createCommandSourceStack(),"setblock -20 "+box.getY()+" "+box.getZ()+(j==1?" chest":" barrel"));
+            who.gameMode.useItemOn(who,who.level(),ItemStack.EMPTY,net.minecraft.world.InteractionHand.MAIN_HAND,
+                new net.minecraft.world.phys.BlockHitResult(box.getCenter(),net.minecraft.core.Direction.EAST,box,false));
+            who.closeContainer();
+        };
         if(Boolean.getBoolean("wi.solo")){
             var n=p;
             java.util.function.BiConsumer<ServerPlayer,String> execute=(who,cmd)->s.getCommands().performPrefixedCommand(s.createCommandSourceStack().withEntity(who).withPosition(who.position()),cmd);
@@ -71,17 +80,38 @@ abstract class QA {
                 execute.accept(n,"function wi:field/pulse");
                 execute.accept(n,"scoreboard players set @s wi.use 1");
                 execute.accept(n,"function wi:tick");
-                wi$assert(bag.countItem(Items.AMETHYST_SHARD)==1,"solo pre-accept discovery "+j);
-                for(int op:new int[]{300,340+j,350+j,360+j,360+j}){
+                wi$assert(bag.countItem(Items.AMETHYST_SHARD)==0&&Island.score(s,n,"hint"+j)==1,"solo public lead only "+j);
+                int[][] stations={{-15,-40},{12,-45},{17,-22},{-30,5},{-9,-20}};
+                n.teleportTo(stations[j][0]+.5,125,stations[j][1]+.5);
+                for(int op:new int[]{300,340+j,350+j,370+j}){
                     execute.accept(n,"scoreboard players set @s wi "+op);
                     execute.accept(n,"function wi:input");
                 }
+                wi$assert(Island.score(s,n,"task"+j)==1&&Island.score(s,n,"daily"+j)==3,"solo NPC issued "+j);
+                n.teleportTo(spots[j][0]+.5,125,spots[j][1]+.5);
+                if(j==1||j==3)openCache.accept(n,j);else execute.accept(n,"function wi:click");
+                n.teleportTo(stations[j][0]+.5,125,stations[j][1]+.5);
+                for(int op:new int[]{360+j,360+j,350+j,380+j}){
+                    execute.accept(n,"scoreboard players set @s wi "+op);
+                    execute.accept(n,"function wi:input");
+                }
+                wi$assert(Island.score(s,n,"bond"+j)==3,"solo bond "+j);
                 wi$assert(Island.score(s,n,"task"+j)==3&&bag.countItem(Items.PAPER)==j+1&&bag.countItem(Items.AMETHYST_SHARD)==0,"solo single reward "+j);
             }
+            execute.accept(n,"scoreboard players set @s wi 388");execute.accept(n,"function wi:input");
+            wi$assert(Island.score(s,n,"personal")==0&&Island.score(s,n,"story")==0&&Island.score(s,n,"grade")==85,"solo preview leaves play intact");
             s.getPlayerList().remove(n);channel.finishAndReleaseAll();
             System.out.println("WI-QA DONE");
             return;
         }
+        run.accept("scoreboard players set @s wi.seat 1");
+        for(int spell=1;spell<=13;spell++){
+            run.accept("scoreboard players set @s wi.pick "+spell);
+            run.accept("function wi:wand");run.accept("function wi:wand");
+            wi$assert(p.getInventory().countItem(Items.CARROT_ON_A_STICK)==1&&("wi:spell"+spell).equals(String.valueOf(p.getInventory().getItem(0).get(net.minecraft.core.component.DataComponents.ITEM_MODEL))),"unique wand by spell "+spell);
+            run.accept("clear @s carrot_on_a_stick");
+        }
+        run.accept("function wi:init");
         run.accept("scoreboard players set @s wi 260");run.accept("function wi:input");
         wi$assert(p.getTags().contains("wi.waiting")&&!p.getTags().contains("wi.actor")&&p.getInventory().countItem(Items.WRITTEN_BOOK)==0,"free staff slot without early role book");
         run.accept("scoreboard players set @s wi 270");run.accept("function wi:input");
@@ -96,20 +126,20 @@ abstract class QA {
         wi$assert(p.getTags().contains("wi.draft")&&!p.getTags().contains("wi.player"),"reject 24 point form");
         run.accept("wi_form 154444411");
         var bookKey=net.minecraft.core.component.DataComponents.WRITTEN_BOOK_CONTENT;
-        wi$assert(p.getInventory().countItem(Items.WRITTEN_BOOK)==1 && p.getInventory().countItem(Items.WRITABLE_BOOK)==2,"guide and editable notebook at signing");
+        wi$assert(p.getInventory().countItem(Items.WRITTEN_BOOK)==1 && p.getInventory().countItem(Items.WRITABLE_BOOK)==1,"guide and identity book only at signing");
         for(int slot=1;slot<=7;slot++){
             for(int skill=1;skill<=13;skill++){
                 run.accept("function wi:guide/s"+slot+"_"+skill);
                 var book=p.getInventory().getNonEquipmentItems().stream().filter(stack->stack.is(Items.WRITTEN_BOOK)).findFirst().orElseThrow().get(bookKey);
-                if(book==null||!book.title().raw().contains("0"+slot+"号")||book.getPages(false).size()!=10||book.getPages(false).get(0).getSiblings().stream().noneMatch(cmp->cmp.getStyle().getClickEvent()!=null))throw new AssertionError("bad guide "+slot+"/"+skill);
+                if(book==null||!book.title().raw().contains("0"+slot+"号")||book.getPages(false).size()!=16||book.getPages(false).get(0).getSiblings().stream().noneMatch(cmp->cmp.getStyle().getClickEvent()!=null))throw new AssertionError("bad guide "+slot+"/"+skill);
             }
             run.accept("clear @s written_book");
         }
-        wi$assert(true,"all 91 guides parse with 10 pages and active links");
+        wi$assert(true,"all 91 guides parse with 16 pages and active links");
         run.accept("scoreboard players reset @s wi.guide");run.accept("function wi:tick");
         wi$assert(p.getInventory().countItem(Items.WRITTEN_BOOK)==1,"existing character gets guide");
         run.accept("scoreboard players set @s wi 55");run.accept("function wi:input");
-        wi$assert(p.getInventory().countItem(Items.WRITTEN_BOOK)==1 && p.getInventory().countItem(Items.WRITABLE_BOOK)==2,"replace only signed guide");
+        wi$assert(p.getInventory().countItem(Items.WRITTEN_BOOK)==1 && p.getInventory().countItem(Items.WRITABLE_BOOK)==1,"replace only signed guide");
         run.accept("function wi:cast"); Island.tick(s);
         wi$assert(p.getAbilities().flying && p.getAbilities().mayfly && !p.isCreative(),"flight without creative");
         var fly=s.getScoreboard().getObjective("wi.fly");
@@ -229,8 +259,8 @@ abstract class QA {
         run.accept("scoreboard players get @a[tag=wi.bot,limit=1] wi.aura");
         run.accept("function wi:test/6");run.accept("function wi:awaken");run.accept("execute at @s run function wi:cast");
         wi$assert(!bot.isAlive(),"possession lethal to bot");
-        wi$assert(bot.level().getEntities(bot,bot.getBoundingBox().inflate(2),e->e.getTags().contains("wi.corpse")&&e.getPose()==net.minecraft.world.entity.Pose.SLEEPING).size()==1,"possession leaves sleeping body");
-        wi$assert(wi.Powers.mask(p)!=null&&p.getInventory().countItem(Items.DIAMOND_SWORD)==1,"possession transfers identity and sword");
+        wi$assert(bot.level().getEntities(bot,bot.getBoundingBox().inflate(2),e->e.getTags().contains("wi.corpse")&&e.getPose()==net.minecraft.world.entity.Pose.SLEEPING).isEmpty(),"possession no permanent corpse");
+        wi$assert(wi.Powers.mask(p)!=null&&p.getInventory().countItem(Items.DIAMOND_SWORD)==0&&Island.score(s,bot,"revive")==1,"possession copies identity and records witch kill only");
         run.accept("function wi:test/remove");Island.tick(s);
         wi$assert(!s.getPlayerList().getPlayers().contains(bot),"bot removed");
         run.accept("function wi:test/2");
@@ -367,9 +397,10 @@ abstract class QA {
             if(j==4)choose.accept(staff,314);
             choose.accept(staff,323);
             wi$assert(n.getInventory().countItem(Items.PAPER)==j,"no premature prize "+j);
-            if(j%2==0)choose.accept(n,350+j);else choose.accept(staff,321);
-            choose.accept(staff,322);
-            wi$assert(Island.score(s,n,"task"+j)==1,"reject missing evidence "+j);
+            choose.accept(n,350+j);choose.accept(staff,321);choose.accept(staff,334);
+            wi$assert(Island.score(s,n,"task"+j)==0&&Island.score(s,n,"bond"+j)==0,"locked before lead and early bond denied "+j);
+            if(j==1||j==3)openCache.accept(n,j);
+            wi$assert(Island.score(s,n,"find"+j)==0,"no cache before issue "+j);
             int[][] clues={{-15,-36},{15,-45},{16,-25},{-26,5},{-12,-20}};
             int x=clues[j][0],z=clues[j][1];
             var pack=n.getInventory();
@@ -389,6 +420,16 @@ abstract class QA {
                 execute.accept(n,"clear @s stone");
             }
             execute.accept(n,"function wi:click");execute.accept(n,"function wi:click");
+            wi$assert(Island.score(s,n,"hint"+j)==1&&pack.countItem(Items.AMETHYST_SHARD)==0,"public sparkle no evidence "+j);
+            choose.accept(n,350+j);choose.accept(n,360+j);
+            wi$assert(Island.score(s,n,"task"+j)==0,"player cannot self-issue "+j);
+            choose.accept(staff,321);choose.accept(staff,322);
+            wi$assert(Island.score(s,n,"task"+j)==1,"reject missing evidence "+j);
+            if(j==1||j==3){
+                openCache.accept(group.get(1),j);
+                wi$assert(Island.score(s,group.get(1),"find"+j)==0,"other player cannot loot "+j);
+                openCache.accept(n,j);openCache.accept(n,j);
+            }else{execute.accept(n,"function wi:click");execute.accept(n,"function wi:click");}
             wi$assert(pack.countItem(Items.AMETHYST_SHARD)==1,"single discovery "+j);
             n.teleportTo(40.5,108,-12.5);choose.accept(n,360+j);
             wi$assert(pack.countItem(Items.AMETHYST_SHARD)==1,"remote handover denied "+j);
@@ -396,14 +437,23 @@ abstract class QA {
             wi$assert(pack.countItem(Items.AMETHYST_SHARD)==0&&Island.score(s,n,"find"+j)==2,"handover "+j);
             choose.accept(staff,322);choose.accept(staff,323);choose.accept(staff,323);
             wi$assert(n.getInventory().countItem(Items.PAPER)==j+1,"single prize "+j);
+            choose.accept(staff,326);choose.accept(staff,327);
+            wi$assert(Island.score(s,n,"daily"+j)==1,"need actual daily report "+j);
+            choose.accept(n,370+j);choose.accept(staff,327);choose.accept(staff,327);
+            choose.accept(staff,334);choose.accept(n,380+j);choose.accept(staff,335);choose.accept(staff,335);
+            wi$assert(Island.score(s,n,"daily"+j)==3&&Island.score(s,n,"bond"+j)==3,"daily and relationship "+j);
             choose.accept(staff,324);
-            wi$assert(s.getScoreboard().getPlayerScoreInfo(n,s.getScoreboard().getObjective("wi.favor"+j)).value()==1,"private favor "+j);
+            wi$assert(s.getScoreboard().getPlayerScoreInfo(n,s.getScoreboard().getObjective("wi.favor"+j)).value()==4,"private favor "+j);
         }
+        wi$assert(Island.score(s,n,"grade")==85,"ordinary points capped and five personal story credits");
+        execute.accept(n,"scoreboard players set @s wi.grade 50");
+        execute.accept(n,"scoreboard players set #day wi.sys 2");
         var secretary=group.get(7);
         choose.accept(secretary,302);choose.accept(secretary,311);choose.accept(secretary,321);
         wi$assert(s.getScoreboard().getPlayerScoreInfo(group.get(1),s.getScoreboard().getObjective("wi.task1")).value()==0,"staff cannot edit another branch");
         choose.accept(group.get(11),302);choose.accept(group.get(11),311);choose.accept(group.get(11),321);
         wi$assert(s.getScoreboard().getPlayerScoreInfo(group.get(1),s.getScoreboard().getObjective("wi.task1")).value()==1,"warden cross-check");
+        execute.accept(n,"scoreboard players set #day wi.sys 1");
         for(int[] point:new int[][]{{-32,108,-19},{3,108,-91}}){
             var gate=new net.minecraft.core.BlockPos(point[0],point[1],point[2]);
             n.level().getChunkAt(gate);
@@ -514,6 +564,7 @@ abstract class QA {
         wi$assert(global.applyAsInt("phase")==2&&global.applyAsInt("remain")==300,"meeting time not counted");
         for(int j=0;j<300;j++)execute.accept(dm,"function wi:warden/tick");
         wi$assert(global.applyAsInt("day")==2&&global.applyAsInt("phase")==1&&global.applyAsInt("remain")==1500,"dawn after rest");
+        wi$assert(personal.applyAsInt("daily0")==0&&personal.applyAsInt("bond0")==3&&personal.applyAsInt("task0")==3,"only daily refreshes");
         control.accept(439);
         wi$assert(global.applyAsInt("phase")==2&&global.applyAsInt("remain")==300,"patrol night enters night phase");
         control.accept(438);
@@ -532,10 +583,79 @@ abstract class QA {
         wi$assert(global.applyAsInt("phase")==3,"final meeting starts");
         control.accept(427);control.accept(457);
         wi$assert(global.applyAsInt("phase")==4&&global.applyAsInt("day")==3,"final review ends in ending room");
-        wi$assert(Math.abs(n.getX()+595.5)<.1&&Math.abs(n.getZ()-111.5)<.1&&Math.abs(dm.getX()+592.5)<.1,"ending gathers everyone");
+        wi$assert(Math.abs(n.getX()+594.5)<.1&&Math.abs(n.getZ()-175.5)<.1&&Math.abs(dm.getX()+588.5)<.1,"ending gathers everyone");
         wi$assert(global.applyAsInt("ending")==0,"ending not yet announced");
-        control.accept(408);control.accept(460);control.accept(470);
-        wi$assert(global.applyAsInt("ending")==1,"ending published to all");
+        wi$assert(personal.applyAsInt("story")==1&&Island.score(s,group.get(1),"story")==0,"independent story epilogues");
+        wi$assert(personal.applyAsInt("personal")==6,"release does not clear jail record");
+        control.accept(475);wi$assert(global.applyAsInt("ending")==0,"cannot bypass graduation checks");
+        control.accept(600);control.accept(607);control.accept(608);control.accept(472);
+        wi$assert(global.applyAsInt("ending")==3,"automatic fallback signed");
+        control.accept(470);
+
+        wi$assert(global.applyAsInt("ending")==3&&personal.applyAsInt("informed")==1,"ending locked and delivered");
+        // Fresh final-review fixtures within the isolated QA world.
+        execute.accept(dm,"scoreboard players set #ending wi.sys 0");
+        for(int i=0;i<7;i++){
+            var student=group.get(i);
+            student.removeTag("wi.out");student.setGameMode(GameType.ADVENTURE);
+            for(String key:List.of("changed","jailed","dead","witch","ruling"))execute.accept(student,"scoreboard players set @s wi."+key+" 0");
+            execute.accept(student,"scoreboard players set @s wi.grade 60");
+            execute.accept(student,"scoreboard players set @s wi.rot 799");
+            execute.accept(student,"function wi:final/assess");
+            wi$assert(Island.score(s,student,"personal")==1,"79.9 passes "+i);
+        }
+        execute.accept(n,"scoreboard players set @s wi.rot 800");execute.accept(n,"function wi:final/assess");
+        wi$assert(personal.applyAsInt("personal")==7,"80 percent excluded");
+        execute.accept(n,"scoreboard players set @s wi.rot 799");execute.accept(n,"function wi:final/assess");
+        for(int k=601;k<=605;k++)control.accept(k);
+        control.accept(476);
+        wi$assert(global.applyAsInt("ending")==0,"companion ending requires its own confirmation");
+        control.accept(608);control.accept(475);
+        wi$assert(global.applyAsInt("ending")==6,"graduation after seven passes and signed facts");
+        execute.accept(dm,"scoreboard players set #ending wi.sys 0");
+        control.accept(606);control.accept(608);control.accept(476);
+        wi$assert(global.applyAsInt("ending")==7,"eighth graduate");
+        // Use real deaths and player replacements, not just a simulated deathCount.
+        execute.accept(dm,"scoreboard players set #phase wi.sys 1");
+        execute.accept(dm,"scoreboard players set #closed wi.sys 0");
+        execute.accept(dm,"scoreboard players set @a wi.arrivedEnd 0");
+        java.util.function.IntFunction<ServerPlayer> reviveAt=index->{
+            var old=group.get(index);
+            wi$assert(!old.isAlive(),"death accepted "+index);
+            var fresh=s.getPlayerList().respawn(old,false,Entity.RemovalReason.KILLED);
+            fresh.connection.player=fresh;fresh.connection.resetPosition();
+            fresh.connection.handleAcceptPlayerLoad(new net.minecraft.network.protocol.game.ServerboundPlayerLoadedPacket());
+            group.set(index,fresh);
+            execute.accept(fresh,"function wi:tick");
+            return fresh;
+        };
+        var visitor=group.get(8);
+        visitor.kill(visitor.level());
+        visitor=reviveAt.apply(8);
+        wi$assert(!visitor.isSpectator()&&visitor.getTags().contains("wi.n9")&&visitor.getX()==12.5&&visitor.getInventory().countItem(Items.CARROT_ON_A_STICK)==1,"NPC returns to desk with tool");
+        var targetPlayer=group.get(1);
+        execute.accept(targetPlayer,"scoreboard players set @s wi.witch 1");
+        targetPlayer.addTag("wi.witch");
+        targetPlayer.kill(targetPlayer.level());
+        targetPlayer=reviveAt.apply(1);
+        wi$assert(!targetPlayer.isSpectator()&&Island.score(s,targetPlayer,"dead")==1&&Island.score(s,targetPlayer,"task1")==1,"witch environmental death keeps task");
+        execute.accept(targetPlayer,"scoreboard players set @s wi.dead 2");
+        execute.accept(targetPlayer,"scoreboard players set @s wi.witch 0");
+        targetPlayer.removeTag("wi.witch");
+        var attacker=group.get(2);
+        execute.accept(attacker,"scoreboard players set @s wi.witch 1");attacker.addTag("wi.witch");
+        Island.tick(s);
+        targetPlayer.invulnerableTime=0;
+        targetPlayer.setHealth(0);targetPlayer.die(targetPlayer.damageSources().playerAttack(attacker));
+        targetPlayer=reviveAt.apply(1);
+        wi$assert(targetPlayer.isSpectator()&&targetPlayer.getTags().contains("wi.out")&&!targetPlayer.getTags().contains("wi.blocked")&&targetPlayer.getX()>-400,"witch kill beats third death, no early end island");
+        visitor.invulnerableTime=0;
+        visitor.setHealth(0);visitor.die(visitor.damageSources().playerAttack(attacker));
+        visitor=reviveAt.apply(8);
+        wi$assert(visitor.isSpectator()&&visitor.getTags().contains("wi.out"),"witch kill puts NPC in spectator");
+        execute.accept(dm,"scoreboard players set #phase wi.sys 4");
+        execute.accept(dm,"function wi:warden/endgather");
+        wi$assert(visitor.getY()==137&&targetPlayer.getY()==137&&targetPlayer.getX()<-580&&visitor.getX()<-580&&!visitor.isSpectator()&&!targetPlayer.isSpectator(),"observers reunite indoors at final gathering");
         for(int i=1;i<12;i++)s.getPlayerList().remove(group.get(i));
         s.getPlayerList().remove(n); channel.finishAndReleaseAll();
         System.out.println("WI-QA DONE");

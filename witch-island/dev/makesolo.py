@@ -1,14 +1,14 @@
 """Create a fresh solo copy only. Never overwrite an existing save."""
 from pathlib import Path
-import os, shutil, sys, tempfile, time, zipfile
+import json, os, shutil, sys, tempfile, time, zipfile
 sys.path.insert(0,str(Path(__file__).resolve().parent/'nbtdeps'))
 import nbtlib as n
 
 base=Path(__file__).resolve().parent
-src=base/'魔女岛 · 任务大厅 0.9.0'
+src=base/'魔女岛 · 任务大厅 0.10.1'
 saves=Path(sys.argv[1]).resolve() if len(sys.argv)>1 else Path(os.environ['WIMC'])/'versions/1.21.11-Fabric 0.20.1/saves'
 saves.mkdir(parents=True,exist_ok=True)
-dst=saves/'魔女岛 · 单人任务测试 0.9.0'
+dst=saves/'魔女岛 · 单人任务测试 0.10.1'
 if dst.exists(): raise FileExistsError(dst)
 start="""execute if score #started wi.sys matches 1 run return 0
 execute unless entity @s[tag=wi.waiting,tag=!wi.bot,tag=!wi.out,gamemode=!spectator,scores={wi.ready=1,wi.seat=1..12}] run return 0
@@ -43,21 +43,35 @@ with tempfile.TemporaryDirectory(dir=saves.parent) as tmp:
         for key in original.namelist():
             text=original.read(key).decode()
             if key=='data/wi/function/hall/start.mcfunction': text=start
+            if key=='data/wi/dialog/journal.json':
+                journal=json.loads(text)
+                journal['actions'].append(dict(label='预演个人与故事结局',width=143,action=dict(type='minecraft:run_command',command='/trigger wi set 388')))
+                text=json.dumps(journal,ensure_ascii=False)
             if key=='data/wi/function/route.mcfunction':
-                text=('execute if entity @s[tag=wi.dm,tag=!wi.out] if score @s wi matches 392 run return run function wi:test/dummy\n'
+                text=('execute if entity @s[tag=wi.player] if score @s wi matches 388 if score #phase wi.sys matches 1..2 run return run function wi:solo/preview\n'
+                      'execute if entity @s[tag=wi.dm,tag=!wi.out] if score @s wi matches 392 run return run function wi:test/dummy\n'
                       'execute if entity @s[tag=wi.dm,tag=!wi.out] if score @s wi matches 393 run return run function wi:solo/release\n'
                       'execute if entity @s[tag=wi.player,tag=!wi.out] if score @s wi matches 390 run return run function wi:jail\n'
                       'execute if entity @s[tag=wi.player,tag=!wi.out] if score @s wi matches 391 run return run function wi:hall/release\n'+text)
-            if key.startswith('data/wi/function/field/submit'):
-                j=int(key.split('submit')[1].split('.')[0])
-                lines=text.splitlines()
-                assert sum('unless entity @a[tag=' in line for line in lines)==1
-                assert sum(line.startswith('tellraw ') for line in lines)==2
-                text='\n'.join(line for line in lines if 'unless entity @a[tag=' not in line and not line.startswith('tellraw '))+'\n'
-                text+=f'scoreboard players operation #quest{j} wi.sys = #round wi.sys\n'
-                text+=''.join(f'execute if score @s wi.seat matches {i} run function wi:quest/prize{i}_{j}\n' for i in range(1,8))
-                text+=f'scoreboard players set @s wi.task{j} 3\ntellraw @s {{"text":"单人演练 · 证物核验通过，奖励已发放。","color":"green"}}\n'
-            text=text.replace('带上证物，到委托人身边 5 格内交付。','单人演练 · 拾取后在此交付，自动核验发奖。')
+            for j,(x,z) in enumerate([(-15,-40),(12,-45),(17,-22),(-30,5),(-9,-20)]):
+                basepath='data/wi/function/field/'
+                if key==basepath+f'near{j}.mcfunction':
+                    text=f'execute positioned {x+.5} 125 {z+.5} if entity @s[distance=..5] run return 1\nreturn 0\n'
+                if key==basepath+f'talk{j}.mcfunction':
+                    text=text.split('execute unless entity @a[tag=')[0]
+                    text+=f"""execute unless function wi:field/near{j} run return run tellraw @s {{"text":"单人演练 · 请先到岗位 {x} 125 {z} 附近。"}}
+execute if score @s wi.daily{j} matches 0 run function wi:quest/offerday{j}
+execute if score @s wi.task{j} matches 0 run function wi:quest/issue{j}
+execute if score @s wi.task{j} matches 2 run function wi:quest/reward{j}
+execute if score @s wi.task{j} matches 2.. if score @s wi.bond{j} matches 0 run function wi:quest/offerbond{j}
+function wi:field/page{j}
+"""
+                for action,finish in [('submit','verify'),('daily','endday'),('bond','endbond')]:
+                    if key==basepath+f'{action}{j}.mcfunction':
+                        text='\n'.join(l for l in text.splitlines() if not l.startswith('tellraw '))+'\n'
+                        text+=f'function wi:quest/{finish}{j}\n'
+                        if action=='submit':text+=f'function wi:quest/reward{j}\n'
+            text=text.replace('打招呼','模拟对话').replace('只有本人收到委托后才可搜证。选名字查岗位、进度和下一步。','单人演练 · 到岗位点模拟对话发布，报告后自动核验。')
             if key=='data/wi/function/tick.mcfunction':
                 text=text+'\nexecute unless entity @a[tag=wi.solo] as @a[tag=wi.bot,tag=wi.test,tag=!wi.player,limit=1] run function wi:solo/adopt\n'
             text=text.replace('十二人在线且准备完成后，按墙上的石按钮全员开局。','单人测试 · 准备后按墙上的石按钮入岛。')
@@ -65,6 +79,7 @@ with tempfile.TemporaryDirectory(dir=saves.parent) as tmp:
             text=text.replace('十二人齐备后按大厅按钮统一入岛。','单人测试 · 按大厅石按钮入岛。')
             assert '十二人' not in text
             solo.writestr(key,text)
+        solo.writestr('data/wi/function/solo/preview.mcfunction','tellraw @s {"text":"仅供预演 · 不结束本局，不代表全岛毕业。","color":"gold"}\nfunction wi:final/assess\nfunction wi:final/private\nscoreboard players set @s wi.personal 0\nscoreboard players set @s wi.story 0\nscoreboard players set @s wi.closest 0\n')
         solo.writestr('data/wi/function/solo/adopt.mcfunction',adopt)
         solo.writestr('data/wi/function/solo/release.mcfunction',release)
     with zipfile.ZipFile(world/pack) as z:

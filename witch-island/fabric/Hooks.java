@@ -99,7 +99,7 @@ abstract class RespawnMixin {
             current.getInventory().replaceWith(old.getInventory());
             for(String tag:old.getTags())if(tag.startsWith("wi."))current.addTag(tag);
         }
-        if(wi.Powers.npc(old)&&old.getTags().contains("wi.perma")){
+        if(old.level().getServer().getScoreboard().getObjective("wi.revive")==null&&wi.Powers.npc(old)&&old.getTags().contains("wi.perma")){
             for(String t:old.getTags())if(t.startsWith("wi."))current.addTag(t);
             current.addTag("wi.out");current.removeTag("wi.actor");current.setGameMode(GameType.SPECTATOR);
             return;

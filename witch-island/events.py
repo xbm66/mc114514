@@ -13,7 +13,7 @@ for i in range(1,12):
 event('devour','player_killed_entity',identity('witch'),
       'execute if score @s wi.witch matches 1 run effect give @s instant_health 1 5 true',
       'execute if score @s wi.witch matches 1 run scoreboard players operation @s wi.mp = @s wi.max')
-event('fatal','entity_killed_player',identity('witch'),'tag @s add wi.perma')
+if 'revive' not in obj:event('fatal','entity_killed_player',identity('witch'),'tag @s add wi.perma')
 event('burn','entity_killed_player',{'killing_blow':{'tags':[{'id':'minecraft:is_fire','expected':True}]}},
       'scoreboard players set @s wi.why 1','execute if score @s wi.pick matches 9 run scoreboard players add @s wi.fire 1')
 event('drop','entity_killed_player',{'killing_blow':{'tags':[{'id':'minecraft:is_fall','expected':True}]}},
