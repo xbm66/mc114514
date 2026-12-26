@@ -29,8 +29,56 @@ abstract class SkinMixin {
 
 @Mixin(net.minecraft.client.multiplayer.ClientPacketListener.class)
 abstract class SheetScreenMixin {
+    @Inject(method="method_34076",at=@At("HEAD"),cancellable=true,remap=false)
+    private void wi$music(net.minecraft.network.protocol.game.ClientboundSetActionBarTextPacket packet,org.spongepowered.asm.mixin.injection.callback.CallbackInfo ci){
+        String cue=packet.text().getStyle().getInsertion();
+        if(cue!=null&&cue.startsWith("wi:disc:")){
+            ci.cancel();var client=Minecraft.getInstance();
+            client.execute(()->{if(client.getConnection()==(Object)this)wi.RecordSound.sync(client,cue);});return;
+        }
+        if(cue!=null&&cue.startsWith("wi:desk:")){
+            ci.cancel();var client=Minecraft.getInstance();client.execute(()->{if(client.getConnection()==(Object)this)wi.Desk.update(client,cue);});return;
+        }
+        if(cue==null||!cue.startsWith("wi:music:"))return;
+        ci.cancel();
+        var mc=Minecraft.getInstance();
+        mc.execute(()->{
+            if(mc.getConnection()==(Object)this)wi.CardScreen.musicCue(mc,cue.substring(9));
+        });
+    }
     @Inject(method="method_34076",at=@At("TAIL"),remap=false)
     private void wi$editor(net.minecraft.network.protocol.game.ClientboundSetActionBarTextPacket packet,org.spongepowered.asm.mixin.injection.callback.CallbackInfo ci){
         wi.CardScreen.open(packet.text().getStyle().getInsertion());
+    }
+}
+
+@Mixin(Minecraft.class)
+abstract class ScoreMusicMixin {
+    @Inject(method="method_1544",at=@At("HEAD"),cancellable=true,remap=false)
+    private void wi$score(CallbackInfoReturnable<net.minecraft.sounds.Music> ci){
+        var music=wi.CardScreen.islandMusic((Minecraft)(Object)this);
+        if(music!=null)ci.setReturnValue(music);
+    }
+}
+
+@Mixin(Minecraft.class)
+abstract class DeskKeys {
+    @Inject(method="method_1574",at=@At("TAIL"),remap=false)
+    private void wi$desk(org.spongepowered.asm.mixin.injection.callback.CallbackInfo ci){wi.Desk.keys((Minecraft)(Object)this);}
+}
+@Mixin(net.minecraft.client.gui.Gui.class)
+abstract class DeskHud {
+    @Inject(method="method_1753",at=@At("TAIL"),remap=false)
+    private void wi$draw(net.minecraft.client.gui.GuiGraphics g,net.minecraft.client.DeltaTracker delta,org.spongepowered.asm.mixin.injection.callback.CallbackInfo ci){wi.Desk.hud(g);}
+}
+
+@Mixin(net.minecraft.client.sounds.SoundBufferLibrary.class)
+abstract class RecordSeek {
+    @Inject(method="method_19744",at=@At("RETURN"),cancellable=true,remap=false)
+    private void wi$seek(net.minecraft.resources.Identifier id,boolean loop,CallbackInfoReturnable<java.util.concurrent.CompletableFuture<net.minecraft.client.sounds.AudioStream>> ci){
+        if(id.toString().equals("wi:sounds/rice.ogg")){
+            long ms=wi.RecordSound.seek;
+            if(ms>0)ci.setReturnValue(ci.getReturnValue().thenApplyAsync(stream->wi.RecordSound.skip(stream,ms)));
+        }
     }
 }

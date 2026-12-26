@@ -158,22 +158,349 @@ sprites.update({
 '................',
 '................',
 '................']})
+# Kitchen crockery and the secretary's contraband. Dots are transparent.
+sprites.update({
+'gruel':[
+'................','..........##....','.........#hW#...','........#hm#....',
+'....####hm##....','..##WWhhWhhh##..','.#WhtWhhWWhhhy#.','#chhhWWhhhWWhyc#',
+'#tccChhhhhyycCt#','#ctttCCCCCCCtcc#','.#cCccccccccCc#.','.#ccCcttCCcckc#.',
+'..#kccCCCCcck#..','...##kkcckk##...','.....######.....','................'],
+'bunny':[
+'..##......##....','.#WW#....#WW#...','.#WpW#...#Wp#...','.#hpx#..#Wpx#...',
+'..#hW####Wh#....','...#WWWWWWh#....','..#WWWWWWWWh#...','..#W#WWWW#Wh#...',
+'..#hWpWWpWWh#...','...#hhhhhhy#....','..#W#rrrrr#W#...','..#hW#yp#WWh#...',
+'...##hWWWh##....','..#hW#hhh#Wh#...','..#hh#####hh#...','...##.....##....'],
+'passkey':[
+'..........####..','.........#yWWy#.','........#yG##Gy#','........#W#Ct#G#',
+'........#W#tC#G#','.......#GyG##Gy#','......#yG#yGGy#.','.....#yG#x####..',
+'....#yG#ppx#....','...#yG###x#.....','..#yGyG#.#......','.#yG##G#........',
+'.#GyG###........','..##G#..........','....#...........','................'],
+'sealbreak':[
+'.....######.....','....#yGGGGy#....','...#G#pppx#G#...','..#G#ppW#xx#G#..',
+'.#y#ppW#pxxx#y#.','.#G#pWx#xrrx#G#.','.#G#pW#xxrrx#G#.','.#G#xx##xrrx#G#.',
+'.#G#xxx##rrx#G#.','..#G#xr#rrr#G#..','...#G##rrr#G#...','...#xy#GGGyx#...',
+'..#rx#y###xr#...','..#x#.#...#rx#..','..##.......##...','................'],
+'eclipse':[
+'......####......','.....#GyyG#.....','......#GG#......','.....#tCCt#.....',
+'.....#WccC#.....','....#Wt..cC#....','...#W..xpx.C#...','..#WtpxvkvpCC#..',
+'..#WpxkppkkxC#..','..#txkpyvkkxc#..','..#Cxkpvkkkxc#..','..#cvxpppxvkc#..',
+'...#ckvvvkkc#...','....#cccCcc#....','.....######.....','................'],
+})
+# Pocket-sized relics with distinct silhouettes. Shared palette, native 16px grid.
+def relic(key, art):
+    rows=art.split()
+    sprites[key]=[row.center(16,'.') for row in rows]
+    sprites[key]=['.'*16]*((16-len(rows))//2)+sprites[key]
+    sprites[key]+=['.'*16]*(16-len(sprites[key]))
+relic('clue0','''
+###### 
+##GyyGG##
+#GyWWyyyGG#
+#yGgbbbbgGG#
+#yGbhhhhhhbg#
+#yGbW##hh##bg#
+#GGbh##hh##bg#
+#Ggbhhhhhhhbg#
+#gGbW##hh##bg#
+#bggh##hh##gb#
+#bggbbbbbggb#
+#bgggggggb#
+##bbbbb##
+######''')
+relic('clue1','''
+.....###....
+....#yWy#...
+....#G#G#...
+...##yGy##..
+..#WWWWWh#..
+..#Wpppph#..
+..#WBBpBh#..
+..#WWhWWm#..
+..#Wbbbbm#..
+..#Whhhhm#..
+..#Wbbbhm#..
+..#ppxxpx#..
+..#px##xx#..
+..#x#..#x#..
+..##....##..''')
+relic('clue2','''
+###### 
+##hWhhvh##
+#Whkkkkkkhh#
+#hv#BBBBBB#vh#
+#vk#BptBBpB#kv#
+#mk#ptCCcBp#km#
+#hk#pC##ccB#kh#
+#vk#Bc##ccB#kv#
+#vk#BBcccbB#kv#
+#kk#BBBBBB#kk#
+#vk######kv#
+#vkkkkkkv#
+##vvvv##
+######''')
+relic('clue3','''
+...###...##..
+..#WtW###Wh#.
+..#WttWWWWm#.
+..#hWtWWWh#..
+.##WhWWWhh##.
+#yWyyyyyyyyG#
+#GgGggGggGgG#
+#yGygyWGyygG#
+#ggGGgyGGggb#
+.##ggbgbgg##.
+..#WWthWh#...
+.#WWtWhWmh#..
+.#WWh#hWWh#..
+.###..####...''')
+relic('timepiece','''
+####
+#y##y#
+#GyyG#
+##GyyyG##
+#yyGWWWWGyy#
+#yGWcW#WtcGG#
+#yGWttt#tttWG#
+#GGcWWt#tttcG#
+#GGWtWW##ttWG#
+#GGcttWWt#tcG#
+#GGWtttWttWG#
+#gGGcWcWGGg#
+##ggGGgg##
+######''')
+relic('pigment','''
+######
+#GyWWyG#
+#gbggbg#
+#Wttc#
+#tWWtC#
+##WtWWCC##
+#WtttCCCCc#
+#WtCtttCCCcc#
+#WtCWWWCCCcc#
+#WtCttCCCCcc#
+#tCCCCCCccc#
+#tcccccct#
+########''')
+relic('iris','''
+######
+##pBBBpp##
+#pttCCCCCBp#
+#ptCyyyyyCCBp#
+#BCyGWW##GGyCB#
+#ByGWW####GGyB#
+#ByyG#####GGyB#
+#ByGG#####GgyB#
+#BCyG####GgyCB#
+#pCCygggyCCBp#
+#BpCCCCCBpB#
+##BBBBBB##
+######''')
+
+relic('tonic','''
+######
+#yGGgy#
+#bggb#
+#Wtth#
+#Wttth#
+##Wtttth##
+#Wttppppxhh#
+#WtpppWWppxx#
+#WpppWWWWpxx#
+#tppppWWpxxx#
+#hpppxxxxxx#
+#hxxxxxxx#
+########''')
+
+relic('vial','''
+.#####.
+.#yGy#.
+.#####.
+..#t#..
+..#h#..
+.#Wth#.
+.#Wvh#.
+#Wtxppd#
+#Wpxrxd#
+#pxyxxd#
+#vxrrvd#
+.#vxxd#.
+..####..
+''')
+relic('formula','''
+..###########.
+.#WyyyyyyyyyG#
+.#yhWWWWWWyhG#
+.#yWvWvWvWy###
+.#yWWxpxWWy#..
+.#yWvWxWvWy#..
+.#yWWvWvWWy#..
+.#yWWWWWWGy#..
+.#yGhhhhGG#...
+##yyWWW#px#...
+#Gyyyyy#rx#...
+.#######dd#...
+''')
+relic('ash','''
+....##....
+...#tB#...
+..#WtB#...
+..#tBB#.#.
+.#WBvB##p#
+.#tBvB#px#
+#WBBv#pxv#
+#tBvv#xvd#
+#BBvkvvd#.
+.#Bkvdd#..
+..#####...
+''')
+# Ice cellar relics. Draw in local length/width coordinates along the handheld diagonal.
+palette.update(dict(n='192032',a='333d56',o='515f7a',e='8194af',l='bdc9dd',u='692f43',z='b4555c',f='efa79a',i='ffdfcc'))
+def weapon(segments):
+    canvas=[list('.'*32) for _ in range(32)]
+    for y in range(32):
+        for x in range(32):
+            length=round((x-y)*.707+20)
+            side=round((x+y-31)*.707)
+            for low,high,start,stripe in segments:
+                if low<=length<=high and start<=side<start+len(stripe):
+                    canvas[y][x]=stripe[side-start]
+    for y,row in enumerate(canvas):
+        for x,c in enumerate(row):
+            if c!='.':continue
+            if any(0<=i<32 and 0<=j<32 and canvas[i][j] not in '.#' for i,j in ((y-1,x),(y+1,x),(y,x-1),(y,x+1))):row[x]='#'
+    return [''.join(r) for r in canvas]
+sprites['rite']=weapon([(1,9,-1,'zuu'),(2,2,-1,'ifi'),(4,4,-1,'fzu'),(7,7,-1,'fzu'),
+    (10,14,-2,'fWizu'),(15,32,-1,'iWz'),(33,37,-1,'if'),(38,40,0,'f'),
+    (9,10,-5,'zifGffffiGz'),(10,11,-6,'fG'),(10,11,5,'Gf'),(9,11,-1,'zWu'),(12,12,-1,'iuf'),(14,14,-1,'fui')])
+sprites['naeka']=weapon([(1,2,-2,'oaaannn'),(3,7,-2,'eoaann'),(8,11,-2,'oaan'),(12,21,-2,'eoaan'),
+    (13,15,3,'aan'),(12,14,4,'oann'),(16,19,3,'n'),(16,19,5,'n'),(19,20,3,'on'),
+    (21,24,2,'oaann'),(22,25,6,'aan'),(23,26,7,'on'),(22,30,-2,'oaan'),
+    (24,24,-2,'eoon'),(26,26,-2,'eoon'),(28,28,-2,'eoon'),(30,36,-1,'oa'),(36,39,-2,'eoan'),
+    (15,21,-3,'a'),(14,20,-5,'oen'),(13,14,-5,'loa'),(20,21,-5,'ean'),(29,30,-4,'oa'),(16,18,0,'n'),(19,19,0,'l')])
+sprites['guard11']=[
+'............ooo.',
+'...........ozfo.',
+'..........ozuo..',
+'.........ozuo...',
+'....oooooano....',
+'..oollllano.....',
+'.olaannnalo.....',
+'olaaiiiinalo....',
+'olaniffiinalo...',
+'olanifziinalo...',
+'oaanniiinnaao...',
+'.onaannnaano....',
+'.oonlaaalnoo....',
+'..ooonnnooo.....',
+'....ooooo.......',
+'................']
+for number,strokes in {
+8:[(2,36,0,'ounzo'),(28,30,0,'offo'),(31,36,0,'ozifo')],
+9:[(8,22,0,'oanellenao'),(23,25,0,'oallo'),(26,28,0,'ozuzo')],
+10:[(7,24,0,'oannnllaao'),(14,18,0,'olenaelo'),(25,29,0,'onnalo')],
+12:[(2,35,0,'oaanlo'),(9,10,0,'ouuzo'),(11,12,2,'oaannnnnnno')]}.items():sprites['guard'+str(number)]=weapon(strokes)
+# Hand-pixelled vision keepsakes and the opening knife.
+for key,art in {
+'catmark': '''
+.##......##
+#fp#....#pf#
+#pf######fp#
+#phhhhhhhhp#
+#h#WWhhWW#h#
+#hhhhrrhhhh#
+.#hhhffhhh#
+..#pppppp#
+..#rGGGGr#
+..#puuuzp#
+..#puGuzp#
+..#puzzpp#
+..#pp##pp#
+..###..###''',
+'negfilm': '''
+.........###
+.......##GG#
+.....##Gi##o#
+...##Gi##n#o#
+.##Gi##nBBC#o#
+#Gi##nBBCCn#o#
+#o#nBBCCnn##G#
+#o#nCtnn##Gi##
+.#o#nn##Gi##
+.#o###Gi##
+..#oGi##
+..#G##
+...#''',
+'sugarspoon': '''
+.........####
+........#GWWg#
+.......#GWiif#
+.......#GiWff#
+.......#Gfffg#
+.......#rggr#
+......#Gh###
+.....#Gh#
+....#Gh#
+...#Gh#
+..#Gh#
+.#GG#
+#GfG#
+#rg#
+.##''',
+'redseal': '''
+....######
+...#zfiiuz#
+...#zffzzu#
+....#zuzu#
+.....#zu#
+.....#zu#
+....#GghG#
+..##uuuzuu##
+.#zzzzzzzuuu#
+.#GggGGGGggG#
+.#rggggrrrrg#
+..##########
+....uzzuu
+...uzffzuu
+....uzzuu''',
+'nightknife': '''
+.............#
+............#W#
+...........#Wl#
+..........#Wle#
+.........#Wle#
+........#Wle#
+.......#Wle#
+....#.#Wle#
+....#Ghle#
+.....#Gg#
+....#zu#G#
+...#zu#.##
+..#zu#
+.#Gg#
+.###'''
+}.items():
+    rows=art.strip('\n').splitlines()
+    top=(16-len(rows))//2
+    sprites[key]=['.'*16]*top+[r.ljust(16,'.') for r in rows]+['.'*16]*(16-len(rows)-top)
 def png(rows):
-    assert len(rows)==16 and all(len(row)==16 for row in rows)
+    assert len(rows) in (16,32) and all(len(row)==len(rows) for row in rows)
     def num(i):return struct.pack('>I',i)
     def chunk(key,data):return num(len(data))+key+data+num(zlib.crc32(key+data))
     data=b''.join(bytes(1)+b''.join(bytes(4) if ch=='.' else bytes.fromhex(palette[ch]+'ff') for ch in row) for row in rows)
-    return bytes.fromhex('89504e470d0a1a0a')+chunk(b'IHDR',num(16)*2+bytes([8,6,0,0,0]))+chunk(b'IDAT',zlib.compress(data))+chunk(b'IEND',b'')
+    return bytes.fromhex('89504e470d0a1a0a')+chunk(b'IHDR',num(len(rows))*2+bytes([8,6,0,0,0]))+chunk(b'IDAT',zlib.compress(data))+chunk(b'IEND',b'')
 def build():
     with zipfile.ZipFile(Path('dist')/'WitchIsland-Art-1.21.11.zip','w',compression=8) as z:
         def add(p,d):z.writestr(p,json.dumps(d,ensure_ascii=False).encode('utf8'))
-        for k in [f'role{i}' for i in range(8,17)]+[f'spell{i}' for i in range(1,14)]:
+        for k in ['chart','sheath','shackle']+[f'role{i}' for i in range(8,17)]+[f'spell{i}' for i in range(1,14)]:
             add(f'assets/wi/items/{k}.json',{'model':{'type':'minecraft:model','model':'wi:item/'+k}})
             add(f'assets/wi/models/item/{k}.json',{'parent':'minecraft:item/'+('handheld' if k.startswith('spell') else 'generated'),'textures':{'layer0':'wi:item/'+k}})
             z.write(Path('item_art')/(k+'.png'),f'assets/wi/textures/item/{k}.png')
+        z.write('fabric/moon.png','assets/wi/textures/moon.png');z.write('fabric/atlas.png','assets/wi/textures/atlas.png')
+        for k in range(1,4):z.write(f'fabric/floor{k}.png',f'assets/wi/textures/floor{k}.png')
         add('pack.mcmeta',{'pack':{'description':'魔女岛 · 调查簿与角色道具','min_format':[75,0],'max_format':[75,0]}})
         for k,rows in sprites.items():
             add(f'assets/wi/items/{k}.json',{'model':{'type':'minecraft:model','model':'wi:item/'+k}})
-            add(f'assets/wi/models/item/{k}.json',{'parent':'minecraft:item/generated','textures':{'layer0':'wi:item/'+k}})
+            add(f'assets/wi/models/item/{k}.json',{'parent':'minecraft:item/handheld' if k in ('rite','naeka','nightknife') else 'minecraft:item/generated','textures':{'layer0':'wi:item/'+k}})
             z.writestr(f'assets/wi/textures/item/{k}.png',png(rows))
 if __name__=='__main__':build()

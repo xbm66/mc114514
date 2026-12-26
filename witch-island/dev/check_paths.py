@@ -3,7 +3,7 @@ from collections import deque,Counter
 from functools import lru_cache
 from pathlib import Path
 import mapcheck
-mapcheck.r=Path('dev/魔女岛 · 任务大厅 0.10.1')
+mapcheck.r=Path('dev/魔女岛 · 任务大厅 0.16.0-alpha5')
 block=lru_cache(None)(mapcheck.block)
 def clear(x,y,z):
     t=block(x,y,z)
@@ -23,5 +23,5 @@ while queue:
                 queue.append(p)
                 break
 print('Approximate reachable cells',len(seen),Counter(p[1] for p in seen))
-for x,z in [(-15,-36),(15,-45),(16,-25),(-26,5),(-12,-20),(-15,-40),(12,-45),(17,-22),(-30,5),(-9,-20)]:
+for x,z in [(-15,-36),(15,-45),(16,-25),(-7,-71),(-12,-20),(-15,-40),(12,-45),(17,-22),(-7,-67),(-9,-20)]:
     print(x,z,seen.get((x,125,z)),min(seen,key=lambda p:abs(p[0]-x)+abs(p[2]-z)+abs(p[1]-125)))

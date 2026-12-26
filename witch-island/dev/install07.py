@@ -12,15 +12,15 @@ def version(f):
         info=json.loads(z.read('fabric.mod.json'))
         if info['id']!='witch_island' or z.testzip() is not None:raise ValueError(f)
         return info['version']
-if version(source)!='0.10.1':raise SystemExit('请使用 0.10.1 的构建产物。')
+if version(source)!='0.12.0':raise SystemExit('请使用 0.12.0 的构建产物。')
 if target.exists() and target.read_bytes()==source.read_bytes():
-    print('已经安装 0.10.1。')
+    print('已经安装 0.12.0。')
     raise SystemExit()
 check=subprocess.run(['powershell.exe','-NoProfile','-Command',
     "if(Get-Process java,javaw -ErrorAction SilentlyContinue | Where-Object {$_.MainWindowTitle}){exit 2}; exit 0"])
 if check.returncode:raise SystemExit('请保存并退出 Minecraft 后再安装。未修改模组。')
 if target.exists():
-    if version(target) not in ('0.5.1','0.7.0','0.7.1','0.8.0','0.8.1','0.9.0','0.10.1'):raise SystemExit('实例中的版本已变化，请核对后处理。')
+    if version(target) not in ('0.5.1','0.7.0','0.7.1','0.8.0','0.8.1','0.9.0','0.10.1','0.10.2','0.10.3','0.10.4','0.10.5','0.11.0','0.11.1','0.11.2','0.12.0'):raise SystemExit('实例中的版本已变化，请核对后处理。')
     digest=hashlib.sha256(target.read_bytes()).hexdigest()
     backup=root/'dev'/('before-07-'+digest[:12]+'.jar')
     if not backup.exists():shutil.copy2(target,backup)

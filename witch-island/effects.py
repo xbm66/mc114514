@@ -27,9 +27,9 @@ fn('spell/4',stop('if score @s wi.witch matches 0 unless items entity @s invento
    f'execute if score @s wi.mode matches 3 if score @s wi.witch matches 1 as {target} run '+dmg(5),
    f'execute if score @s wi.mode matches 3 if score @s wi.witch matches 1 run effect give {target} wither 3 0 true',
    f'execute at {target} run '+fx('splash'),hit)
-fn('paint','give @s minecraft:cyan_dye[minecraft:custom_data={wi_paint:1b},minecraft:custom_name={text:"岛屿颜料",color:"aqua"}] 6')
+fn('paint','give @s minecraft:cyan_dye[minecraft:custom_data={wi_paint:1b},item_model="wi:pigment",minecraft:custom_name={text:"岛屿颜料",color:"aqua"}] 6')
 fn('spell/5',aim,f'scoreboard players operation {target} wi.by = @s wi.slot',
-   f'scoreboard players set {target} wi.lead 0',f'scoreboard players set {target} wi.dur 40',
+   f'scoreboard players set {target} wi.lead 7',f'scoreboard players set {target} wi.dur 40',
    f'execute if score @s wi.witch matches 1 run scoreboard players set {target} wi.lead 6',
    f'execute if score @s wi.witch matches 1 run scoreboard players set {target} wi.dur 160',
    f'execute if score @s wi.witch matches 0 run effect give {target} slowness 2 1 true',
@@ -40,7 +40,7 @@ fn('control','scoreboard players remove @s wi.dur 1','execute if score @s wi.dur
 for i in range(1,8):
     src=f'@a[tag=wi.player,scores={{wi.slot={i}}},limit=1]'
     fn(f'control/{i}',f'execute if score @s wi.lead matches 0 run rotate @s facing entity {src} eyes',
-       f'execute if score @s wi.lead matches 6 run rotate @s facing entity {src} eyes',
+       f'execute if score @s wi.lead matches 6..7 run rotate @s facing entity {src} eyes',
        [f'execute if score @s wi.lead matches 6 if score @s wi.dur matches {t} run damage @s 2 minecraft:magic by {src}' for t in range(159,0,-20)],
        f'execute if score @s wi.lead matches 2 facing entity {src} feet positioned ^ ^ ^0.18 if block ~ ~ ~ #wi:transparent if block ~ ~1 ~ #wi:transparent if entity @a[scores={{wi.slot={i}}},distance=1.3..32] run tp @s ~ ~ ~')
 # Swaps use a handshake and retain session ownership and personal cooldowns.
@@ -55,8 +55,8 @@ fn('swap/no','scoreboard players set @s wi.wait 0',note('已关闭邀请。'))
 fn('swap/yes',stop('unless score @s wi.wait matches 1..','没有有效邀请。'),stop('if entity @s[tag=wi.exchange]','互换期间无法接受。'),
    'scoreboard players set @s wi.wait 0','tag @s add wi.target',
    [f'execute if score @s wi.req matches {i} as @a[tag=wi.player,tag=!wi.blocked,tag=!wi.exchange,gamemode=!spectator,distance=..8,scores={{wi.slot={i},wi.pick=6,wi.witch=0,wi.cd6=0,wi.mp=30..,wi.hush=0}}] at @s run function wi:swap/start' for i in range(1,8)],'tag @s remove wi.target')
-fn('swap/start','scoreboard players set @s wi.paid 30','function wi:pay/6','execute if score @s wi.witch matches 1 run return 0',
-   'execute if entity @a[tag=wi.target,tag=wi.witch] run return run function wi:awaken',
+fn('swap/start',['execute if score @s wi.mp matches ..29 run return run function wi:mana/empty'] if 'fatigue' in obj else [],'scoreboard players set @s wi.paid 30','function wi:pay/6','execute if score @s wi.witch matches 1 run return 0',
+   'execute if entity @a[tag=wi.target,tag=wi.witch,tag=!wi.veiled] run return run function wi:awaken',
    'scoreboard players operation @s wi.borrow = @s wi.pick',f'scoreboard players operation {target} wi.borrow = {target} wi.pick',
    f'scoreboard players operation @s wi.pick = {target} wi.borrow',f'scoreboard players set {target} wi.pick 6',
    'tag @s add wi.op_pair','execute if entity @a[tag=wi.bot,tag=wi.target] run function wi:wand','function wi:swap/begin',f'execute as {target} run function wi:swap/begin')
@@ -78,16 +78,18 @@ fn('sound/tick',
    [f'execute if score @s wi.mode matches {j} if score @s wi.timer matches {t} run playsound minecraft:{snd} player @a[distance=..20] ~ ~ ~ {vol} {pitch}' for j,seq in enumerate(cues) for t,snd,vol,pitch in seq],
    'scoreboard players add @s wi.timer 1','execute if score @s wi.timer matches 120.. run kill @s')
 
-fn('voice',aim,'tellraw @a '+js(['',tx('♬  ','gray'),{'selector':target},tx('  我在这里，快过来！','white')]),hit)
+if 'find0' in obj:fn('voice','execute if score @s wi.witch matches 1 run return run dialog show @s wi:voices_dark','dialog show @s wi:voices')
+else:fn('voice',aim,'tellraw @a '+js(['',tx('♬  ','gray'),{'selector':target},tx('  我在这里，快过来！','white')]),hit)
 fn('copy',stop('unless score @s wi.echo matches 1..13','先触碰一名拥有魔法的角色。'),
    'scoreboard players operation @s wi.step = @s wi.echo','scoreboard players remove @s wi.mode 4',
    [f'execute if score @s wi.step matches {i} run function wi:spell/{i}' for i in [2,3,4,5,6,8,9,10,11,12,13]],
    'execute if score @s wi.step matches 1 run function wi:zone',
    'execute if score @s wi.step matches 1 run scoreboard players set @s wi.hit 1',
    'scoreboard players add @s wi.mode 4','scoreboard players set @s wi.step 7')
-fn('spell/8','execute if score @s wi.witch matches 1 run return run function wi:illusion',
+fn('spell/8',['execute if score @s wi.witch matches 0 run return 0'] if 'vision' in obj else [],'execute if score @s wi.witch matches 1 run return run function wi:illusion',
    'execute if entity @e[tag=wi.memory,distance=..3] run return run function wi:recall',aim,
    f'execute store result score @s wi.tmp run scoreboard players get {target} wi.rot',
+   ['execute if entity @a[tag=wi.target,tag=wi.veiled] run scoreboard players set @s wi.tmp 0'] if 'flowers' in obj else [],
    'scoreboard players operation @s wi.tmp /= #ten wi.sys',say(tx('魔女化程度 · '),score('wi.tmp'),tx('%')),
    ['execute if entity @a[tag=wi.target,scores={wi.pick='+str(i)+'}] run '+note('触碰到的魔法 · '+n) for i,n in enumerate(spells) if i],
    f'execute unless entity @a[tag=wi.target] run '+say({'nbt':'CustomName','entity':target,'interpret':True}),hit)
@@ -131,8 +133,8 @@ fn('spell/10','execute if score @s wi.hold matches 1.. run return run function w
    'scoreboard players set @s wi.hold 80',note('再次右键短抛，等 4 秒自动放下。'),hit)
 # Project the landing point in small steps to avoid teleporting through walls.
 fn('throw',[f'execute if score @s wi.slot matches {i} as @e[tag=wi.held,scores={{wi.mark={i}}},distance=..5] rotated ~ 0 positioned ~ ~1 ~ run function wi:toss' for i in range(1,8)],'scoreboard players set @s wi.hold 0')
-fn('toss','tag @s remove wi.held','scoreboard players set @s wi.fall 120',
-   [f'execute if score @s wi.mark matches {i} if entity @a[tag=wi.player,scores={{wi.slot={i},wi.witch=1}}] run return run tag @s add wi.op_throw' for i in range(1,8)],
+fn('toss','tag @s remove wi.held','scoreboard players set @s wi.fall 0',
+   [f'execute if score @s wi.mark matches {i} if entity @a[tag=wi.player,scores={{wi.slot={i}}}] run return run tag @s add wi.op_throw' for i in range(1,8)],
    [f'execute positioned ^ ^ ^{j/2} unless block ~ ~ ~ #wi:transparent run return 0\nexecute positioned ^ ^ ^{j/2} unless block ~ ~1 ~ #wi:transparent run return 0\nexecute positioned ^ ^ ^{j/2} run tp @s ~ ~ ~' for j in range(1,6)])
 fn('carry',[f'execute if score @s wi.mark matches {i} unless entity @a[tag=wi.player,gamemode=!spectator,scores={{wi.slot={i},wi.hold=1..}},distance=..6] run tag @s remove wi.held\nexecute if entity @s[tag=wi.held,scores={{wi.mark={i}}}] at @a[tag=wi.player,scores={{wi.slot={i}}},limit=1] positioned ~ ~1.85 ~ if block ~ ~ ~ #wi:transparent if block ~ ~1 ~ #wi:transparent run tp @s ~ ~ ~' for i in range(1,8)])
 fn('spell/11','execute if score @s wi.mode matches 1 run return run function wi:lift','function wi:float',hit)
@@ -153,16 +155,23 @@ fn('spell/12','execute if score @s wi.witch matches 1 run return run function wi
    'function wi:aim','tag @s add wi.op_scan','function wi:detect',note('千里眼 · 私密高亮 2 秒','aqua'),hit)
 fn('transpose','tag @s add wi.op_move',stop('unless score @s wi.hit matches 1','请瞄准同维度的高亮角色。'))
 fn('survey','scoreboard players remove @s wi.optics 1','execute if score @s wi.pick matches 12 run function wi:detect')
-fn('detect','tag @s add wi.focus','execute as @a[tag=wi.actor,tag=!wi.focus,gamemode=!spectator,distance=..32] at @s anchored eyes facing entity @a[tag=wi.focus,limit=1] eyes anchored feet positioned ^ ^ ^1 rotated as @s positioned ^ ^ ^-1 if entity @s[distance=..0.20] at @s run function wi:sight','tag @s remove wi.focus')
+fn('detect','tag @s add wi.focus','execute as @a[tag=wi.actor,tag=!wi.focus,tag=!wi.dm,gamemode=!spectator,distance=..32] at @s anchored eyes facing entity @a[tag=wi.focus,limit=1] eyes anchored feet positioned ^ ^ ^1 rotated as @s positioned ^ ^ ^-1 if entity @s[distance=..0.20] at @s run function wi:sight','tag @s remove wi.focus')
 fn('watch','scoreboard players set @a[tag=wi.focus] wi.see 0','execute if entity @a[tag=wi.focus,scores={wi.pick=12}] run tag @s add wi.op_seen')
-fn('photo','tag @s add wi.caster','function wi:aim','tag @s add wi.op_photo','function wi:cleanup')
+if 'luck' in stats:fn('photo','tag @s add wi.op_photo')
+else:fn('photo','tag @s add wi.caster','function wi:aim','tag @s add wi.op_photo','function wi:cleanup')
 # One action in both forms. Direct aim takes precedence over props, then self.
 fn('spell/13','function wi:aim',
+   'execute if entity @e[tag=wi.target,tag=wi.corpse] run return run function wi:treat/dead',
    f'execute if entity {target} run return run function wi:treat/target',
    'execute if entity @e[tag=wi.broken,distance=..3] run return run function wi:repair',
    stop('if score @s wi.witch matches 1','对准角色或靠近损坏物。'),
    'function wi:treat/heal',hit)
-fn('treat/target',f'execute if score @s wi.witch matches 0 as {target} at @s run function wi:treat/heal',
+fn('treat/dead',hit,note('没有心跳。回应你的声音来自自己体内。','dark_red'),'function wi:hook/corpse')
+def health_snapshot(field):
+    return f'execute if score @s wi.witch matches 0 if entity @e[tag=wi.target,tag=wi.player,tag=!wi.bot,tag=!wi.out,limit=1] store result score @s wi.{field} run data get entity {target} Health 100'
+fn('treat/target',([health_snapshot('ghp0')] if 'gheal' in obj else []),
+   f'execute if score @s wi.witch matches 0 as {target} at @s run function wi:treat/heal',
+   ([health_snapshot('ghp1'),'execute if score @s wi.witch matches 0 unless entity @s[tag=wi.target] if entity @e[tag=wi.target,tag=wi.player,tag=!wi.bot,tag=!wi.out,limit=1] if score @s wi.ghp1 > @s wi.ghp0 run function wi:grade/heal'] if 'gheal' in obj else []),
    f'execute if score @s wi.witch matches 1 as {target} at @s run function wi:treat/harm',hit)
 fn('treat/heal','function wi:cure','tag @s add wi.op_heal',fx('heart'))
 fn('treat/harm','effect give @s slowness 5 1 true','effect give @s weakness 5 0 true','effect give @s blindness 5 0 true','effect give @s wither 2 0 true',dmg(10),fx('witch'))
@@ -198,7 +207,13 @@ fn('memory/write','data remove storage wi:mem death',
    'execute if data storage wi:mem death.dim run function wi:memory/spawn with storage wi:mem death',
    'scoreboard players set @s wi.why 0')
 fn('memory/spawn','$execute in $(dim) positioned $(x) $(y) $(z) if loaded ~ ~ ~ run summon minecraft:marker ~ ~ ~ {Tags:["wi.memory","wi.why$(why)"]}')
+echo_causes=[
+ '残影在这里断掉了。死因不明。','最后是火焰吞没了视野。','风声突然停了。是坠落。','近处传来一声闷响，视野猛地一歪。是近身打击。',
+ '一声枪响压过了所有声音。最后留下的是枪伤。','空气像玻璃一样碎开。最后一击带着魔力。','水面越来越远，最后一口气化成了气泡。是溺水。',
+ '尖锐的破空声过后，有什么刺进了身体。是投射物。','白光一闪，冲击把四周的声音都震散了。是爆炸。','胸口被紧紧压住，连吸气的空隙也没有。是窒息或挤压。',
+ '黑色的斑痕沿着手臂蔓延，心跳一点点消失。是凋零。','胃里空得发疼，最后连站起来的力气也没了。是饥饿。','睫毛上结了一层霜。最后的感觉是刺骨的冷。是冻伤。',
+ '舌尖发麻，苦味漫上喉咙。最后一击来自毒素。']
 fn('recall','tag @e[tag=wi.memory,distance=..3,sort=nearest,limit=1] add wi.echo',
-   [f'execute if entity @e[tag=wi.echo,tag=wi.why{i}] run '+note(msg,'aqua') for i,msg in enumerate(['残影在这里断掉了。死因不明。','最后是火焰吞没了视野。','风声突然停了。是坠落。','最后一击来自另一个人。'])],
-   'execute if data entity @e[tag=wi.echo,limit=1] CustomName run '+say({'nbt':'CustomName','entity':'@e[tag=wi.echo,limit=1]','interpret':True}),
+   [f'execute if entity @e[tag=wi.echo,tag=wi.why{i}] run '+note(msg,'aqua') for i,msg in enumerate(echo_causes)],
+   'execute if entity @e[tag=wi.echo,tag=wi.poisoned] run '+note('残影里还留着一丝苦味。临终时有中毒迹象。','gray'),
    'execute at @e[tag=wi.echo] run '+fx('soul'),'tag @e[tag=wi.echo] remove wi.echo',hit)

@@ -5,10 +5,11 @@ def event(key,trigger,conditions,*effects):
 def identity(t):return {'entity':{'nbt':'{Tags:["wi.'+t+'"]}'}}
 for i in range(1,12):
     event('victim_'+str(i),'player_killed_entity',identity('n'+str(i)),
+        ['scoreboard players set @s wi.gkill 1'] if 'gkill' in obj else [],
         'execute if score @s wi.witch matches 1 run scoreboard players add @s wi.kills 1',
         'execute if score @s wi.pick matches 1 if score @s wi.witch matches 0 unless score @s wi.victim matches 0 unless score @s wi.victim matches '+str(i)+' run function wi:awaken',
         f'scoreboard players set @s wi.victim {i}',
-        'execute if score @s wi.pick matches 8 if score @s wi.witch matches 0 run function wi:event/zero' if i==8 else '')
+        'execute if score @s wi.pick matches 8 if score @s wi.witch matches 0 run function wi:awaken' if i==8 else '')
     event('killer_'+str(i),'entity_killed_player',identity('n'+str(i)),f'scoreboard players set @s wi.killer {i}')
 event('devour','player_killed_entity',identity('witch'),
       'execute if score @s wi.witch matches 1 run effect give @s instant_health 1 5 true',
@@ -23,6 +24,7 @@ fn('afterdeath',
    'execute if score @s wi.pick matches 2 if score @s wi.killer matches 1.. if score @s wi.killer = @s wi.prevkill run function wi:awaken',
    'scoreboard players operation @s wi.prevkill = @s wi.killer','scoreboard players set @s wi.killer 0',
    'execute if score @s wi.pick matches 9 if score @s wi.fire matches 2.. run function wi:awaken')
+fn('hook/aj_dead','scoreboard players set #ajDead wi.sys 1')
 fn('event/zero','tag @s add wi.zero','execute if entity @s[tag=wi.vision] run function wi:awaken')
 fn('hook/watch','execute unless entity @s[tag=wi.player,tag=!wi.out,scores={wi.pick=8,wi.witch=0}] run return 0',
    'tag @s add wi.vision',note('水滴向上飞回了指尖。第三晚的钟声还没散，牢门就在清晨打开了。','aqua'),
@@ -43,6 +45,7 @@ for i in range(1,14):
     fn('test/'+str(i),stop('unless entity @s[tag=wi.player,tag=!wi.out,tag=!wi.exchange]','请先登记车卡并退出互换。'),
        stop(f'unless score @s wi.pick matches {i} if score #p{i} wi.sys matches 1','目标能力已被占用。'),
        [f'execute if score @s wi.pick matches {j} run scoreboard players set #p{j} wi.sys 0' for j in range(1,14)],
+       [f'execute if score @s wi.pick matches {j} run clear @s {wand_test(j)} 1' for j in range(1,14) if i!=j],
        'execute if entity @s[tag=wi.float] run function wi:land',f'scoreboard players set @s wi.pick {i}',f'scoreboard players set #p{i} wi.sys 1',
        'tag @s remove wi.witch','tag @s remove wi.pending','scoreboard players set @s wi.witch 0',
        'scoreboard players set @s wi.rot 0','scoreboard players set @s wi.mode 0','function wi:buff/sync','function wi:test/refresh','function wi:menu')
@@ -64,7 +67,7 @@ for key,name in [('ward','医务室'),('jail','禁闭室')]:
        [f'data modify storage wi:map {key}.{field} set from entity @s {path}' for field,path in [('x','Pos[0]'),('y','Pos[1]'),('z','Pos[2]'),('dim','Dimension')]],
        note('已标记 · '+name,'green'))
     fn('go/'+key,f'execute if data storage wi:map {key}.dim run return run function wi:go/point with storage wi:map {key}',
-       ['execute if score #hall wi.sys matches 1 run function wi:hall/detain'] if key=='jail' else [])
+       ['execute if score #hall wi.sys matches 1 run function wi:hall/detain'] if key=='jail' else (['execute if score #hall wi.sys matches 1 in minecraft:overworld run tp @s -22.5 125 3.5 -90 5'] if 'room' in obj else []))
 fn('go/point','$execute in $(dim) run tp @s $(x) $(y) $(z)')
 fn('set/clear','data remove storage wi:map ward','data remove storage wi:map jail',note('已清除两个传送点。'))
 fn('shawl','give @s minecraft:leather_chestplate[minecraft:custom_data={wi_shawl:1b},minecraft:dyed_color=5990754,minecraft:custom_name={text:"褪色披肩",color:"gray",italic:false},minecraft:lore=[{text:"穿在胸甲栏，掩去身边的红雾。",color:"gray"}]]')

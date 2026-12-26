@@ -1,73 +1,90 @@
-"""Freeze the two private epilogues at final review; DM signs the island ending separately."""
-flags=['雪莉与溯源已和解','蛋糕完成且七人同桌','收到有效毕业条例','阿基稳定且未发起挑战','无重大隐患，批准签章','六项同行条件全部核实']
-personal=['尚未评审','获准毕业','留岛观察','高危留置','未能赴约','完全魔女化','禁闭记录未消','侵蚀检测未通过','申诉未决','优秀毕业生']
-chapters=[('空白页','你没有留下约定。下一次听到铃声，你会先敲哪扇门？'),
- ('第八个名字','阿基把你邀请她同行的那句话，写进了自己的毕业愿望。'),
- ('借阅期之外','雪莉给你留了一张没有到期日的借书证。'),
- ('镜头里的人','溯源把自己也拍进了照片。背面写着你的名字。'),
- ('多一副碗筷','小白米留着你的座位。那一餐，她终于也坐了下来。'),
- ('证人的名字','你的证词被装进档案，和评审印并排留在最后一页。'),
- ('有人记得','有人记得你替他们做过的小事。那些名字没有被擦掉。'),
- ('约定的背面','封蜡上的七个指印，终于和名单一一对上。'),
- ('夹在书里','雪莉把你找回的那一页放回原处，缺口严丝合缝。'),
- ('显影','合照显影了。这一次，你没有错过快门。'),
- ('最后一块蛋糕','你记得那顿饭，也记得把最后一块分给了谁。'),
- ('答卷之外','那次面谈留下的最后一句话，后来被抄进了巡场簿。')]
-fn('final/reset',[f'scoreboard players set #fact{i} wi.sys 0' for i in range(len(flags))])
-# A completed bond outranks an ordinary commission. Ties use roster order.
-choose_story=[]
-for key,base,stage in [('task',7,2),('bond',1,3)]:
-    choose_story.append('scoreboard players set @s wi.closest -2147483648')
-    for k in range(5):
-        cond=f'execute if score @s wi.{key}{k} matches {stage}.. if score @s wi.favor{k} > @s wi.closest run '
-        choose_story.extend([cond+f'scoreboard players set @s wi.story {base+k}',cond+f'scoreboard players operation @s wi.closest = @s wi.favor{k}'])
+"""Freeze the individual result. Publish the optional chair verdict after the last title."""
+personal={0:'尚未评审',1:'获准毕业',2:'留岛观察',3:'高危留置',4:'未能赴约',5:'完全魔女化',6:'有死亡或禁闭记录',7:'侵蚀检测未通过',9:'优秀毕业生'}
+away=[]
+for i in range(1,8):
+    for field,key in [('personal','abs'),('grade','mark')]:
+        away.append(f'execute if score @s wi.seat matches {i} run scoreboard players operation #{key}{i} wi.sys = @s wi.{field}')
+fn('offline/leave','execute unless score #phase wi.sys matches 1..4 run return 0',
+   'execute unless entity @s[tag=wi.player,tag=!wi.bot,scores={wi.seat=1..7}] run return 0',
+   'execute unless score #phase wi.sys matches 4 run function wi:final/assess',away,'tag @s add wi.offline')
+fn('offline/back','tag @s remove wi.offline','execute if score #phase wi.sys matches 4 run return 0',
+   'scoreboard players set @s wi.personal 0',note('已接回本局任务进度。','aqua'))
+fn('final/reset',[f'scoreboard players set #{key}{i} wi.sys 0' for i in range(1,8) for key in ('abs','mark')],'scoreboard players set #fact0 wi.sys 0','scoreboard players set #recommended wi.sys 0',
+   'data remove storage wi:review epilogue','data remove storage wi:review published')
 fn('final/assess','scoreboard players set @s wi.personal 2',
    'execute if score @s wi.grade matches ..39 run scoreboard players set @s wi.personal 3',
-   'execute if score @s wi.grade matches 60.. if score @s wi.ruling matches 0 run scoreboard players set @s wi.personal 1',
-   'execute if score @s wi.ruling matches 1 run scoreboard players set @s wi.personal 1',
-   'execute if score @s wi.ruling matches 2 run scoreboard players set @s wi.personal 8',
+   'execute if score @s wi.grade matches 60.. run scoreboard players set @s wi.personal 1',
+
    'execute if score @s wi.personal matches 1 if score @s wi.grade matches 90.. run scoreboard players set @s wi.personal 9',
    'execute if score @s wi.rot matches 800.. run scoreboard players set @s wi.personal 7',
    'execute if score @s wi.jailed matches 1 run scoreboard players set @s wi.personal 6',
-   'execute if score @s wi.dead matches 3.. run scoreboard players set @s wi.personal 6',
+   'execute if score @s wi.dead matches 1.. run scoreboard players set @s wi.personal 6',
    'execute if score @s wi.changed matches 1 run scoreboard players set @s wi.personal 5',
    'execute if score @s wi.witch matches 1 run scoreboard players set @s wi.personal 5',
    'execute if entity @s[tag=wi.out] run scoreboard players set @s wi.personal 4',
-   'execute if entity @s[gamemode=spectator] run scoreboard players set @s wi.personal 4',
-   'scoreboard players set @s wi.story 0','execute if score @s wi.ordinary matches 1.. run scoreboard players set @s wi.story 6',
-   choose_story)
-fn('final/read',stop('unless score #phase wi.sys matches 4','第三晚评审结束后才能查看。'),stop('unless score #ending wi.sys matches 1..','请等典狱长签署并公布结局。'),
-   'function wi:final/private')
+   'execute if entity @s[gamemode=spectator] run scoreboard players set @s wi.personal 4')
+fn('final/read',stop('unless score #phase wi.sys matches 4','第三晚评审结束后才能查看。'),stop('unless score #ending wi.sys matches 1..','正在核对离岛记录，请稍候。'),
+   'function wi:final/private',
+   'execute if data storage wi:review published run function wi:final/verdict_read')
+verdict=['',tx('【特别终章 · 典狱长点评】 ','gold'),dict(nbt='published',storage='wi:review',interpret=False,color='white')]
+fn('final/verdict_read','tellraw @s '+js(verdict))
+fn('final/verdict_publish',
+   'data modify storage wi:review published set from storage wi:review epilogue',
+   'scoreboard players set #credits wi.sys 140',
+   'title @a times 10 100 30','title @a subtitle '+js(tx('典狱长的最后一页 · 请看聊天栏','gray')),
+   'title @a title '+js(tx('特别终章 · 典狱长点评','gold')),
+   'tellraw @a '+js(verdict))
 fn('final/private',
-   [f'execute if score @s wi.personal matches {k} run '+note('个人结局 · '+('个人评审合格' if k==1 else '优秀评审' if k==9 else title),'gold') for k,title in enumerate(personal)],
+   'execute if score #ending wi.sys matches 9 run '+note('全岛 · 第九朵花。所有毕业许可已作废。','dark_red'),
+   'execute if score #ending wi.sys matches 10 run '+note('全岛 · 多出来的乘客。离岛人数与登记人数不符。'),
+   'execute if score #loop wi.sys matches 1 unless score #loopwait wi.sys matches 1.. run '+note('岛上的日历又翻到了评估第一天。'),
+   'execute if score @s wi.route matches 1 run '+note('个人结局 · 风托起了吊篮。你乘热气球离开了岛。'),
+   'execute if score @s wi.route matches 3 run '+note('个人结局 · 解缆。你乘船驶离了魔女岛。'),
+   'execute if score @s wi.route matches 2 run '+note('个人结局 · 云层之上。你登上了直升机。'),
+   'execute if score @s wi.escaped matches 1 run '+note('个人结局 · 离岛契约。你履行了约定，顺利离岛。','light_purple'),
+   [f'execute unless score @s wi.escaped matches 1 unless score @s wi.route matches 1.. if score @s wi.personal matches {k} run '+note('个人结局 · '+('个人评审合格' if k==1 else '优秀评审' if k==9 else title),'gold') for k,title in personal.items()],
    ['execute if score @s wi.personal matches '+str(k)+' if score #ending wi.sys matches 6..7 run '+note('毕业许可已签发。','green') for k in (1,9)],
-   [f'execute if score @s wi.story matches {k} run '+note('故事结局 · '+title+'  /  '+line,'light_purple') for k,(title,line) in enumerate(chapters)],
-   [f'execute if score #ending wi.sys matches {k} run '+note('全岛 · '+title,'aqua') for k,(title,*_) in enumerate(endings,1)])
+   [f'execute if score #ending wi.sys matches {k} run '+note('全岛 · '+title,'aqua') for k,(title,*_) in enumerate(endings[:8],1)])
 fn('final/deliver','execute unless score @s wi.personal matches 1.. run function wi:final/assess',
    'scoreboard players set @s wi.informed 1','function wi:final/read',say(btn('回看结局',389)))
-fn('final/freeze','execute as @a[tag=wi.player,tag=!wi.bot] run function wi:final/assess',note('个人评审与故事已封存。点「毕业核验」逐项检查，再公布全岛结局。'))
-dialog('facts','毕业核验 · 仅典狱长',['只勾选实际发生的事件，重复点可撤销。第六项仅影响同行。','先查看核验单，再签署建议结局。'],
-       [(label,601+i) for i,label in enumerate(flags)]+[('查看核验单',607),('签署建议结局',608)],back=400)
-audit=['scoreboard players set #eligible wi.sys 1','execute as @a[tag=wi.player,tag=!wi.bot,scores={wi.personal=0}] run function wi:final/assess']
+fn('final/freeze','execute as @a[tag=wi.player,tag=!wi.bot] run function wi:final/assess',note('个人评审已封存。系统将自动公布结局。'))
+dialog('facts','毕业核验 · 仅典狱长',['实际入岛的学生均须通过，且正式毕业蛋糕已经领取。纪念蛋糕无效。','系统按全岛任务、厨房配料和岛上现状决定终幕。'],
+       [('查看核验单',607),('回到主持台',400)],back=400)
+audit=['scoreboard players set #eligible wi.sys 1','scoreboard players set #complete wi.sys 1','execute as @a[tag=wi.player,tag=!wi.bot,scores={wi.personal=0}] run function wi:final/assess']
 for i in range(1,8):
     t=f'@a[tag=wi.player,tag=!wi.bot,scores={{wi.seat={i}}},limit=1]'
-    audit.extend([f'execute unless entity {t} run scoreboard players set #eligible wi.sys 0',
-                  f'execute unless entity {t} run '+note(f'0{i} · 缺席','red'),
+    audit.extend([f'execute if entity {t} if score {t} wi.{stat} matches 1.. run scoreboard players set #eligible wi.sys 0' for stat in ('dead','changed','witch')])
+    audit.extend([f'execute if entity {t} unless score {t} wi.grade matches 90.. run scoreboard players set #complete wi.sys 0',
+                  f'execute unless entity {t} unless score #mark{i} wi.sys matches 90.. run scoreboard players set #complete wi.sys 0',
+                  f'execute if score #joined{i} wi.sys matches 1 unless entity {t} unless score #abs{i} wi.sys matches 1 unless score #abs{i} wi.sys matches 9 run scoreboard players set #eligible wi.sys 0',
+                  f'execute if score #joined{i} wi.sys matches 1 unless entity {t} run '+say(tx(f'0{i} · 离线封存　'),dict(score=dict(name=f'#mark{i}',objective='wi.sys')),tx(' 分')),
                   f'execute if entity {t} unless score {t} wi.personal matches 1 unless score {t} wi.personal matches 9 run scoreboard players set #eligible wi.sys 0'])
-    audit.extend([f'execute if entity {t} if score {t} wi.personal matches {k} run '+note(f'0{i} · '+('个人合格' if k==1 else '优秀' if k==9 else label),'green' if k in (1,9) else 'red') for k,label in enumerate(personal)])
-for i in range(8,13):
-    missing=f'unless entity @a[tag=wi.staff,tag=!wi.out,tag=!wi.bot,gamemode=!spectator,scores={{wi.seat={i}}}]'
-    audit.extend([f'execute {missing} run scoreboard players set #eligible wi.sys 0',f'execute {missing} run '+note(staff[i-8]+'缺席','red')])
-for i,label in enumerate(flags):
-    if i<5:audit.append(f'execute unless score #fact{i} wi.sys matches 1 run scoreboard players set #eligible wi.sys 0')
-    audit.extend([f'execute if score #fact{i} wi.sys matches 1 run '+note('✓ '+label,'green'),f'execute unless score #fact{i} wi.sys matches 1 run '+note('□ '+label,'gray')])
-    fn(f'final/toggle{i}',f'execute if score #fact{i} wi.sys matches 1 run return run function wi:final/off{i}',f'scoreboard players set #fact{i} wi.sys 1',note('已核实 · '+label,'green'),'dialog show @s wi:facts')
-    fn(f'final/off{i}',f'scoreboard players set #fact{i} wi.sys 0',note('已撤销 · '+label),'dialog show @s wi:facts')
-fn('final/audit',audit,'execute if score #eligible wi.sys matches 0 run '+note('建议 · 明日再见。未满足全员毕业条件。'),
-   'execute if score #eligible wi.sys matches 1 unless score #fact5 wi.sys matches 1 run '+note('建议 · 无人缺席的毕业典礼。'),
-   'execute if score #eligible wi.sys matches 1 if score #fact5 wi.sys matches 1 run '+note('建议 · 第八位毕业生。'),say(btn('返回核验',600)))
+    audit.extend([f'execute if entity {t} if score {t} wi.personal matches {k} run '+note(f'0{i} · '+('个人合格' if k==1 else '优秀' if k==9 else label),'green' if k in (1,9) else 'red') for k,label in personal.items()])
+audit.extend(['execute '+' '.join(f'unless score #joined{i} wi.sys matches 1' for i in range(1,8))+' run scoreboard players set #eligible wi.sys 0','function wi:aj/scan',
+    'execute unless score #baked wi.sys matches 1 run scoreboard players set #eligible wi.sys 0',
+    'execute unless score #baked wi.sys matches 1 run '+note('没有正式毕业蛋糕 · 延毕。','red'),
+    'execute if score #baked wi.sys matches 1 run '+note('毕业蛋糕已出炉。','green'),
+    'execute unless score #feast wi.sys matches 1 run scoreboard players set #complete wi.sys 0',
+    'execute unless score #feast wi.sys matches 1 run '+note('蛋糕出炉时，大家没有带齐四种特殊配料。')])
+for j,person in enumerate(staff[:4]):
+    for key,label in [('dailyline','日常'),('line','好感'),('quest','委托')]:
+        test=f'unless score #{key}{j} wi.sys '+('= #round wi.sys' if key=='quest' else 'matches 1')
+        audit.extend([f'execute {test} run scoreboard players set #complete wi.sys 0',f'execute {test} run '+note(person+' · '+label+'尚未完成。','gray')])
+fn('final/audit',audit,
+   'scoreboard players set #finalAJ wi.sys 0',
+   'execute unless score #ajDead wi.sys matches 1 unless score #lostNpc8 wi.sys matches 1 if entity @a[tag=wi.staff,tag=wi.n8,tag=!wi.out,tag=!wi.fallen,tag=!wi.bot,scores={wi.seat=8},nbt=!{Health:0.0f}] run scoreboard players operation #finalAJ wi.sys = #aj wi.sys',
+   'scoreboard players set #recommended wi.sys 3',
+   'execute if score #eligible wi.sys matches 1 run scoreboard players set #recommended wi.sys 6',
+   'execute if score #eligible wi.sys matches 1 if score #finalAJ wi.sys matches 0 if score #complete wi.sys matches 1 run scoreboard players set #recommended wi.sys 7',
+   'execute if score #eligible wi.sys matches 1 if score #finalAJ wi.sys matches 1 run scoreboard players set #recommended wi.sys 10',
+   [f'execute if score #recommended wi.sys matches {k} run '+note('建议 · '+label) for k,label in [(3,'明日再见'),(6,'顺利毕业'),(7,'完美毕业'),(10,'意外放行')]],say(btn('返回核验',600)))
 fn('final/menu','execute unless entity @s[tag=wi.dm,tag=wi.staff,tag=!wi.out,scores={wi.seat=12}] run return 0',
    stop('unless score #phase wi.sys matches 4','最终评审结束后开放核验。'),stop('if score #ending wi.sys matches 1..','结局已封存。'),
-   [route(601+i,f'final/toggle{i}') for i in range(len(flags))],route(607,'final/audit'),route(608,'final/suggest'),'dialog show @s wi:facts')
-fn('final/suggest','function wi:final/audit','execute if score #eligible wi.sys matches 0 run return run function wi:ending/ask2',
-   'execute if score #fact5 wi.sys matches 1 run return run function wi:ending/ask6','function wi:ending/ask5')
+   route(607,'final/audit'),route(608,'final/suggest'),'dialog show @s wi:facts')
+fn('final/suggest','function wi:final/audit',[f'execute if score #recommended wi.sys matches {k} run return run function wi:ending/ask{i}' for k,i in [(3,2),(6,5),(7,6),(10,8)]])
+fn('final/loop','scoreboard players set #loop wi.sys 1','scoreboard players set #loopwait wi.sys 160')
+fn('final/echo','scoreboard players remove #loopwait wi.sys 1','execute unless score #loopwait wi.sys matches 0 run return 0',
+   'scoreboard players set #credits wi.sys 140','title @a times 10 100 30','title @a title '+js(tx('第一天 · 还剩三天','light_purple')),
+   'title @a subtitle '+js(tx('「今天是综合评测的第一天。」','gray')),
+   'tellraw @a '+js(tx('食堂门口贴着一张新通知。距离综合评测结束，还有三天。','light_purple')),
+   'tellraw @a[tag=wi.dm] '+js(tx('轮回尾声播放中。记录保留，复盘后由你决定何时重开。','gold')))

@@ -24,7 +24,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 public final class Island {
-    public static Holder<MobEffect> witch, suppress, slayer;
+    public static Holder<MobEffect> witch, suppress, slayer, justice, sight;
     static final class Mark extends MobEffect {
         Mark(MobEffectCategory category, int color) { super(category,color); }
     }
@@ -33,6 +33,8 @@ public final class Island {
     }
     public static void register() {
         witch=put("witch",MobEffectCategory.BENEFICIAL,0xbd244c);
+        justice=put("justice",MobEffectCategory.BENEFICIAL,0xf4c956);
+        sight=put("sight",MobEffectCategory.BENEFICIAL,0x83d9f7);
         slayer=put("slayer",MobEffectCategory.BENEFICIAL,0xeead45);
         suppress=put("suppress",MobEffectCategory.HARMFUL,0x926aa8);
     }
@@ -50,7 +52,23 @@ public final class Island {
     public static boolean active(Player p) {return p.getTags().contains("wi.player") && !p.getTags().contains("wi.out");}
     static void abilities(MinecraftServer s, ServerPlayer p) {
         boolean live=active(p) && p.isAlive() && !p.isSpectator();
-        mark(p,witch,live && score(s,p,"witch")==1);
+        if(live&&p.getTags().contains("wi.recheckHP")&&score(s,p,"death")==0&&p.connection.hasClientLoaded()){
+            p.removeTag("wi.recheckHP");
+            var hp=p.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH);
+            var id=net.minecraft.resources.Identifier.fromNamespaceAndPath("wi","max_health");
+            double boost=.75*Math.clamp(score(s,p,"hp"),0,20);
+            if(hp!=null&&boost>0&&hp.getModifier(id)==null){
+                hp.addPermanentModifier(new net.minecraft.world.entity.ai.attributes.AttributeModifier(id,boost,net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_VALUE));
+            }
+            if(!p.getTags().contains("wi.restorehp")&&p.hasEffect(net.minecraft.world.effect.MobEffects.INSTANT_HEALTH))
+                p.setHealth(p.getMaxHealth());
+            if(p.gameMode.getGameModeForPlayer()==net.minecraft.world.level.GameType.ADVENTURE){
+                p.setInvulnerable(false);p.getAbilities().invulnerable=false;p.onUpdateAbilities();
+            }
+        }
+        mark(p,witch,live && !p.getTags().contains("wi.veiled") && score(s,p,"witch")==1);
+        mark(p,justice,live && p.getTags().contains("wi.justice") && score(s,p,"mind")==20);
+        mark(p,sight,live && p.getTags().contains("wi.magicSight") && score(s,p,"pick")==12 && score(s,p,"sense")==20);
         mark(p,slayer,live && score(s,p,"pick")==1);
         mark(p,suppress,live && score(s,p,"aura")==1);
         if(p.removeTag("wi.restorehp") && live) p.setHealth(Math.max(1,score(s,p,"prev") / 100f));
@@ -117,7 +135,34 @@ public final class Island {
         s.getPlayerList().remove(d);
         d.local.finishAndReleaseAll();
     }
+    public static int global(MinecraftServer s,String name){
+        var b=s.getScoreboard();var obj=b.getObjective("wi.sys");
+        if(obj==null)return 0;
+        var score=b.getPlayerScoreInfo(net.minecraft.world.scores.ScoreHolder.forNameOnly("#"+name),obj);
+        return score==null?0:score.value();
+    }
+    public static String scene(MinecraftServer s,ServerPlayer p){
+        int end=global(s,"ending"), phase=global(s,"phase");
+        if(end>0)return end==6||end==7?"graduate":"loop";
+        if(phase>=3)return "review";
+        if(phase==0)return "arrival";
+        if(phase==2)return "night";
+        if(active(p)&&score(s,p,"witch")==1)return "witch";
+        if(p.getY()<118)return "deep";
+        if(global(s,"day")==3)return "last";
+        return "day";
+    }
     public static void tick(MinecraftServer s) {
+        Replay.tick(s);
+        Rice.tick(s);
+        if(s.getPlayerList()!=null&&s.getScoreboard().getObjective("wi.sys")!=null){
+            if(s.getTickCount()%10==0)Court.clock(s);
+            for(var p:s.getPlayerList().getPlayers()){
+                Court.expire(p,s.getTickCount());
+                Rules.role(p);
+            }
+        }
+        if(Court.tick(s))return;
         TrialAuto.tick(s);
         var list=s.getPlayerList();
         if(list==null)return;
@@ -125,7 +170,14 @@ public final class Island {
         var players=List.copyOf(list.getPlayers());
         boolean alone=players.stream().allMatch(p->p instanceof Dummy);
         for(ServerPlayer p:players) {
+            if(ready&&p.removeTag("wi.fresh"))Replay.fresh(p);
             if(ready)Powers.tick(p);
+            if(ready&&s.getTickCount()%10==0&&Rules.managed(p))Journal.sync(p);
+            if(ready&&!(p instanceof Dummy)&&s.getTickCount()%20==0&&s.getScoreboard().getObjective("wi.luck")!=null&&global(s,"hall")==1){
+                var cue="wi:music:"+scene(s,p);
+                p.connection.send(new net.minecraft.network.protocol.game.ClientboundSetActionBarTextPacket(
+                    net.minecraft.network.chat.Component.empty().withStyle(style->style.withInsertion(cue))));
+            }
             if(p instanceof Dummy d) {
                 if(alone || !d.isAlive() || d.getTags().contains("wi.remove")) remove(s,d);
                 else d.doTick();
